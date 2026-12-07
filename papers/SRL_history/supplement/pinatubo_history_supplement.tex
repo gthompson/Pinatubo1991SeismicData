@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{array}
+\usepackage{verbatim}
+\usepackage[hidelinks]{hyperref}
+\usepackage[authoryear,round]{natbib}
+% SSAbib.bst writes \citeauthoryear{full}{short}{year} (defined by the SSA class); give natbib the short form.
+\providecommand{\citeauthoryear}[3]{#2(#3)}
+\providecommand{\refdoi}[1]{\href{https://doi.org/#1}{#1}}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+% Figures and generated tables are read from the SRL supplement, where make_supplement.ipynb writes them.
+\graphicspath{{../../SRL/supplement/figures/}}
+\newcommand{\gentab}[1]{\input{../../SRL/supplement/tables/#1}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title{Supplemental Material for\\[4pt]
+\large The 1991 Mount Pinatubo Seismic Monitoring System: Instruments, Clocks, and the Timing of Its Records}
+\author{Glenn Thompson, John A. Power, Randall A. White and Wendy McCausland}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This supplement gives detail that supports the main article: the monitoring system from field sensor to analyst (Section~\ref{sec:system}), the radio-frequency maps (Section~\ref{sec:telemetry}), the HYPO71 control file and velocity model (Section~\ref{sec:hypo71}), the complete clock rules with further clock evidence (Section~\ref{sec:clocks}), and the instrument response and checks on the station metadata (Section~\ref{sec:response}). Figures and generated tables are made by the notebook \file{papers/SRL/supplement/make\_supplement.ipynb} in the project repository; all times are UTC unless stated.
+
+\section{The PVO monitoring system}\label{sec:system}
+
+This section follows a signal through the VDAP Mobile Monitoring System as it ran at the Pinatubo Volcano Observatory (PVO), from field sensor to analyst, using the system description of \citet{Murray_1996}, the network description of \citet{Lockhart_1996}, the reports and manuals for the hardware and software involved \citep{Lee_1988,Tottingham_1989,Murray_1989,Murray_1990,Rogers_1995,Banfill_1999,Banfill_2003,McChesney_1999}, and the products that survive. The manuals by Banfill and McChesney describe later versions of the software and hardware; where they are cited for 1991, the corresponding features date from before 1991.
+
+\subsection{Field stations and analog telemetry}
+
+Each station had a short-period seismometer and an amplifier and voltage-controlled oscillator (VCO) that converted the seismometer voltage into a frequency-modulated audio subcarrier. USGS analog VCOs of the period, for example the J502 and J512, used a deviation sensitivity of 115~Hz per 4.05~V and a stepped attenuator subtracted from a fixed gain \citep{McChesney_1999}; the attenuation column of the radio maps (Table~\ref{tab:radio}) records such settings. The Pinatubo VCO boards were designed at the Cascades Volcano Observatory by T.~L. Murray on the J502 circuit with a simpler calibration circuit, and station gains were set so that ambient noise was 100~mV peak to peak at the VCO input \citep{Lockhart_1996}. The microcontroller-based McVCO that replaced these analog VCOs dates from 1999 and was not used in 1991. Subcarriers sharing a radio frequency were combined on one link, for example the PPO components on the ``Volcano 1 phone'' path and BUGZ relayed through GRNZ.
+
+\subsection{Demodulation and digitization at PVO}
+
+At PVO a rack of USGS J101 and J110 discriminators, one per subcarrier, demodulated each channel back to an analog voltage \citep{Lockhart_1996}. The outputs drove the helicorders, which had their own clock, and were split to the analog-to-digital converters of the acquisition computers, each with its own clock:
+\begin{itemize}
+\item \textbf{WILLIE} (IBM-AT) ran MDETECT \citep{Lee_1988,Tottingham_1989} with a Data Translation DT2821 12-bit digitizer. MDETECT digitizes up to 16 channels, or 15 seismic channels and one time channel, at a nominal 100 samples/s, taking the channels in sequence \citep{Lee_1988}; the archive has 15 seismic channel identities plus the time channel, and a rate of 3125/31~Hz. It takes its start time from the PC clock and then keeps time by counting samples, ``good to about 2 seconds per day''; it digitizes a time trace but does not use it \citep{Lee_1988}. At Pinatubo that trace was an IRIG code from a free-running generator, so it gives no absolute time either; later SUDS software can decode an IRIG-E channel to correct start time and sampling rate \citep{Banfill_1999}.
+\item \textbf{SSAM} ran on the same PC, under MDETECT, with a digital signal processing board \citep{Rogers_1995}. It computes FFTs of the digitized buffers about every 5~s, averages the spectral lines in each of 16 user-defined bands, averages each band over 12 buffers (about 1 min), sends the result to a parallel port for display and writes hour-long binary files that are moved over the network. At Pinatubo, bands BN01--BN10 are contiguous 1-Hz bands from 0.5 to 10.5~Hz and BN11--BN16 are broader, overlapping bands, defined to test whether SSAM could replace RSAM or detect lahars; each FFT is of 512 samples per channel \citep{Power_1996}. \citet{Power_1996} analyzed SSAM from 13 May, but the surviving SSAM files begin on 1 June. Because SSAM shares MDETECT's PC, it shares WILLIE's clock, as the clock analysis found independently.
+\item \textbf{The Tandy Model 100} ran RSAM \citep{Murray_1989}. Its acquisition board buffers up to eight discriminator outputs per board (up to three boards per Tandy), high-passes them at 0.1~Hz, rectifies them and digitizes them with an 8-bit converter at about 50 samples/s per input. The program averages the rectified amplitude each minute and sends 10-minute averages, in ``RSAM units'', to a host computer over RS-232. It also counts ``RSAM events'': a two-second amplitude that exceeds the one before last by a set ratio (default 2) and a threshold. The published program counts events on three channels only, and the surviving EVNT files likewise have exactly three channels on 197 of their 206 days.
+\item \textbf{SLEEPY} (IBM-XT) logged tilt components, battery voltage and temperature at PPO and UBO every 10 minutes.
+\item \textbf{RICKY} (IBM-XT) logged the acoustic flow monitors installed on lahar channels from mid-1991, and we infer rainfall as well.
+\end{itemize}
+The acquisition PCs sent their products through a buffered serial printsharer to the aggregation PC (PORKY), and WILLIE's event files went over a 2~Mb/s peer-to-peer network to the analysis PCs; a 9600-baud modem on ANDY gave remote access from the Cascades and Alaska volcano observatories \citep{Murray_1996}. No step of this chain synchronized the clocks, which is why each product needs its own clock rule.
+
+\subsection{From trigger to location}
+
+MDETECT detects events with a short-term/long-term average algorithm due to John Rogers, saves the digitized waveforms of each event (up to about 120~s, with user-set pre- and post-event lengths, so that a long event may span several files), picks first P arrivals automatically and computes a preliminary location with a modified HYPO71PC \citep{Lee_1988}. The trigger thresholds used at Pinatubo are not recorded in the recovered files. The event files were copied periodically to a second PC, SQUAB, where analysts timed P and S arrivals and coda durations with PCEQ \citep{Valdes_1989}, located the events with HYPO71PC \citep{Lee_1985} using the control file in Section~\ref{sec:hypo71}, and archived the data to tape; from about 5 to 12 June SQUAB was in constant use and seldom fell more than 12~hr behind \citep{Murray_1996}. The trigger tended to miss emergent signals such as long-period events and teleseisms \citep{Lockhart_1996}, so the triggered files under-represent them. Event classes, for example long-period and hybrid events, were noted by hand in a written logbook, as at other observatories supported by VDAP at the time; no Pinatubo logbook is known to survive, so event classes are not part of the recovered record.
+
+\subsection{BOB: archiving and display}
+
+The aggregation PC stored the low-rate products (RSAM, EVNT, SSAM, tilt, lahar, rain and hand-entered values such as COSPEC SO$_2$ fluxes and daily event counts) in the BOB data system \citep{Murray_1990}. BOB data files are direct-access binary files holding one year of one measurement at a fixed rate (for example 144 points per day for 10-minute data), with $-$998 marking a missing value; aperiodic data such as COSPEC are kept in sequential files with a time for each value. BOB loads data into eight columns, where they can be averaged, offset, scaled and corrected without changing the stored files, and plots up to eight panels against a common time axis; command sequences are saved as macros that a non-specialist could run from menus \citep{Murray_1990}. The \texttt{LAST} command takes its end time from the computer's clock, so a BOB plot is labelled in whatever time the aggregation PC was set to, independently of the clocks that stamped the data.
+
+\section{Radio-frequency maps}\label{sec:telemetry}
+
+Table~\ref{tab:radio} lists the three dated radio-frequency maps recovered with the BOB archive. Each discriminator slot at PVO received one channel; the VCO centre frequency identifies its audio subcarrier and the radio frequency its UHF link. The 8 July map gives 36~dB attenuation for the normal-gain channel PI2Z and ``?'' for its low-gain companion PI2L.
+
+\gentab{radio_maps.tex}
+
+\section{HYPO71 settings}\label{sec:hypo71}
+
+A set of HYPO71 \citep{Lee_1975} control cards was recovered from the June 1991 monthly phase file, where it appears in the gap in picks between 10 and 27 June. It gives the reset test variables, sixteen station cards and a five-layer P-velocity model with $V_P/V_S = 1.78$ (Table~\ref{tab:model}). Whether every 1991 location used this model is not known; the two surviving HYPO71 summaries do not record their control files. Its velocities (3.30, 5.00, 5.70 and 6.70~km/s) all appear in the one-dimensional starting model of the later three-dimensional inversion \citep{Mori_1996b}, whose layers begin at 0, 1, 4, 7, 10 and 15~km with 3.30, 4.00, 5.00, 5.70, 6.00 and 6.70~km/s, but the layer depths differ and that model has no 8.00~km/s half-space. The same five layers remained PVO's model after the eruption: \citet{Ramos_1999}, who located the 1992 low-frequency earthquakes with HYPOELLIPSE and other programs, list them as the ``PVO-model'' after the USGS Mount St.\ Helens model, with $V_P/V_S = 1.73$ rather than 1.78 (their Table~1A). The published \textit{Fire and Mud} hypocenters were relocated with the three-dimensional model of \citet{Mori_1996b} and are not the solutions in the surviving summaries \citep{Harlow_1996}.
+
+\begin{table}[htbp]
+\centering
+\caption{HYPO71 P-velocity model from the June 1991 control cards.}\label{tab:model}
+\gentab{hypo71_model.tex}
+\end{table}
+
+\noindent The control file as recovered:
+{\scriptsize\verbatiminput{../../SRL/supplement/tables/hypo71_settings_199106.txt}}
+
+\section{Clock rules and further evidence}\label{sec:clocks}
+
+Table~\ref{tab:clockrules} reproduces \file{clock\_regimes.csv}, the rules applied wherever a raw time is read. The main article summarizes the evidence; Figures~\ref{fig:evnt}--\ref{fig:anchors2} add two independent checks.
+
+\gentab{clock_rules.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{evnt_trigger_lag}
+\caption{Correlation between hourly EVNT trigger counts (Tandy RSAM PC) and hourly counts of triggered waveform records (WILLIE), week by week, at lags of $\pm$12~h. Square-root counts with a 24-h running mean removed. Top: raw clocks. The ridge lies at $-$7~h before the 26 May reset (both PCs on Philippine time, but the DMX header clock is the wall clock + 7~h), at +1~h until 13 September (RSAM PC on Philippine time, UTC+8; header clock UTC+7), at $-$7~h once the RSAM PC moved to GMT, and at $-$8~h after daylight time ended on 27 October. Bottom: after the clock rules, 0~h throughout. Dotted lines: 26 May, 13 September, 27 October.}
+\label{fig:evnt}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{anchors_may}
+\caption{Clock anchors before and after the reset, May 1991: records 9105220C, 9105300K and 9105301M with the predicted P arrival (iasp91) from the ISC/USGS origin. Table~3 of the main article gives the measured offsets.}
+\label{fig:anchors1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{anchors_aug_sep}
+\caption{Clock anchors, August--September 1991: records 91080826, 91081528 (offset measured from pP; the record starts after the predicted P) and 9109055G.}
+\label{fig:anchors2}
+\end{figure}
+
+\section{Instrument response and station metadata checks}\label{sec:response}
+
+Table~\ref{tab:stages} gives each stage of the nominal response from ground velocity to counts, with its source. The values are kept in \file{10\_conversion/nominal\_electronics.json} in the project repository and named in a comment on every channel of the StationXML, so that a measured value can replace an assumed one and the metadata be rebuilt.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Stages of the nominal count response and their sources.}\label{tab:stages}
+\begin{tabular}{>{\raggedright}p{2.2cm}>{\raggedright}p{3.6cm}>{\raggedright\arraybackslash}p{9.6cm}}
+\toprule
+Stage & Value & Source and status\\
+\midrule
+Seismometer & L-4C: 1~Hz, damping 0.7, 170.9~V/(m/s); L-22D: 2~Hz, damping 0.707, 88~V/(m/s) & Sensor type from \citet{Lockhart_1996}; L-4C sensitivity for a 5500~$\Omega$ coil with an 8905~$\Omega$ damping shunt (manufacturer's data), L-22D a nominal EarthScope model. Coils, shunts and serial numbers not recorded.\\
+Amplifier and attenuator & $90-A$~dB & J502 unattenuated gain \citep{McChesney_1999}; $A$ from \citet{Lockhart_1996}, Appendix 1. Assumed for the boards built on the J502 circuit.\\
+VCO & 115~Hz per 4.05~V (28.4~Hz/V) & J502 and J512 deviation \citep{McChesney_1999}.\\
+Discriminator & 4.05~V per 115~Hz & J101 and J110 \citep{Lockhart_1996}; scale assumed to invert the VCO deviation \citep{McChesney_1999}. Output filter not modelled.\\
+Digitizer & 819.2~counts/V ($\pm$2.5~V, 12 bits) & DT2821 \citep{Murray_1996}; input gain 4 from the SUDS channel descriptors; range from the board specification.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The station metadata are written as three StationXML files with the same stations, channels and epochs: without responses; with the seismometer and attenuator only (output in volts); and with the full nominal response for the 13 documented pre-eruption epochs (output in counts). Where one epoch ends as the next begins, a selection-safe copy of each file ends the earlier epoch one microsecond before, so that a time on the boundary selects one epoch. Table~\ref{tab:step71} summarizes the automatic checks on these files: schema validity, overlapping epochs, undated channels, and controlled tests that rebuild the epochs from the source documents.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Checks on the network history and StationXML.}\label{tab:step71}
+\gentab{step71_checks.tex}
+\end{table}
+
+\clearpage % place every pending figure and table before the references
+\bibliographystyle{../SSAbib}
+\bibliography{../../SRL/pinatubo}
+
+\end{document}
