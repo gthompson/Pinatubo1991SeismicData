@@ -76,13 +76,9 @@ class WorkflowTests(unittest.TestCase):
             self.assertAlmostEqual(power,4.5,delta=.15)
             self.assertLess(abs(spec['frequency_hz'][np.argmax(spec[key])]-6),1)
             np.testing.assert_equal(spec[key],specs[1][key])
-        mt=w.multitaper_spectrogram(tr,2.56,.16,2.5)
-        self.assertAlmostEqual(np.trapezoid(mt.values[:,0],mt.frequencies),4.5,delta=.15)
     def test_gaps_rejected_not_compressed(self):
         tr=Trace(np.ones(2000),header={'sampling_rate':100.});tr.data=np.ma.array(tr.data,mask=False);tr.data.mask[300:500]=True
         with self.assertRaises(ValueError):w.processed_copy(tr,self.cfg)
-        mt=w.multitaper_spectrogram(tr,2.56,.16,2.5)
-        self.assertTrue(np.isnan(mt.values[:,mt.coverage<1]).all())
     def test_not_testable_artifact_is_missing_not_false(self):
         result=w.narrowband_audit(np.ones(500),50.)
         self.assertTrue(np.isnan(result['detected']));self.assertNotEqual(result['status'],'ok')
@@ -111,5 +107,19 @@ class WorkflowTests(unittest.TestCase):
         path=self.base/'publication_selection.json';path.write_text('{"run_id":"another_run"}')
         with self.assertRaises(ValueError):w.publication_figures(self.ctx)
         self.assertEqual(path.read_text(),'{"run_id":"another_run"}')
+
+    def test_stale_publication_draft_is_kept_and_replaced(self):
+        seed=self.base/'publication_selection.json'
+        seed.write_text(json.dumps(dict(status='DRAFT_REQUIRES_AUTHOR_SELECTION',run_id='old_run',example_traces=[])))
+        external=self.ctx['products']/'publication/publication_selection.json'
+        external.parent.mkdir(parents=True);external.write_text(seed.read_text())
+        try:w.publication_figures(self.ctx)
+        except Exception:pass  # figure drawing is not under test here
+        self.assertEqual(json.loads(external.read_text())['run_id'],self.ctx['run_id'])
+        self.assertEqual(json.loads((external.parent/'publication_selection.draft_old_run.json').read_text())['run_id'],'old_run')
+
+    def test_hex_ids_are_read_as_text(self):
+        path=Path(self.tmp.name)/'ids.csv';pd.DataFrame(dict(record_id=['12e4','00ff'],trace_key=['12e4:0','00ff:0'])).to_csv(path,index=False)
+        self.assertEqual(w.read_ids(path).record_id.tolist(),['12e4','00ff'])
 
 if __name__=='__main__':unittest.main()

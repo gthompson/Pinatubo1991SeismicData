@@ -1,105 +1,110 @@
-# Pinatubo pipeline notebooks
+# Pinatubo conversion notebooks
 
-The 19 numbered Python scripts in Archive.zip now have corresponding notebooks and callable local modules. Existing scripts, the launcher, and step 10 are untouched. This is a refactor of archived implementations, not a claim that every historical parsing or association assumption has been validated.
+The numbered notebooks in this folder turn the surviving 1991 PVO archive (DMX waveforms, PHA phase files, HYPO71/PINAALL hypocentres and BOB monitoring products) into a FAIR archive: MiniSEED in a SEISAN WAV database, StationXML, an ObsPy/QuakeML catalogue, a SEISAN REA database, an Antelope CSS3.0 export and tabular BOB products. All times are converted to UTC where they are read.
 
-Open the notebooks in Jupyter using a kernel with current FLOVOpy, ObsPy, pandas (supporting format="mixed"), NumPy, Matplotlib and IPython. Jinja2 is needed for LaTeX exports where used. Launch Jupyter from the pipeline folder or project root. Each notebook reads the shared conversion_config.json for input and external output roots, with per-notebook SETTINGS, a separate run cell, and returned objects for inspection. See ../CONFIGURATION.md. Diagnostic notebooks preview saved PNGs inline. No archive data processing has been run during refactoring.
+## Running
 
-The notebooks import adjacent pinatubo_steps modules with explicit keyword-only run(...) functions. There is no subprocess or argparse dependency in their execution paths. pinatubo_steps/config.py centralizes paths matching the archived shell launcher; DATA_TOP is supplied by the notebook. Keep this package alongside the notebooks. Restart the kernel after editing modules to avoid stale imports.
+- Use a kernel with the current FloVoPy checkout installed in editable mode, plus ObsPy, pandas, NumPy, Matplotlib and IPython (the `flovopy_asl` conda environment). Restart the kernel after changing FloVoPy.
+- Open Jupyter from this folder or the project root. Every notebook reads `conversion_config.json` through `lib.config.pipeline_paths`: inputs under `data_top`, outputs under `output_root` (currently `~/work/Pinatubo1991Processing/utc`). See [../CONFIGURATION.md](../CONFIGURATION.md).
+- Each notebook has a configuration cell (`SETTINGS`), a definitions cell tagged `pipeline_definitions` (functions only; tests load this cell), and a run cell. Run them top to bottom, in step order. Notebooks are committed without outputs; the executed copy of each, from the latest run, is under `executed_notebooks/` beside the output root (see `notebook_outputs.py` in the project root).
+- Code generic to VDAP data lives in FloVoPy; Pinatubo choices stay in the notebooks and in `lib/` (see [FloVoPy and `lib/`](#flovopy-and-lib)).
 
-## Order and inputs
+## Clocks and UTC
 
-| Step | Purpose | Main prerequisites |
+Each data stream was time-stamped by its own acquisition PC, and those clocks changed between Philippine time and GMT during 1991. `clock_regimes.csv` gives the rule for every stream and period; `lib/clock.py` applies it. Raw times are kept in `raw_*` columns and the rule and nominal uncertainty in `clock_*` columns. Records that cannot be placed go to `*_clock_unresolved.csv` (or, for waveforms, the failures table). The evidence is in [TIMING_AND_CLOCKS.md](TIMING_AND_CLOCKS.md).
+
+## Steps
+
+| Step | Notebook | Purpose | Needs |
+|---|---|---|---|
+| 10 | `10_dmx_to_seisanWAV` | DMX → MiniSEED in the SEISAN WAV database; UTC start times; waveform index, per-file log and failures table; optional partial-file recovery | raw DMX |
+| 11 | `11_waveform_timeseries_diagnostics` | Daily file counts and station availability | 10 |
+| 20 | `20_parse_individual_phase_files` | Individual-event PHA files → pick index (primary picks) | raw PHA |
+| 21 | `21_parse_monthly_phase_files` | Monthly PHA files → pick index (secondary picks, one block per event) | raw PHA |
+| 22 | `22_merge_picks` | Merge 20 and 21; suppress duplicate picks | 20, 21 |
+| 23 | `23_plot_pick_event_diagnostics` | Pick and source-group diagnostics; step-20/21 cross-source comparison | 20–22 |
+| 30 | `30_associate_individual_picks_with_waveforms` | Match each individual-file group to the one waveform that encloses it | 10, 22 |
+| 32 | `32_build_waveform_pick_events` | Waveform and pick-only containers (WAV+PICKS, WAV_ONLY, PICKS_ONLY) | 10, 22, 30 |
+| 33 | `33_plot_event_association_diagnostics` | Daily association bar charts | 32 |
+| 34 | `34_association_review.md` | Written review of steps 30–33 | — |
+| 35 | `35_review_multiple_pick_groups` | Waveform plots of files holding several pick groups | 32 |
+| 40 | `40_build_hypocenter_indexes` | Hypocentre indexes from `Pinatubo_all.sum` (`40_*`), PINAALL (`41_*`, original or annotated parser) and the later solutions GOLD, BRUN and PEPI (`40_gold_*`, `40_brun_*`, `40_pepi_*`) | raw hypocentre files |
+| 42 | `42_compare_hypocenter_indexes` | Exact comparison of the two indexes | 40 |
+| 43 | `43_associate_hypocenters` | Group origins from the five indexes; choose a preferred origin (PEPI > BRUN > GOLD > `Pinatubo_all.sum` > PINAALL) and a preferred HYPO71 magnitude | 40 |
+| 44 | `44_plot_hypocenters_per_day` | Daily counts of the two hypocentre sources | 40 |
+| 47 | `47_hypocenter_source_comparison` | Inventory of the five sources, clock-rule check against HYPO71, and differences between sources in the same event | 40, 43 |
+| 50 | `50_build_obspy_catalog` | Canonical ObsPy catalogue (pickle and QuakeML) with seven W/P/H composition classes | 22, 32, 43 |
+| 51 | `51_event_numbers_in_complete_windows` | Daily composition counts in reporting windows | 50 |
+| 60 | `60_prepare_bob_archives` | Unpack BOB ZIP archives (preview by default; the only notebook that changes LEGACY) | raw BOB |
+| 61–68 | `61_rsam_and_events` … `68_radio_maps` | One BOB product each: RSAM/EVNT, SSAM, tilt, rain, mudflow, COSPEC, counts, radio maps | 60 |
+| 69 | `69_bob_coverage_and_review` | Network-wide BOB availability overview | 61–68 |
+| 70 | `70_network_history_and_stationxml` | Network history, channel epochs on UTC, StationXML and audits; run last, once every dataset is on UTC | 10 (and 60–69 done) |
+| 71 | `71_validate_network_history` | Checks on the step-70 products (every trace inside an epoch) | 70 |
+| 72 | `72_external_clock_anchors` | Absolute clock check: ISC/USGS events against HYPO71, long S−P pick groups, SSAM and triggered records; analyst review of candidate records | 10, 22, 43, 62; network for the first download |
+| 80 | `80_build_seisan_rea_catalog` | SEISAN REA S-files (exports run last) | 50 |
+| 81 | `81_seisan_rea_diagnostics` | Audit of the written REA database | 80 |
+| 82 | `82_export_antelope_css3` | Antelope CSS3.0 catalogue and wfdisc, with site, sitechan and calib from the step-70 StationXML | 50, 70, 80 |
+
+Notes on specific steps:
+
+- **10.** `waveform.recover_partial` is `true` in the configuration: a damaged DMX file keeps the complete traces before its first defect, and the waveform index records `partial_recovery` and `recovery_details`. Keep those columns in any downstream provenance. An optional section plots the raw recovered traces with FloVoPy `read_dmx_file`. See FloVoPy `docs/dmx_recovery.md`.
+- **40.** Set `PARSER="original"` (default) or `"annotated"` in the PINAALL section. Annotated outputs have their own names and must be selected explicitly downstream.
+- **43.** `origin_priority` and `preferred_magnitude_sources` set the preferred origin and magnitude. Repeats of an earthquake within one file (about 200 in `b-run.sum`) stay in one group (`one_origin_per_source=False`). GOLD, BRUN and PEPI magnitudes are on other scales and are never preferred.
+- **50.** `association_policy` is `picks_then_window` (default), `one_to_one` or `nearest`. A hypocentre linked to several events under `nearest` gets a per-event copy of its origin with a unique ID.
+- **80.** `collision="shift"` moves only the S-file *name* by up to 30 s when two events share a second; event and pick times are unchanged. A manifest (`.flovopy_rea_manifest.json`) makes reruns reuse unchanged files; `overwrite=True` is needed after the catalogue changes. Untracked files are never overwritten.
+- **60–69.** Each product writes QC-schema-2 outputs (`coverage.csv`, `daily_coverage.csv`, `date_review.csv`, `review.json`, `export_status.json` and others) under `FAIR/BOB/<product>`. `OVERWRITE=False` protects existing products. Step 69 refuses incomplete or mixed products unless `ALLOW_PARTIAL=True`. RSAM/EVNT, SSAM, tilt, rain, mudflow and hourly CAB counts are converted to UTC with their acquisition PC's rule in `clock_regimes.csv`. COSPEC dates are taken as Philippine days; daily PIE counts and radio-map dates are kept as written. Rain and mudflow from 15 November, and CAB labels outside the rules, are flagged `unverified`.
+
+## FloVoPy and `lib/`
+
+Code that would serve any VDAP-era archive lives in FloVoPy. Anything that encodes a Pinatubo decision (paths, clock rules, station mappings, association and export policies) stays in the notebooks and in `lib/`.
+
+### In FloVoPy
+
+| Module | Used by | What it does |
 |---|---|---|
-| 11 | Waveform diagnostics | Step 10 waveform index |
-| 20 | Individual-event PHA parsing | Individual PHA directory |
-| 21 | Pinatubo multi-event PHA parsing | Monthly/yearly-format PHA directory |
-| 22 | Merge and suppress duplicate picks | 20 + 21 |
-| 23 | Pick/event diagnostics | 20 + 21 + 22 |
-| 30 | Authoritative pick/waveform association | 10 + 22 |
-| 32 | Waveform/pick event spine | 10 + 22 + 30 |
-| 33 | Association diagnostics | 10 + 30 + 32 |
-| 40 (includes former 41) | Separate HYPO71 and PINAALL ingestion sections | Pinatubo_all.sum plus original or annotated PINAALL |
-| 42 | Exact hypocenter comparison | 40 + chosen 41 |
-| 43 | Reconcile hypocenters | 40 + chosen 41 |
-| 44 | Daily hypocenter diagnostics | 40 + chosen 41 |
-| 50 | Consolidated catalog builder: one_to_one (default) or nearest | 22 + 32 + 43 |
-| 51 | Counts in trusted coverage windows | Chosen 50 catalog pickle |
-| 52 | Nordic REA export | Chosen 50 catalog pickle |
-| 53 | REA diagnostics | 52 |
+| `flovopy.core.vdap` | 10, 20, 21, 40 | DMX reading and conversion to a SEISAN WAV database (`read_dmx_file`, `convert_dmx_to_seisan`, with a `time_correction=` hook); phase-card decoding (`parse_vdap_phase_line`, `read_vdap_pha_file`, `read_vdap_pha_blocks`); pick clean-up (`dedupe_picks`, `filter_picks_near_median`, `split_picks_by_time_gap`); HYPO71 summary lines (`parse_hypo71_line`) |
+| `flovopy.core.dmx_recovery` | 10 (through `vdap`) | Keeps the complete traces before the first defect of a damaged DMX file |
+| `flovopy.core.clock` | `lib/clock.py` | The clock-rule engine: `ClockRegimes` reads a rule table and applies it with sequence and marker checks; `dos_mktime_wall_clock` |
+| `flovopy.core.event_utils` | 50, 51, 80, `lib/shared.py` | Time association (`associate_events_by_time`), SEED-ID splitting, ObsPy comment lookup |
+| `flovopy.seisanio.rea_export` | 80 | Catalogue to SEISAN REA, with a manifest, collision policy and fixes to ObsPy's Nordic header writer |
+| `flovopy.legacy.bob` | 61–69 | BOB archive readers (RSAM, EVNT, SSAM, tilt, tabular products) and SSAM spectrograms |
+| `flovopy.processing.spectrograms`, `flovopy.enhanced` | `20_analysis` | DPSS and Hann spectra, event-metric sidecars, CSV and Parquet exports |
 
-The combined 40_build_hypocenter_indexes.ipynb has independent summary and PINAALL sections. The PINAALL section selects original or annotated parsing. All parser implementations remain separate. Annotated outputs have separate names; explicitly select them downstream. The former v2 notebook is archived under superseded/step41. Step 50 is now consolidated: one_to_one is the default, while nearest explicitly selects the old reuse-permitting policy. Both keep the canonical output prefix. The alternate notebook is archived under superseded/step50; its import module and both command-line filenames delegate to the canonical builder.
+### Kept here (`lib/` and the notebooks)
 
-The annotated PINAALL parser preserves reported time and time-basis warnings. local_utc_offset=None leaves unresolved local times unresolved; review the catalog's transition-date annotations before using those rows in UTC association. This is historical Pinatubo policy, not generic VDAP behavior.
+- `lib/config.py`: paths from `conversion_config.json`.
+- `lib/clock.py` and `clock_regimes.csv`: which stream used which PC clock, and when it changed. The rules are Pinatubo history; the engine is FloVoPy's.
+- `lib/pha_parser.py`: the Pinatubo policy for monthly PHA files (network XB, ±60 s median trimming, splitting blocks that lack a separator, logging every trimmed pick) on top of FloVoPy's readers.
+- `lib/pha_comparison.py`: step 23's comparison of the single-event and monthly pick sources.
+- `lib/shared.py`: table and plot helpers, the XB fallback ID, the HYPO71 rule that magnitude 0.00 means none (`mark_missing_magnitudes`), and step 50's hypocentre linking (`associate_hypocenters`: through picks, then by record window).
+- In the notebooks: original and annotated PINAALL parsing, source priority, event classes, reporting windows, and the network-history reconstruction (step 70).
 
-## Small correctness changes accompanying the refactor
+### Candidates for FloVoPy
 
-- Preserve event, waveform, pick and origin identifiers as strings at the CSV boundaries in steps 22, 30, 32, 33 and 50. A synthetic test demonstrated that numeric inference in the original step 32 could separate primary picks into PICKS_ONLY while putting secondary picks into the waveform event. Keeping identifiers as strings repairs that association and preserves leading zeroes.
-- Step 52 records per-event origin provenance. The original global stats expression labelled every origin DERIVED, including real hypocenters, and checking the event after ensure_origin() could falsely claim that a derived anchor was a hypocenter. Both comments now use the recorded per-event status.
-- Step 41 v2 raises ValueError for a missing input instead of calling an argparse parser that does not exist in notebook execution.
-- Notebook settings use actual script interfaces: step 52 takes catalog_pkl, not the launcher's obsolete --quakeml; step 53 has no --db-name and uses the parser's default wavefile pattern. Step 51 was not wired into the archived launcher and now has explicit input/output settings.
+These are general enough to move if another archive needs them:
+- `parse_pha_file` in `lib/pha_parser.py`, as a monthly VDAP PHA reader;
+- `associate_hypocenters` in `lib/shared.py`, for any triggered network;
+- `mark_missing_magnitudes`, the HYPO71 convention;
+- `compare_pick_sources` in `lib/pha_comparison.py`, as a generic two-catalogue pick comparison.
 
-## Validation and limits
+## Tests
 
-All 19 notebooks pass notebook-schema and Python-syntax checks. All 19 callable modules import and accept their notebook settings. Original helper function ASTs are unchanged. The optional-parser import is relative to the local package.
+From this folder:
 
-A synthetic chain was executed through steps 20, 21, 22, 30, 32, 43, 50 alt, 51 and 52. It verifies low-gain fixed-column PHA parsing, monthly delimiters, primary/secondary suppression, primary and secondary picks in one waveform event, hypocenter association, catalog construction and real Nordic S-file output. The generated S-file retains REAL origin status. This does not replace testing against the actual legacy archive, particularly alternate PINAALL time conventions and the original step-50 association policy.
+```bash
+python -m pytest -q lib/tests tests
+```
 
-Known inherited issues and migration recommendations are in FLOVOPY_MIGRATION_REVIEW.md. Outputs follow original overwrite behavior. Step 52's collision suffixes can create duplicate S-files on reruns and are not recognized by step 53's filename matcher; use a deliberately chosen output folder and resolve that issue before treating reruns as complete inventories.
+`lib/tests` covers the clock rules, PHA parsing and comparison, shared helpers and steps 32, 43, 50, 51 and 80–82 (the notebook functions are loaded from their `pipeline_definitions` cells). `tests/` covers the BOB notebooks and products, and runs step 71's controlled network-reconstruction checks. FloVoPy has its own suite (`python -m pytest -q flovopy/tests` in the FloVoPy checkout). The configuration checks are run from the project root (see [../CONFIGURATION.md](../CONFIGURATION.md)).
 
-## Step-50 consolidation
+## Reviews and reference documents
 
-The single active Step-50 notebook uses one shared catalog builder. The default policy has changed from nearest to one_to_one. Older script filenames still work through thin compatibility entry points. Existing data products were not regenerated. Set association_policy="nearest" to reproduce the original matching policy, or use separate output prefixes to compare results. Tests cover competing events, tolerance boundaries, ties, empty/no-match inputs, unmatched hypocenters, pick-only events, leading-zero IDs, missing optional pick metadata and QuakeML readback.
+- [CODE_REVIEW_2026-11-17.md](CODE_REVIEW_2026-11-17.md): full review of steps 10–69, with status and remaining items.
+- [TIMING_AND_CLOCKS.md](TIMING_AND_CLOCKS.md) and [clock_regimes.csv](clock_regimes.csv): clock model and UTC rules.
+- `34_association_review.md`: written review of steps 30–33 on the UTC run. The earlier reviews of steps 20–23 and 40–44 described the pre-UTC run and are in `superseded/reviews/`; their findings are in the code review (§3, §4).
 
-## Step-41 notebook consolidation
+## Other files
 
-Use PARSER="original" (default) or PARSER="annotated" in the PINAALL section of 40_build_hypocenter_indexes.ipynb. Both parser modules and command-line scripts remain unchanged. Settings select the corresponding source and outputs. LOCAL_UTC_OFFSET only affects annotated parsing; its None default does not resolve local-time uncertainty. Existing data products were not regenerated.
-
-## Combined hypocenter ingestion notebook
-
-40_build_hypocenter_indexes.ipynb replaces the separate active step-40 and step-41 notebooks. Common setup is shared; settings/run/review cells are independent for Pinatubo_all.sum and PINAALL. Canonical output filenames still start with 40_ and 41_, so steps 42–44 require no changes for original input. The former active notebooks are under superseded/hypocenter_ingestion; earlier superseded variants remain archived where previously placed. No parser or command-line implementation changed.
-
-## Shared-helper extraction and FLOVOpy promotion
-
-The pipeline now imports table/time cleanup, XB fallback ID construction, plotting defaults and compatibility adapters from pinatubo_steps/shared.py. Scalar and table ID fallback now both treat missing fields as blank, rather than generating literal "nan" station/channel strings. Existing nonblank IDs are retained.
-
-Dataset-independent association, four-field SEED-ID splitting and ObsPy comment lookup live in flovopy.core.event_utils. Generic association has configurable field names and neutral output columns; no Pinatubo network, source priority or event classes are embedded. The existing Step-50 helper names remain import-compatible adapters. Install/update FLOVOpy from the edited checkout before running the pipeline in another environment.
-
-Monthly/yearly PHA block parsing, source-priority deduplication, PINAALL annotations/time conventions, trusted coverage windows and event classifications remain local and unchanged. Schema-specific build_pick/build_origin functions remain in the single Step-50 builder. Older migration recommendations above are historical; matching and metadata primitives have now been promoted, while schema/policy-dependent functions remain candidates.
-
-## Selected VDAP/REA migrations
-
-Single-event PHA ingestion now uses flovopy.core.vdap.read_vdap_pha_file. Monthly/yearly PHA grouping remains local. Step 40 adapts the corrected VDAP HYPO71 parser to its existing CSV fields. Step 43 calls ObsPy locations2degrees/degrees2kilometers directly, retaining its existing spherical-distance convention.
-
-Step 52 delegates to flovopy.seisanio.rea_export.export_catalog_to_rea. The notebook exposes collision policy and overwrite controls. Reruns reuse manifest-tracked unchanged files; untracked legacy S-files produce collision errors rather than being overwritten. Use a fresh output folder when migrating an older export. Explicit filename shifts are recorded and never change actual event times. Export reports written/reused/skipped/failed records. CLI entry points 20/40/43/52 delegate to the same modules as the notebooks.
-
-The selected work does not promote representative-event-time selection, generic pick deduplication, table-to-ObsPy conversion or diagnostics. Historical Pinatubo metadata, grouping and anchor selection remain local. See FLOVOPY_MIGRATION_REVIEW.md for current scope.
-
-## PHA cross-source validation in Step 23
-
-The final notebook section compares existing step-20 and step-21 CSVs independently of step 22. pinatubo_steps.pha_comparison.compare_pick_sources accepts copied DataFrames; compare_pick_csvs reads existing CSVs and writes nine separate 23_pha_ reports under QC/step23_pick_event_diagnostics/pha_cross_source by default. Source products and raw PHA files are not modified or reparsed.
-
-Reports include directional per-day/overall overlap at 0.05 and 1 second (configurable), mutual-unique matches, reused counterparts, all candidate pairs, signed timing summaries, unmatched rows, invalid records, date audits and nearest same-identity candidates even outside the largest tolerance. Comparison uses full normalized SEED ID and phase. Row IDs distinguish duplicates without relying on possibly duplicated pick IDs. Raw/source provenance is retained where supplied.
-
-Zero valid rows give NaN rates and no_records/invalid_only status. Missing inputs raise rather than masquerading as zero coverage. Reporting dates do not truncate cross-midnight match candidates. Invalid records and date audits include all input dates with a comparison_in_scope flag; the other per-pick reports honor reporting dates. All-candidate timing statistics can be biased by multiplicity; mutual-unique statistics are provided separately.
-
-Folder-date audits require real source-path metadata. Step 20 now adds pha_path to future outputs; existing CSVs with basenames only cannot establish folder dates. Full filename/folder mismatches are flagged, not corrected. Monthly block grouping, source-priority merging and deduplication are unaffected. The three older root-level converter/verification scripts remain historical; they are not called by this review section.
-
-## Legacy BOB conversion (step 60)
-
-Run `60_convert_legacy_bob.ipynb`, or `python 10_conversion/60_convert_legacy_bob.py` from the repository root. Use `--config PATH` for a different shared configuration and `--products counts` (or cospec/radio) for a subset. No waveform processing is required.
-
-Inputs come from `LEGACY_TOP/BOB/{COSPEC,COUNTS,RAD_FREQ}`, respecting `data_top` and optional `legacy_root`. All CSV, JSON and figure products go beneath the same conversion `output_root`, in `legacy_bob/{cospec,counts,radio}`; the existing external-output and input-overlap guards apply. No additional output-root setting is used. A manifest records input and code hashes and the effective configuration. Missing selected inputs fail preflight; no missing series is silently skipped.
-
-COSPEC retains repeated timestamps; inferred units are labeled in configuration. COUNTS retains missing values, suspected −999 sentinels, duplicate times, unexpected years and malformed dates, without repairs or combining CAB versions. Radio tables retain literal tuning precision, ditto marks and both source copies; the convenience snapshot table is emitted only after checking agreement. MAP.TXT is hashed as context, not interpreted as geographic geometry. These outputs are standardized transcriptions and diagnostics, not calibrated or fully validated scientific products.
-
-The older COSPEC entry point in `20_analysis` now delegates to step 60 and uses conversion_config.json. Its former analysis-output configuration is retained only as historical reference.
-
-### RAIN compilation
-
-Step 60 now includes `rain`. Run `python 10_conversion/60_convert_legacy_bob.py --products rain`. All daily `.DAT` files in LEGACY/BOB/RAIN compile to `output_root/legacy_bob/rain/rain_records.csv`, plus a coverage/provenance JSON and README. Both spaced and hyphenated date formats are supported. Values remain positional and uncalibrated; −998 flags, original time labels, duplicate times, raw lines and file/line provenance are retained. No timezone is assigned.
-
-Optionally set `legacy_bob.rain.source` in conversion_config.json to a RAIN ZIP or another directory. Relative paths resolve against that configuration file. ZIPs are read directly, excluding __MACOSX entries, without extracting files. Default input remains the LEGACY folder.
-
-### TILT and supporting channels
-
-`61_tilt_read_and_plot.ipynb` provides the TILT class reader, channel/coverage table, source notes, CSV export and separate-panel plots for UBO and PPO. Step 60 also accepts `--products tilt`, writing beneath the shared `output_root/legacy_bob/tilt`. Requires NumPy, pandas and Matplotlib, without an ObsPy or FLOVOpy dependency. TILT deliberately uses composition rather than RSAM inheritance: signed tilt, temperature and battery observables must not inherit amplitude-processing or UTC assumptions. The binary storage layout is the same annual 576-byte-header/10-minute-float layout. Original source notes and hashes are exported.
+- `lib/`: Pinatubo helpers used by the notebooks; see [FloVoPy and `lib/`](#flovopy-and-lib).
+- `hypo71_settings_199106.txt`: the HYPO71 control cards used in June 1991 (converted from an RTF copy): test parameters, coordinates of the 16 station-components, a five-layer P-velocity model (3.3–8.0 km/s, interfaces at 1, 4, 15 and 25 km) and Vp/Vs 1.78. Reference only; no step reads it.
+- `superseded/`: retired code kept for the record (see its README): the pre-FloVoPy BOB notebooks, the `legacy_bob` converter, early SSAM and mudflow audits, a command-line wrapper for step 60 and an old refactor manifest.

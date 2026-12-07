@@ -10,10 +10,10 @@ No archive conversion or analysis is started by editing or loading configuration
 | Setting | Default |
 |---|---|
 | Conversion `data_top` (existing archive, read inputs) | `~/Library/CloudStorage/Box-Box/thompsong/DATA/pinatubo1991` |
-| Conversion `output_root` | `~/DATA/Pinatubo1991Processing/conversion` |
-| Analysis `wav_root` (existing recordings) | `~/Library/CloudStorage/Box-Box/thompsong/DATA/pinatubo1991/FAIR/SEISAN/WAV/PNTBO` |
-| Analysis `output_root` | `~/DATA/Pinatubo1991Processing/analysis` |
-| Analysis `network_history_products` (read metadata) | `~/DATA/Pinatubo1991Processing/conversion/network_history` |
+| Conversion `output_root` | `~/work/Pinatubo1991Processing/utc` |
+| Analysis waveforms (read) | conversion `<output_root>/FAIR/SEISAN/WAV/PNTBO`; optional `wav_root` override |
+| Analysis `output_root` | `~/work/Pinatubo1991Processing/analysis` |
+| Analysis station metadata (read) | conversion `<output_root>/FAIR/metadata/network_history` (step 70) |
 
 The Box input directories exist on the inspected machine. Change these settings
 for another machine, drive, selected archive version or deliberately separate run.
@@ -27,14 +27,17 @@ notebook SETTINGS are expert escape hatches and still require deliberate paths.
 
 ## Conversion
 
-Notebook 05 writes network maps, StationXML, chronology and timing/epoch tables to
-`<conversion-output>/network_history`. Optional header rescans write under its
-`header_scan` subdirectory, leaving the shipped evidence files unchanged.
-
 Notebook 10 writes MiniSEED under `<conversion-output>/FAIR/SEISAN/WAV/PNTBO`.
-`waveform` options in the JSON control the sampling-rate argument, glob, file limit,
-overwrite and verbosity. The retained 100-Hz setting is an existing choice requiring
-the scientific check already identified; this path change does not validate it.
+`waveform` options in the JSON control the sampling rate, glob, file limit,
+overwrite, verbosity and partial-file recovery. `sampling_rate: null` keeps the DMX
+header rate (3125/31 Hz = 100.80645 Hz); a number would overwrite the header rate
+without resampling. `recover_partial: true` keeps the complete traces before the
+first defect of a damaged file and records it in the waveform index.
+
+Notebook 15 writes network history, channel epochs, StationXML and audits to
+`<conversion-output>/FAIR/metadata/network_history`, reading the station evidence
+under `LEGACY/STATION_METADATA/NETWORK_HISTORY`. The step order and products of
+every notebook are listed in `10_conversion/NOTEBOOKS_README.md`.
 
 Subsequent conversion notebooks use `<conversion-output>/pipeline_tmp` for indexes,
 logs and QC, and `<conversion-output>/FAIR` for metadata and REA. Existing old products
@@ -48,6 +51,30 @@ Set `CONFIG_FILE` in the setup cell to use another configuration, or set
 Restart the kernel after updating code so stale modules are not retained.
 Per-stage scientific parameters remain visible in notebook SETTINGS.
 
+### Times are converted to UTC
+
+`conversion_config.json` sets `"time_basis": "utc"` (the default), writes to
+`~/work/Pinatubo1991Processing/utc`, and reads the clock periods from
+`10_conversion/clock_regimes.csv`. Every time is converted where it is read:
+
+| Step | Times converted |
+|---|---|
+| 10 | waveform start times (and SEISAN names); the rule must agree with the DMX header `localtime` field and the file order |
+| 20, 21 | pick times |
+| 15 | channel epochs (field-note dates and times are Philippine time) |
+| 40 | origin times |
+| 61–65, 67 | BOB RSAM, EVNT, SSAM, tilt, rain, mudflow and hourly CAB-count labels |
+
+Raw values are kept in `raw_*` columns. The rule applied, and a nominal
+absolute-time uncertainty, are recorded in `clock_*` columns; step 50 copies the
+uncertainty into each QuakeML origin's `time_errors`. Records that cannot be
+placed are written to `*_clock_unresolved.csv` (or, for waveforms, the failures
+table) instead of the index. COSPEC dates are taken as Philippine days; daily PIE
+counts and radio-map dates are kept as written. Rain and mudflow from 15 November
+1991, and CAB labels outside the rules, are flagged `unverified`. Set `"time_basis": "recorded"` (and a different `output_root`)
+only to reproduce the uncorrected products, such as the earlier run in
+`~/work/Pinatubo1991Processing/converted`.
+
 ## Analysis
 
 Run outputs live in `<analysis-output>/notebook_workflow/<run-id>`. Persistent event
@@ -55,8 +82,8 @@ sidecars, original-sample inventories, onset caches and review registry live in
 `event_metrics_cache`, `file_inventory_cache`, `pretrigger_file_cache` and
 `window_review_registry.csv` under that same external root. Generated backups of
 configuration changes go to `config_backups` there; the deliberately edited active
-JSON remains in `20_analysis`. Network rebuilding writes to the current external
-run; otherwise metadata are read from `network_history_products`.
+JSON remains in `20_analysis`. Analysis notebook 10 copies the conversion step-70
+products into the run; it never rebuilds or writes them.
 
 `PINATUBO_ANALYSIS_OUTPUT` optionally overrides the analysis output root. Numerical
 selection, frequency bands and window policy have not been changed by this update:
@@ -64,21 +91,22 @@ current mode is all files, fixed five-second assumed noise, event to record end.
 For a controlled trial select a sample in notebook 20 or the shared JSON first.
 Do not interpret that reference window as verified quiet background.
 
-Analysis initially reads the existing Box waveform archive. If conversion creates
-a different selected waveform release, explicitly update `wav_root` to its
-`FAIR/SEISAN/WAV/PNTBO` directory before analysis. Changing conversion's output root
-does not silently change the analysis input.
+Analysis reads the UTC waveform database and station metadata written by conversion,
+located through `conversion_config.json`. Set `wav_root` in `analysis_workflow.json`,
+or `PINATUBO_WAV_ROOT`, only to analyse a different waveform tree. The waveform file
+paths and the step-70 product hashes are recorded with each run.
 
-The publication selection remains pinned to its earlier pilot. A changed run/root
-may require deliberate example reselection; it must not silently substitute new
-scientific examples. Existing cache directories in the repository are left intact.
+Notebook 60 writes a draft publication selection for the current run when none
+exists, and stops if the existing selection belongs to another run. The draft for
+the pre-UTC run is kept as `publication_selection.draft_e75d49b2bf48.json`.
+Choosing the final examples is a deliberate scientific step. Existing cache directories in the repository are left intact.
 This update does not migrate them or promise cache compatibility after code/config
 changes. Move/copy reviewed products only after checking signatures and provenance.
 
-The older combined pretrigger notebook and standalone metrics command also route
-outputs externally. The standalone command retains its own `config*.json` files;
-it is not the current notebook-analysis workflow. The historical RSAM notebook
-already targets an external Box plot folder and remains separate.
+Retired analysis code (the pretrigger pilot, the standalone metrics command with
+its `config*.json` files, the COSPEC plotter and the pre-UTC RSAM notebook) is kept in
+`20_analysis/superseded/`; see its README. RSAM and COSPEC now come from conversion
+steps 61 and 66.
 
 ## Configuration checks
 

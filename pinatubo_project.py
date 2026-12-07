@@ -37,7 +37,7 @@ def output_path(stage,*parts,create=False):
     else:
         import sys
         if str(PROJECT_ROOT/'10_conversion') not in sys.path:sys.path.insert(0,str(PROJECT_ROOT/'10_conversion'))
-        from pinatubo_steps.config import pipeline_paths
+        from lib.config import pipeline_paths
         folders={'10_conversion':Path(pipeline_paths()['OUTPUT_ROOT']),
                  '20_analysis':analysis_products_root(read_config(PROJECT_ROOT/'20_analysis/analysis_workflow.json'),PROJECT_ROOT/'20_analysis'),
                  'testing':root/'testing','runtime':root/'_runtime'}
@@ -57,7 +57,8 @@ def input_path(name):
     if name=='waveform_root':
         afile=PROJECT_ROOT/'20_analysis/analysis_workflow.json';a=read_config(afile)
         if a.get('wav_root'):return resolve_path(a['wav_root'],relative_to=afile.parent)
-        return input_path('data_top')/'FAIR/SEISAN/WAV'/conversion.get('database','PNTBO')
+        # Default: the UTC SEISAN WAV database written by conversion step 10.
+        return _conversion_artifact('SEISAN_WAV_DB')
     raise KeyError(name)
 
 
@@ -83,7 +84,7 @@ def resolve_artifact(path):
     """
     path=Path(path).expanduser()
     mappings=[(PROJECT_ROOT/'20_analysis/products',output_path('20_analysis')),
-              (PROJECT_ROOT/'10_conversion/network_history/products',output_path('10_conversion','network_history')),
+              (PROJECT_ROOT/'10_conversion/network_history/products',network_products()),
               (input_path('data_top')/'pipeline_tmp',_conversion_artifact('TMP_DIR')),
               (input_path('data_top')/'FAIR/metadata',_conversion_artifact('FAIR_META_DIR'))]
     for old,new in mappings:
@@ -105,14 +106,15 @@ def analysis_products(config=None, *, override=None):
 
 
 def network_products():
-    return output_path('10_conversion','network_history')
+    return _conversion_artifact('NETWORK_HISTORY_OUTPUT')
 
 
-def network_input(name, source_data):
-    # Historical evidence remains in source; header refreshes are generated data.
+def network_input(name):
+    """A step-70 product, else the same-named file among step 70's source evidence."""
     for generated in [network_products()/name,network_products()/'data'/name]:
         if generated.exists():return generated
-    return Path(source_data)/name
+    reference = _conversion_artifact('NETWORK_HISTORY_INPUT') / name
+    return reference if reference.exists() else network_products()/name
 
 
 def test_directory(*parts, create=True):
@@ -122,5 +124,5 @@ def test_directory(*parts, create=True):
 def _conversion_artifact(key):
     import sys
     if str(PROJECT_ROOT/'10_conversion') not in sys.path:sys.path.insert(0,str(PROJECT_ROOT/'10_conversion'))
-    from pinatubo_steps.config import pipeline_paths
+    from lib.config import pipeline_paths
     return Path(pipeline_paths()[key])
