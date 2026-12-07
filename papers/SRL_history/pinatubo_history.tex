@@ -1,0 +1,256 @@
+\documentclass[linenum]{SSA-SRL}
+\pdfoutput=1
+\switchlinenumbers* % SSA class + lineno v5 put numbers in the gutter; this restores outer margins
+
+% DRAFT of paper 1 of 2 (SRL, Historical Seismologist). Paper 2 (ESSD) describes the recovered archive.
+% Text and numbers are drawn from papers/SRL/pinatubo_srl.tex and its supplement (commit 912fee4);
+% figures and generated tables are read from there, so they stay in step with the notebooks.
+
+\citethisauthor{Thompson, G., J.~A. Power, R.~A. White, and W. McCausland}
+\doi{00.0000/000000000}
+\recdate{00 Month 2026}
+
+\graphicspath{{../SRL/figures/}{../SRL/supplement/figures/}}
+
+\newcommand{\file}[1]{\texttt{#1}}
+% The generated epoch table (from make_supplement) uses booktabs rules; the SSA class defines \toprule and \botrule only.
+\providecommand{\midrule}{\hline}
+\providecommand{\bottomrule}{\botrule}
+
+\begin{document}
+
+\title{The 1991 Mount Pinatubo Seismic Monitoring System: Instruments, Clocks, and the Timing of Its Records}
+
+\author[*1\orc{0000-0002-9173-0097}]{Glenn Thompson}
+\author[2]{John A. Power}
+\author[3]{Randall A. White}
+\author[4]{Wendy McCausland}
+
+\affil[1]{School of Geosciences, University of South Florida, Tampa, Florida, U.S.A.}{\auorc[https://orcid.org/]{0000-0002-9173-0097}{(GT)}}
+\affil[2]{Retired; formerly U.S. Geological Survey, Alaska Volcano Observatory, Anchorage, Alaska, U.S.A.}{}
+\affil[3]{Retired; formerly U.S. Geological Survey, California Volcano Observatory, Menlo Park, California, U.S.A.}{}
+\affil[4]{U.S. Geological Survey, Cascades Volcano Observatory, Volcano Disaster Assistance Program, Vancouver, Washington, U.S.A.}{}
+\corau{*Corresponding author: thompsong@usf.edu}
+
+\begin{abstract}
+In April and May 1991 a joint PHIVOLCS--USGS team installed a radio-telemetered seismic network on Mount Pinatubo and a PC-based observatory at Clark Air Base, weeks before one of the largest eruptions of the twentieth century. Its digital records have now been recovered, and using them requires knowing how the system worked. We reconstruct it from published accounts, manuals, field notes and the records themselves: the stations and their sensors, amplifier settings and radio relays; the acquisition computers and what each recorded; and the history of every computer's clock. Each acquisition computer stamped its products with its own clock, set to Philippine time or GMT at different times, and the seismic acquisition software converted its computer's time as if it were in California. As recovered, waveforms, picks, hypocenters and amplitude products disagreed by up to 15~hr, and only 12.9\% of hypocenters fell inside a waveform record. Encoding the clock history as explicit rules and converting every time to UTC brings this to 97.3\%. Arrivals of regional and teleseismic earthquakes in the triggered records show residual errors of $-$23 to $+$12~s after the main clock reset, so we assign a nominal 25~s uncertainty, and 60~s before it. From the field synopsis and the equipment documentation we also build station metadata for every channel epoch to 16 June, with a nominal response from ground velocity to counts whose predicted noise level agrees with the recorded noise to within a factor of about two. The result is what a user of the 1991 records needs to know: when each sample was recorded, by which instrument, and how it was scaled.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Mount Pinatubo's 1991 unrest grew into one of the largest eruptions of the twentieth century while scientists of the Philippine Institute of Volcanology and Seismology (PHIVOLCS) and the U.S. Geological Survey (USGS) Volcano Disaster Assistance Program (VDAP) were still assembling the means to watch it. A network of seven telemetered seismic stations and a small observatory of networked personal computers (PCs) were set up in a few weeks, and the forecasts made from them informed the evacuations that preceded the climactic eruption of 15 June \citep{Harlow_1996,Wolfe_1996}. The accounts in \textit{Fire and Mud} describe the crisis, the network and the acquisition software \citep{Newhall_1996,Lockhart_1996,Murray_1996}, but no single account follows a signal from the ground to the stored record, and none records how each computer kept time.
+
+The surviving records have been assembled from copies kept by participants: triggered waveform files, analyst phase cards, hypocenter summaries, and the amplitude, tilt, rain and lahar products of the observatory's BOB data system \citep{XB_1991}. A companion paper describes that archive and its conversion to standard formats. Here we describe the system that produced it, because the records cannot be used correctly without it. The largest obstacle turned out to be time. The Pinatubo Volcano Observatory (PVO) had no satellite or GPS time reference; every product was stamped by the clock of the PC that acquired it, those clocks were set to Philippine time or to GMT at different times, and the seismic acquisition software converted its PC's time as if the PC were in California. As recovered, the products disagreed by up to 15~hr.
+
+We reconstruct the network and its telemetry, the observatory's computers, the station metadata and instrument responses, and the clock history of every product, and we bound the residual error with arrivals of distant earthquakes. We give most detail to the period up to 16 June, when the pre-eruption network was in place and the precursory sequence was recorded. VDAP deployed similar mobile monitoring systems at later crises, including the analog network installed on Montserrat in 1995, whose records have been recovered in the same spirit \citep{Thompson_2020}. The problem of several independent clocks behind one observatory's products was probably common to early-digital volcano observatories, and the approach used here should transfer to their records.
+
+\section{The Network}
+
+PHIVOLCS's first observations used portable recorders that were not part of the later telemetered network. The VDAP deployment brought signals by radio to PVO at Clark Air Base. The field synopsis \citep{Lockhart_1996} records a temporary Lily Hill station on 25 April, PIE on 30 April, and CAB and UBO on 1 May; PPO, BUR, BUG and GRN followed in May, and the network was complete on 13 May \citep{Power_1996}. The stations lay 1 to 19~km from the summit (Fig.~\ref{fig:network}). By early June the recorded components were BUGZ, BURZ, CABZ, GRNZ, PIEZ, PPOZ, PPON, PPOE and UBOZ.
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.48\textwidth]{fig_network_early}\hfill
+\includegraphics[width=0.48\textwidth]{fig_network_later}
+\caption{Station configurations of the (a) initial network in early June and (b) later network in July--August 1991 (triangles; labels are legacy station names; star, approximate summit). Panel (b) shows every station identity found in July--August waveform headers; continuous operation and exact deployment dates are not verified. The background is modern 15-arcsec relief, not the 1991 surface. The datum of the historical coordinates is unresolved, and PVO and the repeater sites are not plotted because their positions are unverified.}
+\label{fig:network}
+\end{figure*}
+
+The stations followed the standard USGS analog telemetry design. Each had a short-period seismometer: a Mark Products L-4 1-Hz vertical, buried about 1~m deep in a cement pad, except at PPO, where a three-component 2-Hz L-22D replaced the L-4 on 12 May. An amplifier and voltage-controlled oscillator (VCO) turned the seismometer voltage into a frequency-modulated audio subcarrier. The VCO boards were designed at the Cascades Volcano Observatory by T.~L. Murray on the circuit of the USGS J502, with a simpler calibration circuit \citep{Lockhart_1996}; like the J502, they subtracted a stepped attenuation from a fixed gain \citep{McChesney_1999}. Station gains were set so that ambient noise was 100~mV peak to peak at the VCO input, which required attenuations of 18 to 36~dB \citep{Lockhart_1996}. The subcarriers follow the standard USGS plan of 340~Hz spacing from 680 to 3060~Hz, each shifted by at most about $\pm$125~Hz by the signal, so several stations can share one voice-grade radio or telephone channel \citep{McChesney_1999}.
+
+Subcarriers were combined and sent by UHF radio, at about 406--418~MHz, to PVO. Ridges and canyons blocked direct paths from several sites, so signals were relayed: BUGZ through GRN, BURZ through PPO, and the PPO components and other channels over the Bunker Hill radio and microwave link (Fig.~\ref{fig:telemetry}). Dated radio-frequency maps from 14 May, 27 June and 8 July record the discriminator slots, VCO subcarriers, attenuations and relay paths. Analog FM telemetry has no bit depth; its dynamic range, limited by the subcarrier deviation and the noise of the radio path, was about 40~dB, well below the 72~dB of the digitizer. \citet{Lockhart_1996} list this as one of the network's main limitations: gains set for the small early events left the larger later signals off scale.
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.9\textwidth]{telemetry}
+\caption{Documented pre-eruption telemetry, schematic rather than geographic \citep[after][]{Lockhart_1996,Murray_1996}. The Bunker Hill link was lost on 11 June; an attempt to use Crow's Nest on 14 June failed and is not shown as a route.}
+\label{fig:telemetry}
+\end{figure*}
+
+The network was lost in the climactic phase. UBO's signal failed at 22:00 local time on 11 June, the Bunker Hill link was vandalized the same day, taking BUR and PPO with it, and PIE, BUG and GRN were destroyed or silenced on 15 June \citep{Lockhart_1996}. CAB, the last station recording, stopped when the observatory was abandoned at about 15:00 local time (07:00~UTC) on 15 June. Stations were redeployed in late June, and six were locating earthquakes again by 29 June \citep{Mori_1996a}; the later network recorded BUG, CAB, CRW, DON, FNG, PI2 and QAD. No waveforms, picks or hypocenters survive from 11 to 29 June \citep[consistent with][]{Hoblitt_1996}.
+
+\section{The Observatory}
+
+At PVO, UHF radios with 9-dB-gain Yagi antennas fed a rack of USGS J101 and J110 discriminators, one per subcarrier, which turned each channel back into an analog voltage \citep{Lockhart_1996}. The discriminator outputs drove the helicorders, which had their own clock, and were split to the analog-to-digital converters of the acquisition PCs of the Mobile Monitoring System \citep{Murray_1996}. Each PC stamped its products with its own clock (Fig.~\ref{fig:pvo}).
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.9\textwidth]{fig_pvo_system}
+\caption{The PVO data acquisition system in its initial 1991 configuration \citep[after][]{Murray_1996}. Each acquisition PC (WILLIE, the Tandy RSAM computer, SLEEPY and RICKY) stamped its products with its own clock. The aggregation PC collected products but timed none of them, and neither aggregation nor LAN transfer synchronized the clocks. Labelled cadences describe products and transfers, not native sampling rates.}
+\label{fig:pvo}
+\end{figure*}
+
+\begin{itemize}
+\item \textbf{WILLIE} (IBM-AT) ran MDETECT \citep{Lee_1988,Tottingham_1989} with a Data Translation DT2821 12-bit digitizer. MDETECT samples up to 16 channels, here 15 seismic channels and a time channel, in sequence at a nominal 100 samples/s; the header rate, 100.80645~Hz, is 3125/31~Hz. It detected events with a short-term/long-term average trigger, wrote each event (up to about 120~s, with a pre-event window) as a PC-SUDS demultiplexed (DMX) file \citep{Ward_1989}, picked first P arrivals and computed a preliminary location. The trigger tended to miss emergent signals such as long-period events and teleseisms \citep{Lockhart_1996}. The time channel carried an IRIG code from a free-running generator, so it gives no absolute time.
+\item \textbf{SSAM} ran on WILLIE under MDETECT \citep{Rogers_1995}, averaging spectral amplitudes in 16 bands about once a minute: BN01--BN10 are 1-Hz bands from 0.5 to 10.5~Hz, and BN11--BN16 are broader overlapping bands \citep{Power_1996}.
+\item \textbf{A Tandy Model 100} ran RSAM \citep{Murray_1989}. It digitized discriminator outputs at 8 bits and about 50 samples/s, averaged the rectified amplitude each minute, and reported 10-minute averages and counts of ``RSAM events'' (two-second amplitude jumps) on three channels (EVNT).
+\item \textbf{SLEEPY} (IBM-XT) logged tilt, battery voltage and temperature at PPO and UBO every 10 minutes, and \textbf{RICKY} (IBM-XT) logged acoustic flow monitors on lahar channels and, we infer, rainfall.
+\end{itemize}
+Event files went over a 2~Mb/s peer-to-peer network to a second PC, SQUAB, whose clock followed WILLIE's. There analysts timed P and S arrivals with PCEQ \citep{Valdes_1989} and located the events with HYPO71PC \citep{Lee_1985}; from about 5 to 12 June SQUAB was in constant use and seldom more than 12~hr behind \citep{Murray_1996}. A set of HYPO71 control cards survives in the June monthly phase file, with sixteen station cards and a five-layer P-velocity model (3.30, 5.00, 5.70, 6.70 and 8.00~km/s, with layer tops at 0, 1, 4, 15 and 25~km) and $V_P/V_S = 1.78$; the same layers, with $V_P/V_S = 1.73$, were still PVO's model in 1992 \citep{Ramos_1999}. Event classes were noted by hand in a logbook, which is not known to survive.
+
+The other products went through a buffered serial printsharer to an aggregation PC (PORKY, or DAVE/ANDY) running BOB \citep{Murray_1990}, which stored each measurement in an annual binary file at a fixed rate, with $-$998 for a missing value, and plotted up to eight series on one time axis. BOB's plots were labelled in whatever time its own PC was set to, but that clock stamped none of the data. A shared archive therefore does not mean a shared clock.
+
+The PC clocks were set by hand from WWV radio time signals, and the PCs were meant to be rebooted daily, which was often not done in the first weeks; the PC and RSAM clocks were found on several occasions to have drifted by several minutes \citep{Lockhart_1996}. MDETECT read the PC clock at start-up and then kept time by counting samples, ``good to about 2 seconds per day'' \citep{Lee_1988}. A GOES satellite clock was on hand but could not receive signals in the Philippines, and no GPS clock was in use.
+
+\section{Station Metadata and Instrument Response}
+
+We build the station metadata as StationXML. The primary source is the field synopsis of \citet{Lockhart_1996}, Appendix~1, which gives each station's installation date, site, sensor and VCO attenuation, and later changes. Its dates are Philippine time (UTC$+$8): a date-only entry becomes local midnight, 16:00~UTC the previous day, and timed entries are converted exactly, so CAB's change from 30 to 24~dB attenuation at 12:45 local time on 5 May starts a new epoch at 04:45~UTC. PPO's L-22D had its vertical at 24~dB and horizontals at 30~dB, with the vertical reset to 30~dB on 30 May. GRN's attenuation was never written down; 24~dB was inferred after the eruption from VCO calibration pulses on the seismograms, an analysis that also corroborated the relative settings at UBO, PIE and LIL \citep{Lockhart_1996}. Helicorder notes compiled in 2025 describe L-1 sensors at PIE and UBO and a three-component L-22 at CAB; we keep the synopsis and record the conflict. Coordinates come from the pre-eruption station table, with alternatives kept in the metadata; CAB differs by about 1.25~km and BUR by about 280~m between sources.
+
+Where the records and the documents disagree, the records decide the epoch and the difference is recorded. UBO recorded from 12:10~UTC on 30 April, before its documented installation on 1 May (local). Several station names continue in the waveform headers after their documented ends, BUR to 21 June, PIE, PPO and UBO to 22 June and GRN to 25 June, so those traces get epochs of their own with the sensor marked unknown. Table~\ref{tab:epochs} lists every channel epoch that begins before 17 June, and Figure~\ref{fig:epochs} compares all 33 channel epochs with the days on which each channel recorded; every one of the 152,933 archived traces falls inside an epoch of its channel.
+
+\begin{table*}
+\tbl{Channel epochs beginning before 17 June 1991 (UTC). Gain is the nominal VCO amplifier gain (90~dB less the attenuation); sensitivity is the nominal count response at 5~Hz, also given as ground displacement per count at 5~Hz. Noise is the median peak-to-peak amplitude, in counts, of the first 5~s of up to 60 records in the first three days of the epoch, with the number of records; the 100~mV setting corresponds to 82 counts. Epochs without a documented sensor, and tilt channels, have no seismic response.\label{tab:epochs}}
+{\scriptsize\input{../SRL/supplement/tables/response_epochs.tex}}
+{}
+\end{table*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{channel_epochs}
+\caption{Channel epochs in the network history (gray bars, UTC) and UTC days with at least one recorded trace (black ticks). Epoch bounds from field notes dated in Philippine time are converted to UTC; LIL is the temporary Lily Hill station of late April, which left no surviving waveforms.}
+\label{fig:epochs}
+\end{figure*}
+
+No calibration of the 1991 electronics survives, so we build a nominal response from values documented for each type of equipment. The seismometers are modelled as an L-4C (1~Hz, damping 0.7, 170.9~V/(m/s) for a 5500~$\Omega$ coil with an 8905~$\Omega$ shunt) and an L-22D (2~Hz, damping 0.707, 88~V/(m/s)). For the VCO we take the J502's unattenuated gain of 90~dB, less the recorded attenuation, and its deviation of 115~Hz per 4.05~V \citep{McChesney_1999}. The discriminators are taken to invert that deviation, since \citet{McChesney_1999} notes that the VCO amplifier output and the discriminator output have about the same amplitude. WILLIE's DT2821 has a $\pm$10~V range and input gains of 1, 2, 4 and 8; the SUDS channel descriptors record a gain of 4 on the seismic inputs, giving $\pm$2.5~V and 819.2~counts/V. The sensitivity at 5~Hz is then
+\[
+S = S_\mathrm{sensor}\times10^{(90-A)/20}\times819.2\ \mathrm{counts\,(m/s)^{-1}},
+\]
+with $A$ the attenuation in dB: $5.6\times10^{8}$ counts per m/s for an L-4 at 18~dB. The discriminator and anti-alias filters are unknown and not modelled, so the response is meant for the passband around 1--10~Hz. The 90~dB is a property of the USGS J502, not a measurement of the boards used, and we attach $\pm$6~dB to it, a factor of two in amplitude. Epochs after the eruption, whose sensors and settings are unknown, have no response.
+
+One check is possible. Gains were set for 100~mV of ambient noise at the VCO input, which the model turns into 82~counts. The pre-trigger noise in the first days of each documented epoch has medians of 37 to 159 counts, a median ratio of 1.4 to the prediction, and shows no relation to attenuation settings that range over 18~dB (Table~\ref{tab:epochs}), as expected if each station's gain was set to give the same noise. The check tests the VCO, discriminator and digitizer together, not the seismometer or amplifier gain. The PPO L-22D epochs are low (37--59 counts), which may reflect the sensor model, the site, or a setting that was not recorded. The StationXML is written in three versions: without responses, with the sensor and attenuator only (output in volts), and with the full nominal response; each assumed value is named in the file.
+
+\section{Clocks}
+
+\subsection{The problem}
+
+Before any correction, the main products disagreed. Waveform start times and hypocenter origins were offset by about 7~hr, so that only 12.9\% of origins fell inside a waveform record. Picks from the monthly phase files agreed with the waveforms in May and early June but not later, and RSAM labels matched the waveforms neither in May nor in June. Offsets of hours are systematic and can be traced to how each system kept time.
+
+\subsection{The seismic PC}
+
+We distinguish the DMX header time H, as read by ObsPy \citep{Beyreuther_2010,Krischer_2015}, from W, the wall clock of WILLIE. Five independent lines of evidence show that MDETECT converted W to an epoch as if the PC were in California, using the DOS default time zone \texttt{TZ=PST8PDT}, so that H $=$ W $+$ 7~hr during U.S. Pacific daylight time and W $+$ 8~hr after it ended at 02:00~PDT on 27 October 1991:
+\begin{itemize}
+\item From 26 May, each DMX filename date equals the date of H $-$ 7~hr, and of H $-$ 8~hr from 28 October.
+\item Hypocenter origins, computed by analysts on W, equal H $-$ 7~hr in every week from May to August: 82--100\% of origins have a waveform record starting 0--20~s before origin $+$ 7~hr, while offsets of 0, 6, 8 and 9~hr give chance-level matches.
+\item The lag of maximum cross-correlation between RSAM event counts and the waveform trigger rate steps from $-$7 to $-$8~hr on the same date as the filename change.
+\item J. Power (written comm., 2026) recalls that MDETECT ``always assumed that the computer was in California and corrected the time to GMT.''
+\item \citet{Murray_1996} report that MDETECT stamped event data with the PC clock plus 8~hr, ``the time correction needed for G.m.t. in California,'' but SSAM data with the PC clock alone.
+\end{itemize}
+
+WILLIE's wall clock was itself on Philippine time until 26 May and on GMT afterwards. In the original file order, file \file{91052617} (H 15:41) is followed by \file{9105261G} (H 08:40): the clock went back 8~hr. The original HYPO71 summary, \file{PINAALL.DAT}, jumps back at the same point, from line 217 (08:31) to line 218 (01:40), and line 218 plus 7~hr is file \file{9105261G}. The SUDS field \texttt{localtime} is 0 in every file up to \file{91052617} and $-$25,200~s ($-$7~hr) from \file{9105261G} through December, so a new MDETECT version was installed at the reset, consistent with Power's recollection that H. Harlow installed one and set the clock to GMT ``on or about May 25'' \citep[see also][]{Murray_1996}. The reset fell at about 00:41--01:40~UTC on 26 May, so wall-clock times between about 00:41 and 08:41 that day occur twice. Waveforms in that window are placed by requiring the header field and the file order to agree, which they do for all 21,459 files; picks and \file{PINAALL.DAT} records are placed by line order.
+
+The phase picks changed clock in June. The single-event phase files (3--16 June) and the monthly picks up to 10 June are on H: all fall inside waveform records at zero offset. From 27 June the monthly picks are on W, and 88--100\% fall inside waveform records once 7~hr is added. The change lies in a gap with no picks between 10 and 27 June that also holds the new HYPO71 control cards. Later relocations follow the clock of the times they were computed from: the 1992--93 reprocessing (\file{GOLD.SUM}) and the relocations of \citet{Jones_2001} repeat HYPO71 origin times and are on W, while a 2001 reprocessing (\file{b-run.sum}) follows the monthly picks.
+
+\subsection{The other computers}
+
+Each of the other products was tested against a product already on UTC.
+\begin{itemize}
+\item \textbf{RSAM and EVNT} (Tandy). Cross-correlating EVNT counts with the waveform trigger rate shows that the labels were Philippine time from 9 May to about 09:00 on 13 September ($\pm$3~hr) and GMT afterwards. Each 10-minute value is labelled at the end of its window. On 10 November one block of labels is on Philippine time again. From 2 to 9 May the labels equal H, which we cannot explain.
+\item \textbf{SSAM} (WILLIE). Station by station, SSAM labels are 8~hr behind RSAM until 13 September and match it afterwards ($r = 0.72$--0.99), so SSAM was on GMT from its first surviving data on 1 June, like WILLIE after the reset.
+\item \textbf{Mudflow and rain} (RICKY). Despite file headers saying ``converted from GMT to local,'' mudflow amplitudes match RSAM at $-$8~hr until 12 September and at 0~hr from 15 September; rain matches mudflow throughout. Files from 15 November have a new format and nothing to test against.
+\item \textbf{Hourly CAB counts}, entered by hand, match EVNT at $-$8~hr until 13 September and at 0~hr afterwards, despite a ``TIME IN GMT'' header.
+\item \textbf{Tilt} (SLEEPY) labels are Philippine time: battery charging starts at the 07:00 label and peaks at 11:00--14:00 each day.
+\end{itemize}
+RSAM, mudflow and the CAB counts all change from Philippine time to GMT around 13 September. These were separate computers, so the change looks like an operational decision, not one shared clock.
+
+\subsection{Rules}
+
+We encode the history as a table of rules, one row per product and period: the interval on the product's own raw clock, an optional sequence bound and header marker, the offset to UTC, a nominal absolute uncertainty, a confidence label and the evidence (Fig.~\ref{fig:clockrules}, Table~\ref{tab:corrections}). A generic engine applies the table wherever a raw time is read, rejecting records that match no rule or more than one, and every product keeps the raw time beside the corrected one. The effect is large (Fig.~\ref{fig:timing}): the fraction of HYPO71 origins inside a waveform record (from 10~s before its start to its end) rises from 12.9\% to 97.3\%, and is above 89\% in every week. By month, picks inside waveform records rise from 77\% to 99.4\% in June and from 10--14\% to 95--98\% in July and August, and RSAM event counts match the waveform trigger rate at zero lag in every window from May to December.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{fig_clock_rules}
+\caption{Clock rules by data product: the offset added to each raw time to obtain UTC. Rule boundaries are on each product's own raw clock. H, W, R, L, C and T are the clocks of the DMX headers, WILLIE's wall clock, the Tandy RSAM computer, RICKY, the hand-entered CAB counts and SLEEPY. Short rules resolving the repeated hours of 26 May by file or line order are omitted.}
+\label{fig:clockrules}
+\end{figure*}
+
+\begin{table*}
+\tbl{Corrections applied (raw time $+$ correction $=$ UTC) and nominal absolute uncertainties.\label{tab:corrections}}
+{\small\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{0.25\textwidth}lp{0.15\textwidth}p{0.17\textwidth}p{0.15\textwidth}p{0.1\textwidth}@{}}
+\toprule
+\textbf{Data} & \textbf{Clock} & \textbf{Before 26 May} & \textbf{26 May--27 Oct} & \textbf{After 27 Oct} & \textbf{Uncertainty} \trowsep
+Waveforms (DMX headers) & H & $-$15 hr & $-$7 hr & $-$8 hr & 60 s; 25 s after reset \trowsep
+Single-event picks; monthly picks and \file{b-run.sum} to 10 Jun & H & $-$15 hr & $-$7 hr & -- & as waveforms \trowsep
+Monthly picks and \file{b-run.sum} from 27 Jun & W & -- & 0 & 0 & 25 s \trowsep
+HYPO71 summaries; \file{GOLD.SUM}; \citet{Jones_2001} & W & $-$8 hr & 0 & 0 & 60 s; 25 s after reset \trowsep
+SSAM & W & (no data) & 0 & 0 & 60 s \trowsep
+RSAM, EVNT & R & $-$15 hr (2--9 May)$^{a}$; $-$8 hr & $-$8 hr to 13 Sep, then 0 & 0 ($-$8 hr on 10 Nov) & 300 s \trowsep
+Hourly CAB counts & C & (no data) & $-$8 hr to 13 Sep, then 0 & 0 & 1800 s \trowsep
+Rain, mudflow & L & (no data) & $-$8 hr to 13 Sep, then 0 & 0 to 15 Nov; unverified after & 600 s \trowsep
+Tilt & T & (no data) & $-$8 hr & (no data) & 3600 s \\
+\botrule
+\end{tabular*}}
+{$^{a}$The 2--9 May rule (labels equal to H) is unexplained and has low confidence.}
+\end{table*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{fig_timing_effect}
+\caption{Weekly fraction of the 8,233 HYPO71 hypocenter origins that fall inside a waveform record (from 10~s before its start to its end), on the recorded clocks of both products (red) and after converting both to UTC (blue).}
+\label{fig:timing}
+\end{figure*}
+
+\subsection{Drift}
+
+The rules remove offsets of hours, not drift. Comparing RSAM with summed SSAM bands day by day measures the Tandy clock against WILLIE's directly (Fig.~\ref{fig:drift}). Of 465 station-days from 1 June to 22 November, 412 correlate with $r \ge 0.5$, and 411 of those lie within 4 minutes of zero lag after the rules are applied. The lag moves in a sawtooth, growing by about a minute a day and jumping back when one of the computers was restarted. MDETECT's sample counting and WILLIE's daily restarts suggest that most of this drift is in the Tandy's clock, but the comparison alone cannot say which clock moved. The drift is not corrected; it lies within the 300~s uncertainty assigned to RSAM labels.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{fig_ssam_rsam_lag}
+\caption{Daily lag between RSAM (Tandy clock) and the 10-minute mean of summed SSAM bands (WILLIE clock), per station pair (dots) and daily median (line), on UTC. The sawtooth is drift between the two computers, reset when one was restarted. Lags beyond $\pm$10~min are not shown.}
+\label{fig:drift}
+\end{figure*}
+
+\section{Absolute Time}
+
+Relative timing within a waveform file is good to a sample, and because picks and hypocenters were made from the same PC's waveforms, drift does not affect how they associate. It does affect their absolute time, and without an external time reference the only independent check is the arrival of earthquakes whose origin times are known from global networks. We predicted first-P arrival times at Pinatubo for ISC \citep{ISC_2024} and USGS \citep{USGS_2017} events from May to November 1991, within 6$^\circ$ ($M \ge 3$) and worldwide ($M \ge 6$), with TauP \citep{Crotwell_1999} in iasp91 \citep{Kennett_1991}, and reviewed every triggered record holding a predicted P from an event of $M \ge 4.5$ (Fig.~\ref{fig:anchors}). The local hypocenters cannot serve: no HYPO71 origin lies beyond 49~km of the volcano, and the nearest HYPO71 origins to global-catalog events within 80~km differ from them by tens of seconds, which rules out errors of minutes but cannot measure seconds.
+
+Six records show a distant arrival with low frequency and little moveout across the network (Table~\ref{tab:anchors}). Two independent events on 30 May, a regional $M$~4.6 at 591~km and 100~km depth and an $M$~7.0 off the Alaska Peninsula, both arrive about 12~s after their predicted P. Later anchors give $-$23~s (8 August), $+$4~s relative to pP (15 August) and $+$9~s (5 September), and before the reset a teleseism on 21 May arrives 40~s before its predicted P. The offsets change sign from day to day, as expected of drift of about 2~s a day with occasional restarts, so no correction is applied. Four of the five post-reset anchors exceed the 5~s that MDETECT's specification would suggest. We therefore assign provisional nominal uncertainties of 25~s after the reset and 60~s before it. These values encompass the observed residuals but are not statistical bounds, and larger errors may occur between anchors.
+
+\begin{table}
+\tbl{Clock anchors from distant earthquakes in triggered records. Offset is the first clear arrival minus the predicted arrival of the reference phase; positive means waveform times are late (the clock was fast).\label{tab:anchors}}
+{\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+\textbf{Date (1991)} & \textbf{Record} & \textbf{Event} & \textbf{Offset} \trowsep
+21 May$^{a}$ & 9105220C & $M$ 6.6, 2,602 km & $-$40 s \trowsep
+30 May & 9105300K & $M$ 4.6, 591 km & $+$12 s \trowsep
+30 May & 9105301M & $M$ 7.0, 7,863 km & $+$12.5 s \trowsep
+8 Aug & 91080826 & $M$ 5.0, 351 km & $-$23 s \trowsep
+15 Aug & 91081528 & $M$ 6.3, 6,272 km & $+$4 s (pP) \trowsep
+5 Sep & 9109055G & $M$ 4.9, 420 km & $+$9 s \\
+\botrule
+\end{tabular*}}
+{$^{a}$Before the 26 May reset.}
+\end{table}
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.95\textwidth]{fig_clock_anchors}
+\caption{Four of the reviewed records, filtered 0.5--3~Hz, vertical components, with the predicted first P (red) and later phases (orange) of the matched ISC/USGS event. (a) 21 May, before the reset: the teleseismic wavetrain precedes the predicted P by about 40~s. (b) 30 May: first clear arrival about 12~s after the predicted P. (c) 8 August: onset about 23~s before the predicted Pn. (d) 5 September: onset about 9~s after the predicted P.}
+\label{fig:anchors}
+\end{figure*}
+
+\section{Using the Records}
+
+Three things follow for anyone using the 1991 records. First, every time should be taken on UTC with its stated uncertainty: about 25~s after 26 May and 60~s before for the seismic products, and minutes to an hour for the amplitude, lahar and tilt products. A constant offset does not change waveform shape or spectra within a window, so waveform studies are largely unaffected, but comparisons with global catalogs or other observatories need the uncertainty. MDETECT sampled the 16 channels in sequence, about 0.62~ms apart and up to 9.3~ms from first to last; this is not corrected, because the channel order cannot be reconstructed. Second, amplitudes are in counts, and the nominal response holds only for the documented pre-eruption epochs, to within about a factor of two; comparisons across stations, gain epochs and attenuation changes need care. Third, the triggered records under-sample emergent signals: of more than 400 deep long-period earthquakes identified on the analog records, only 18 were recorded digitally \citep{White_1996}.
+
+\section{Conclusions}
+
+The 1991 Pinatubo network and observatory were assembled in a few weeks from standard USGS telemetry, custom VCO boards and a set of networked PCs, each of which stamped its products with its own clock. Reconstructing the system from published accounts, manuals, field notes and the records themselves explains why the recovered products disagreed by up to 15~hr: clocks set to Philippine time or GMT at different times, a mid-crisis clock reset, and acquisition software that treated its PC as if it were in California. Encoded as explicit rules, this history puts the products on one UTC time base, bringing 97.3\% of hypocenters inside a waveform record, with a residual absolute uncertainty of about 25~s after 26 May. The same reconstruction gives the station metadata and a nominal instrument response for the pre-eruption network. Together they are what a user of the 1991 records needs, and the approach, which treats each acquisition clock as a separate product with documented rules, should transfer to other early-digital observatories.
+
+\begin{datres}
+The assembled data are EarthScope Assembled Dataset 25-028 (PIN 1991 FAIR), associated with temporary network XB (1991), network DOI 10.7914/seq1-hh72 \citep{XB_1991}. The updated products described here (UTC waveforms, StationXML and the clock rules) will be deposited as a new version of the dataset and are described in a companion data paper. The clock rules (\file{clock\_regimes.csv}), the nominal electronics values and the notebooks that build the products and figures are at \url{https://github.com/gthompson/Pinatubo1991SeismicData}, and the FloVoPy library at \url{https://github.com/gthompson/flovopy} (last accessed December 2026; a tagged release will be archived on Zenodo with a DOI at publication). Global earthquake catalogs were obtained from the ISC \citep{ISC_2024} and USGS \citep{USGS_2017} FDSN event services through ObsPy \citep{Beyreuther_2010,Krischer_2015}; travel times use TauP \citep{Crotwell_1999} and iasp91 \citep{Kennett_1991}. The supplemental material gives the complete clock-rule table, further clock evidence, the radio-frequency maps and the HYPO71 control file.
+\end{datres}
+
+\section{Declaration of Competing Interests}
+
+The authors acknowledge that there are no conflicts of interest recorded.
+
+\begin{ack}
+We thank the PHIVOLCS and VDAP personnel who installed, operated and interpreted the monitoring systems during the crisis and those who preserved the records afterward. The original seismic data were collected under the authority of PHIVOLCS, whose ownership and contribution to the monitoring effort are gratefully acknowledged. Thomas Murray recovered the BOB archive and explained its acquisition system. OpenAI Codex and Anthropic Claude assisted with source inspection, code, figure preparation and drafting; the authors are responsible for verifying the manuscript, calculations and figures.
+\end{ack}
+
+\bibliography{../SRL/pinatubo}
+
+\end{document}
