@@ -1,0 +1,175 @@
+\begin{thebibliography}{}
+
+\bibitem[\protect\citeauthoryear{Beyreuther, Barsch, Krischer, Megies, Behr,
+  and Wassermann}{Beyreuther et~al.}{2010}]{Beyreuther_2010}
+Beyreuther, M., R.~Barsch, L.~Krischer, T.~Megies, Y.~Behr, and J.~Wassermann
+  (2010).
+\newblock {ObsPy}: A {Python} toolbox for seismology.
+\newblock {\em Seismol. Res. Lett.\/}~{\bf 81\/}(3), 530--533, doi:
+  \refdoi{10.1785/gssrl.81.3.530}.
+
+\bibitem[\protect\citeauthoryear{Buurman and West}{Buurman and
+  West}{2010}]{Buurman_2010}
+Buurman, H. and M.~E. West (2010).
+\newblock Seismic precursors to volcanic explosions during the 2006 eruption of
+  {Augustine Volcano}.
+\newblock In J.~A. Power, M.~L. Coombs, and J.~T. Freymueller (Eds.), {\em The
+  2006 Eruption of {Augustine Volcano}, {Alaska}}, U.S. Geological Survey
+  Professional Paper 1769, pp.\  41--57. U.S. Geological Survey, doi:
+  \refdoi{10.3133/pp17692}.
+
+\bibitem[\protect\citeauthoryear{Harlow, Power, Laguerta, Ambubuyog, White, and
+  Hoblitt}{Harlow et~al.}{1996}]{Harlow_1996}
+Harlow, D.~H., J.~A. Power, E.~P. Laguerta, G.~Ambubuyog, R.~A. White, and
+  R.~P. Hoblitt (1996).
+\newblock Precursory seismicity and forecasting of the {June} 15, 1991,
+  eruption of {Mount Pinatubo}.
+\newblock In C.~G. Newhall and R.~S. Punongbayan (Eds.), {\em Fire and Mud:
+  Eruptions and Lahars of {Mount Pinatubo}, {Philippines}}, pp.\  285--305.
+  Philippine Institute of Volcanology and Seismology and University of
+  Washington Press.
+\newblock VERIFY pages: Jones (2001) cites 285--305; a different source gives
+  285--306.
+
+\bibitem[\protect\citeauthoryear{Havskov and Ottem{\"o}ller}{Havskov and
+  Ottem{\"o}ller}{1999}]{Havskov_1999}
+Havskov, J. and L.~Ottem{\"o}ller (1999).
+\newblock {SEISAN} earthquake analysis software.
+\newblock {\em Seismol. Res. Lett.\/}~{\bf 70\/}(5), 532--534, doi:
+  \refdoi{10.1785/gssrl.70.5.532}.
+
+\bibitem[\protect\citeauthoryear{{International Seismological
+  Centre}}{{International Seismological Centre}}{2024}]{ISC_2024}
+{International Seismological Centre} (2024).
+\newblock On-line bulletin.
+\newblock \url{https://www.isc.ac.uk/iscbulletin/}, doi:
+  \refdoi{10.31905/D808B830}.
+
+\bibitem[\protect\citeauthoryear{Jones, Thurber, and Lutter}{Jones
+  et~al.}{2001}]{Jones_2001}
+Jones, J.~P., C.~H. Thurber, and W.~J. Lutter (2001).
+\newblock High-precision location of pre-eruption seismicity at {Mount
+  Pinatubo}, {Philippines}, 30 {May}--3 {June}, 1991.
+\newblock {\em Physics of the Earth and Planetary Interiors\/}~{\bf
+  123\/}(2--4), 221--232, doi: \refdoi{10.1016/S0031-9201(00)00211-9}.
+
+\bibitem[\protect\citeauthoryear{Krischer, Megies, Barsch, Beyreuther, Lecocq,
+  Caudron, and Wassermann}{Krischer et~al.}{2015}]{Krischer_2015}
+Krischer, L., T.~Megies, R.~Barsch, M.~Beyreuther, T.~Lecocq, C.~Caudron, and
+  J.~Wassermann (2015).
+\newblock {ObsPy}: A bridge for seismology into the scientific {Python}
+  ecosystem.
+\newblock {\em Comput. Sci. Discov.\/}~{\bf 8}, 014003, doi:
+  \refdoi{10.1088/1749-4699/8/1/014003}.
+
+\bibitem[\protect\citeauthoryear{Lockhart, Marcial, Ambubuyog, Laguerta, and
+  Power}{Lockhart et~al.}{1996}]{Lockhart_1996}
+Lockhart, A.~B., S.~Marcial, G.~Ambubuyog, E.~P. Laguerta, and J.~A. Power
+  (1996).
+\newblock Installation, operation, and technical specifications of the first
+  {Mount Pinatubo} telemetered seismic network.
+\newblock In C.~G. Newhall and R.~S. Punongbayan (Eds.), {\em Fire and Mud:
+  Eruptions and Lahars of {Mount Pinatubo}, {Philippines}}, pp.\  215--223.
+  Philippine Institute of Volcanology and Seismology and University of
+  Washington Press.
+
+\bibitem[\protect\citeauthoryear{Mori, Eberhart-Phillips, and Harlow}{Mori
+  et~al.}{1996}]{Mori_1996b}
+Mori, J., D.~Eberhart-Phillips, and D.~H. Harlow (1996).
+\newblock Three-dimensional velocity structure at {Mount Pinatubo}: Resolving
+  magma bodies and earthquake hypocenters.
+\newblock In C.~G. Newhall and R.~S. Punongbayan (Eds.), {\em Fire and Mud:
+  Eruptions and Lahars of {Mount Pinatubo}, {Philippines}}, pp.\  371--382.
+  Philippine Institute of Volcanology and Seismology and University of
+  Washington Press.
+\newblock Pages per Jones (2001): 371--382; Ramos (1999) cites 339--350 —
+  probable error in Ramos.
+
+\bibitem[\protect\citeauthoryear{Mori, White, Harlow, Okubo, Power, Hoblitt,
+  Laguerta, Lanuza, and Bautista}{Mori et~al.}{1996}]{Mori_1996a}
+Mori, J., R.~A. White, D.~H. Harlow, P.~Okubo, J.~A. Power, R.~P. Hoblitt,
+  E.~P. Laguerta, A.~Lanuza, and B.~C. Bautista (1996).
+\newblock Volcanic earthquakes following the 1991 climactic eruption of {Mount
+  Pinatubo}: Strong seismicity during a waning eruption.
+\newblock In C.~G. Newhall and R.~S. Punongbayan (Eds.), {\em Fire and Mud:
+  Eruptions and Lahars of {Mount Pinatubo}, {Philippines}}, pp.\  339--350.
+  Philippine Institute of Volcanology and Seismology and University of
+  Washington Press.
+
+\bibitem[\protect\citeauthoryear{Murray}{Murray}{1990}]{Murray_1990}
+Murray, T.~L. (1990).
+\newblock A user's guide to the {PC}-based time-series data-management and
+  plotting program {BOB}.
+\newblock Open-File Report 90-56, U.S. Geological Survey, doi:
+  \refdoi{10.3133/ofr9056}.
+
+\bibitem[\protect\citeauthoryear{Newhall and Punongbayan}{Newhall and
+  Punongbayan}{1996}]{Newhall_1996}
+Newhall, C.~G. and R.~S. Punongbayan (Eds.) (1996).
+\newblock {\em Fire and Mud: Eruptions and Lahars of {Mount Pinatubo},
+  {Philippines}}.
+\newblock Philippine Institute of Volcanology and Seismology, Quezon City, and
+  University of Washington Press, Seattle.
+\newblock \url{https://pubs.usgs.gov/pinatubo/contents.html}.
+
+\bibitem[\protect\citeauthoryear{Power}{Power}{2025}]{Power_2025}
+Power, J.~A. (2025).
+\newblock Seismic drum records from the 1991 eruption of {Mount Pinatubo},
+  {Philippines}: {April} 30--{June} 17, 1991.
+\newblock U.S. Geological Survey data release.
+\newblock VERIFY final metadata, doi: \refdoi{10.5066/P13DUU3H}.
+
+\bibitem[\protect\citeauthoryear{Power, Murray, Marso, and Laguerta}{Power
+  et~al.}{1996}]{Power_1996}
+Power, J.~A., T.~L. Murray, J.~N. Marso, and E.~P. Laguerta (1996).
+\newblock Preliminary observations of seismicity at {Mount Pinatubo} by use of
+  the {Seismic Spectral Amplitude Measurement (SSAM)} system, {May} 13--{June}
+  18, 1991.
+\newblock In C.~G. Newhall and R.~S. Punongbayan (Eds.), {\em Fire and Mud:
+  Eruptions and Lahars of {Mount Pinatubo}, {Philippines}}, pp.\  269--280.
+  Philippine Institute of Volcanology and Seismology and University of
+  Washington Press.
+\newblock VERIFY pages.
+
+\bibitem[\protect\citeauthoryear{Thompson, Power, Murray, and White}{Thompson
+  et~al.}{1991}]{XB_1991}
+Thompson, G., J.~A. Power, T.~A. Murray, and R.~A. White (1991).
+\newblock Pinatubo 1991 seismic network.
+\newblock International Federation of Digital Seismograph Networks, dataset,
+  doi: \refdoi{10.7914/seq1-hh72}.
+
+\bibitem[\protect\citeauthoryear{Thompson, Power, White, and
+  McCausland}{Thompson et~al.}{2026}]{Thompson_history}
+Thompson, G., J.~A. Power, R.~A. White, and W.~McCausland (2026).
+\newblock The 1991 {Mount Pinatubo} seismic monitoring system: Instruments,
+  clocks, and the timing of its records.
+\newblock Manuscript in preparation for Seismological Research Letters.
+
+\bibitem[\protect\citeauthoryear{{U.S. Geological Survey, Earthquake Hazards
+  Program}}{{U.S. Geological Survey, Earthquake Hazards
+  Program}}{2017}]{USGS_2017}
+{U.S. Geological Survey, Earthquake Hazards Program} (2017).
+\newblock Advanced national seismic system ({ANSS}) comprehensive catalog of
+  earthquake events and products.
+\newblock \url{https://earthquake.usgs.gov/data/comcat/}, doi:
+  \refdoi{10.5066/F7MS3QZH}.
+
+\bibitem[\protect\citeauthoryear{White}{White}{1996}]{White_1996}
+White, R.~A. (1996).
+\newblock Precursory deep long-period earthquakes at {Mount Pinatubo}:
+  Spatio-temporal link to a basalt trigger.
+\newblock In C.~G. Newhall and R.~S. Punongbayan (Eds.), {\em Fire and Mud:
+  Eruptions and Lahars of {Mount Pinatubo}, {Philippines}}, pp.\  307--328.
+  Philippine Institute of Volcanology and Seismology and University of
+  Washington Press.
+
+\bibitem[\protect\citeauthoryear{Wolfe and Hoblitt}{Wolfe and
+  Hoblitt}{1996}]{Wolfe_1996}
+Wolfe, E.~W. and R.~P. Hoblitt (1996).
+\newblock Overview of the eruptions.
+\newblock In C.~G. Newhall and R.~S. Punongbayan (Eds.), {\em Fire and Mud:
+  Eruptions and Lahars of {Mount Pinatubo}, {Philippines}}, pp.\  3--20.
+  Philippine Institute of Volcanology and Seismology and University of
+  Washington Press.
+
+\end{thebibliography}

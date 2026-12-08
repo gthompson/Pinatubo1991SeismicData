@@ -1,0 +1,304 @@
+% DRAFT of paper 2 of 2 (Earth System Science Data): the recovered archive.
+% Paper 1 (SRL, Historical Seismologist; papers/SRL_history) documents the monitoring system, clocks and instruments.
+% Text and numbers are drawn from papers/SRL/pinatubo_srl.tex and its supplement (commit 912fee4); figures and the
+% bibliography are read from there. Written in a plain article class for drafting; convert to the Copernicus
+% template (copernicus.cls) before submission.
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[hidelinks]{hyperref}
+\usepackage[authoryear,round]{natbib}
+% SSAbib.bst writes \citeauthoryear{full}{short}{year} (defined by the SSA class); give natbib the short form.
+\providecommand{\citeauthoryear}[3]{#2(#3)}
+\providecommand{\refdoi}[1]{\href{https://doi.org/#1}{#1}}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{lineno}
+\linenumbers
+
+\graphicspath{{../SRL/figures/}{../SRL/supplement/figures/}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\title{A recovered, time-corrected seismic archive of the 1991 eruption of Mount Pinatubo, Philippines: waveforms, phase picks, hypocentres and station metadata}
+\author{Glenn Thompson$^{1}$, John A. Power$^{2}$,\\ Randall A. White$^{3}$ and Wendy McCausland$^{4}$\\[4pt]
+{\small $^{1}$School of Geosciences, University of South Florida, Tampa, Florida, USA}\\
+{\small $^{2}$Retired; formerly U.S. Geological Survey, Alaska Volcano Observatory, Anchorage, Alaska, USA}\\
+{\small $^{3}$Retired; formerly U.S. Geological Survey, California Volcano Observatory, Menlo Park, California, USA}\\
+{\small $^{4}$U.S. Geological Survey, Cascades Volcano Observatory, Volcano Disaster Assistance Program,}\\
+{\small Vancouver, Washington, USA}\\[4pt]
+{\small Correspondence: Glenn Thompson (thompsong@usf.edu)}}
+\date{\small Draft, December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent The seismic records of the 1991 eruption of Mount Pinatubo, one of the largest eruptions of the twentieth century and a landmark of volcano monitoring, survived as triggered PC-SUDS waveform files, analyst phase cards, five sets of hypocentres and the amplitude, tilt, rain and lahar products of the observatory's BOB data system, kept by participants in formats that current software reads poorly or not at all, and stamped by several unsynchronized computer clocks. We describe an archive that converts these records to standard formats on one time base. It holds 21,459 triggered waveform files (152,933 traces) as integer-count MiniSEED, 58,068 merged phase picks, 15,692 hypocentre solutions from two HYPO71 summaries, two later HYPOELLIPSE reprocessings and a published relocation, grouped into 7,167 earthquakes, and a linked catalogue of 21,923 events that records which of waveforms, picks and hypocentres survive for each. The catalogue is provided as QuakeML, SEISAN and CSS3.0; station metadata as StationXML, with nominal instrument responses for the pre-eruption network; and the BOB products as tables. Every time is converted to UTC with a documented rule, the raw time kept beside it; after conversion 97.3\% of HYPO71 hypocentres fall inside a waveform record, against 12.9\% before. Every conversion step is an open, tested notebook, and every correction and curation choice is recorded with the data. The archive is available at \todo{dataset DOI} and the code at \todo{Zenodo DOI}.
+\end{abstract}
+
+\section{Introduction}
+
+Mount Pinatubo, on Luzon in the Philippines, reawakened in April 1991 and produced on 15 June the second-largest eruption of the twentieth century. Scientists of the Philippine Institute of Volcanology and Seismology (PHIVOLCS) and the U.S. Geological Survey (USGS) Volcano Disaster Assistance Program (VDAP) installed a seismic network and observatory within weeks, and the forecasts made from them informed evacuations that saved many thousands of lives \citep{Harlow_1996,Wolfe_1996,Newhall_1996}. The seismic records of that crisis are among the best-known examples of precursory volcanic seismicity, but they have been difficult to use. They were kept by participants in the formats of the time, the waveforms only as triggered windows, and each product was stamped by the clock of the computer that acquired it.
+
+The surviving holdings were assembled and released as EarthScope Assembled Dataset 25-028 (PIN 1991 FAIR), associated with temporary network XB \citep{XB_1991}. This paper describes a new release that converts them into a consistent archive: waveforms, phase picks, hypocentres and station metadata in standard formats, on one UTC time base, linked into a single catalogue, with the low-rate monitoring products of the observatory as tables. How the 1991 system worked, and how the clock history of each product was reconstructed, is described in a companion paper \citep{Thompson_history}; here we summarize the time basis and describe the data, their processing, their validation and their limits. The emphasis is on what a user needs: what each product contains, how it was derived, and which choices were made on the user's behalf.
+
+\section{Source data}
+
+Table~\ref{tab:inventory} lists the surviving products and the derivatives produced here.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Surviving products, their legacy form, the standardized derivative, and the principal remaining qualification.}\label{tab:inventory}
+\begin{tabular}{>{\raggedright}p{2.6cm}>{\raggedright}p{3.6cm}>{\raggedright}p{4.4cm}>{\raggedright\arraybackslash}p{4.0cm}}
+\toprule
+Product & Legacy form & Standardized derivative & Main qualification\\
+\midrule
+Triggered waveforms & 21,475 PC-SUDS DMX files & MiniSEED (integer counts) in a SEISAN WAV database; waveform index; per-file log & Trigger selection; clipping; nominal response only\\
+Phase picks & Single-event and monthly PHA files & Merged pick index; picks in QuakeML, SEISAN REA and CSS3.0 & Duplicates across sources; S readings after the minute\\
+Hypocentres & HYPO71 \file{Pinatubo\_all.sum}, \file{PINAALL.DAT}; HYPOELLIPSE \file{GOLD.SUM}, \file{b-run.sum}; \citet{Jones_2001} locations & Origin and event indexes; preferred origins; QuakeML, SEISAN, CSS3.0 & Not relocated here; HYPOELLIPSE provenance unknown; magnitude scales differ\\
+Station metadata & Field notes, maps, HYPO71 cards & Network history; StationXML on UTC & Nominal responses from equipment documentation, not calibrations\\
+RSAM, EVNT & BOB annual binary files & 10-min tables with window start and end & Legacy amplitude units; EVNT counts channel triggers\\
+SSAM & Daily 16-band text files & 1-min tables, dropouts flagged & Band scaling; one-minute labels\\
+Tilt, rain, mudflow & BOB annual binary and daily text & Tables with saturation, carried-value and gap flags & Calibration; rain and mudflow after 15 Nov unverified\\
+COSPEC, counts, radio maps & Hand-entered text & Dated tables & Dates only, no time of day\\
+Helicorders & 143 scanned drum records & Image inventory \citep{Power_2025} & No digitized waveforms; separate clock\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Waveforms.} Digital acquisition saved triggered windows rather than continuous data. Each DMX file records a detector decision and a finite window, typically 50--80~s, starting about 11~s before the triggering arrival, so the absence of a file does not establish seismic quiet, and a window can contain several earthquakes. The network had nine recorded components in early June (BUGZ, BURZ, CABZ, GRNZ, PIEZ, PPOZ, PPON, PPOE, UBOZ) and BUG, CAB, CRW, DON, FNG, PI2 and QAD after the eruption \citep{Lockhart_1996,Mori_1996a}. No waveforms, picks or hypocentres survive from 11 to 29 June.
+
+\paragraph{Phase picks and hypocentres.} The analyst record survives as 119 single-event phase files (3--16 June), four monthly phase files (May--August) and two HYPO71 summaries: \file{Pinatubo\_all.sum} (4,632 origins) and \file{PINAALL.DAT} (3,601 origins). Neither summary is authoritative; they share many events with slightly different solutions, and both most likely hold operational solutions from the crisis rather than the repicked and relocated hypocentres published in \textit{Fire and Mud} \citep{Harlow_1996,Mori_1996b}. Three later solution sets also survive. \file{GOLD.SUM} holds 1,303 HYPOELLIPSE locations of 18 May--14 June, processed between July 1992 and April 1993, and \file{b-run.sum} 6,005 HYPOELLIPSE locations of 1 May--7 August, processed in May 2001; 337 and 340 further records have no location. Who computed these two sets, from which picks and with which velocity model is not recorded, and \file{b-run.sum} lists about 200 earthquakes twice. \file{PinatuboRelocs.rtf} holds the 153 high-precision locations of 30 May--3 June published by \citet{Jones_2001}, recovered from the authors' final files without their uncertainties. Three further files add nothing: \file{MORIPRE.SUM} is the first 1,111 records of \file{Pinatubo\_all.sum}, \file{TESTALL.SUM} an earlier partial copy of \file{b-run.sum}, and \file{moriall.sum} and \file{PINAHYPO.DAT} are byte-identical to the two HYPO71 summaries.
+
+\paragraph{BOB products.} The observatory's aggregation computer kept RSAM, EVNT, SSAM, tilt, lahar, rain and hand-entered products in the BOB data system \citep{Murray_1990}. After conversion to UTC (Fig.~\ref{fig:bob}) RSAM and EVNT cover 206 days (19 April--22 November), SSAM 135 days (1 June 1991--21 March 1992), counts 178 days, rain 122, mudflow 121, COSPEC 17 and tilt 14 days (31 May--13 June). Scanned helicorder drums (143 images of PIE, UBO and CAB, 30 April--17 June) are released separately \citep{Power_2025}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_bob_coverage}
+\caption{Network-wide coverage of the BOB products on UTC days. Each row is the union across channels; a represented day needs one non-missing value on one channel. COSPEC, the daily PIE counts and the radio maps carry dates only.}
+\label{fig:bob}
+\end{figure}
+
+\section{Time basis}
+
+Each product was stamped by the clock of the computer that acquired it, and those clocks were set to Philippine time (UTC$+$8) or GMT at different times. The seismic acquisition software converted its computer's time as if the computer were in California, and that computer's clock was reset from Philippine time to GMT on 26 May, so wall-clock times on that day occur twice. As recovered, the products disagreed by up to 15~hr. The companion paper \citep{Thompson_history} reconstructs the clock history of every product from file order, header fields and cross-correlation between products. It is encoded in a table of rules (\file{clock\_regimes.csv}), one row per product and period, giving the interval on the product's own raw clock, an optional sequence bound and header marker, the offset to UTC, a nominal uncertainty and the evidence. A generic engine applies the table wherever a raw time is read and rejects records that match no rule or more than one.
+
+In the archive every time is in UTC, and every product keeps the raw time beside it with the rule applied and its nominal uncertainty. Arrivals of distant earthquakes in the triggered records bound the residual error at $-$23 to $+$12~s after the reset, so the seismic products carry a nominal uncertainty of 25~s after 26 May and 60~s before; the amplitude, lahar and tilt products carry 300 to 3,600~s. Clock drift between computer restarts is not corrected.
+
+\section{Processing}
+
+The conversion is a sequence of numbered Jupyter notebooks (Table~\ref{tab:steps}, Fig.~\ref{fig:workflow}). Each has a configuration cell, a definitions cell holding only functions, which tests load without running the notebook, and run cells. Code that would serve any archive of this kind is in the open-source FloVoPy library: DMX reading and partial-file recovery, phase-card decoding, HYPO71 parsing, the clock-rule engine, the SEISAN and CSS3.0 writers, and the BOB readers. Decisions particular to Pinatubo (clock rules, station mappings, association and export policies) stay in the notebooks.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  stepbox/.style={draw,rounded corners=2pt,align=center,font=\sffamily\scriptsize,minimum height=8mm,text width=27mm,inner sep=2pt,fill=gray!8},
+  srcbox/.style={draw,align=center,font=\sffamily\scriptsize,minimum height=8mm,text width=22mm,inner sep=2pt,fill=blue!6},
+  prodbox/.style={draw,align=center,font=\sffamily\scriptsize,text width=30mm,inner sep=3pt,fill=green!8},
+  arr/.style={-{Stealth[length=1.8mm]},thin},
+  node distance=3mm and 7mm]
+\node[srcbox] (dmx) {DMX waveform files};
+\node[srcbox,below=of dmx] (pha) {Phase (PHA) files};
+\node[srcbox,below=of pha] (hyp) {Hypocentre summaries};
+\node[srcbox,below=of hyp] (bob) {BOB archive};
+\node[srcbox,below=of bob] (sta) {Station evidence};
+\node[stepbox,right=of dmx] (s10) {10--11 Waveforms to MiniSEED};
+\node[stepbox,right=of pha] (s20) {20--23 Picks: parse, merge};
+\node[stepbox,right=of hyp] (s40) {40--47 Hypocentres: index, group, compare};
+\node[stepbox,right=of bob] (s60) {60--69 BOB products};
+\node[stepbox,right=of sta] (s70) {70--71 Network history, StationXML};
+\node[stepbox,right=of s20,yshift=5.5mm] (s30) {30--35 Waveform--pick events};
+\node[stepbox,right=of s40] (s50) {50--51 Linked catalogue; 80--82 exports};
+\node[stepbox,right=of s60,yshift=-5.5mm,fill=yellow!10] (s72) {72 Clock anchors (ISC, USGS)};
+\node[prodbox,right=of s30,yshift=-5.5mm] (fair) {Archive: MiniSEED, StationXML, QuakeML, SEISAN, CSS3.0, BOB tables};
+\node[draw,dashed,rounded corners=2pt,fit=(s10)(s70),inner sep=2.5mm,label={[font=\sffamily\scriptsize]above:{clock rules applied where times are read}}] {};
+\draw[arr] (dmx)--(s10); \draw[arr] (pha)--(s20); \draw[arr] (hyp)--(s40); \draw[arr] (bob)--(s60); \draw[arr] (sta)--(s70);
+\draw[arr] (s10.east)--(s30.north west); \draw[arr] (s20.east)--(s30.west);
+\draw[arr] (s30)--(s50); \draw[arr] (s40)--(s50);
+\draw[arr] (s50.east)--(fair.south west);
+\draw[arr] (s60.east)--(s72.north west);
+\draw[arr] (s30.east)--(fair.west);
+\draw[arr] (s70.east)-|(fair.south);
+\end{tikzpicture}
+\caption{Conversion workflow. Sources (blue) are converted by numbered notebooks (gray); every step that reads raw times applies the clock rules (dashed box). Waveforms and picks are joined into events (30--35) and then linked with hypocentres (50--51). The StationXML (70--71) is built once every product is on UTC; the SEISAN and CSS3.0 exports (80--82) run last. Step 72 checks absolute time against global catalogues.}
+\label{fig:workflow}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Conversion steps.}\label{tab:steps}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{13cm}}
+\toprule
+Step & Purpose\\
+\midrule
+10--11 & DMX to MiniSEED in a SEISAN WAV database; UTC start times; waveform index, per-file log and failures; partial-file recovery; daily availability\\
+20--23 & Parse single-event and monthly phase files; merge them and suppress duplicates; pick diagnostics\\
+30--35 & Match picks to the waveform records that contain them; waveform and pick-only event containers\\
+40--47 & Index the HYPO71 and HYPOELLIPSE summaries and the \citet{Jones_2001} locations; group origins; choose a preferred origin; compare sources\\
+50--51 & Linked catalogue (QuakeML) with composition classes; reporting windows\\
+60--69 & Unpack the BOB archive; one notebook per product; coverage overview\\
+70--71 & Network history, channel epochs on UTC and StationXML; validation\\
+72 & Absolute clock anchors from ISC and USGS events\\
+80--82 & Exports, run last: SEISAN REA and its audit; CSS3.0 catalogue and waveform index with station and calibration tables\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Waveforms}
+
+Each DMX file is read, the IRIG time-code trace removed and the 2,048-count digitizer offset subtracted. Legacy component codes are mapped to SEED identifiers (for example, \texttt{PPOZ} becomes \texttt{XB.PPO..EHZ}; the low-gain \texttt{PI2L} becomes \texttt{XB.PI2..ELZ}), the start time is converted to UTC, and the result is written as MiniSEED, 32-bit integer counts with STEIM2 compression, into a SEISAN WAV database \citep{Havskov_1999}. The header sample rate, 100.80645~Hz, is kept as 3125/31~Hz rather than rounded to 100~Hz, which would stretch every record by 0.8\%. The acquisition software sampled its 16 channels in sequence, about 0.62~ms apart; this offset is not corrected, because the channel order cannot be reconstructed. Every one of the 21,475 DMX files is accounted for in a per-file log: 21,459 converted, 11 failed and 5 empty. Ten damaged files keep their complete traces before the first defect, and the index records the recovery. The 21,459 files hold 152,933 traces; dropped traces (16,586 flat, 514 IRIG, 25 with no samples) are kept as provenance rows. Figure~\ref{fig:stations} shows which stations are present each day.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_station_availability}
+\caption{Daily station presence in the converted triggered waveforms (black: at least one record), on UTC days. This is file availability, not continuous station operation. The dashed line marks 15 June.}
+\label{fig:stations}
+\end{figure}
+
+\subsection{Phase picks}
+
+Fixed-column decoding repaired several silent errors of earlier parsers: S-only cards whose minute was read from the wrong columns; minute-60 and seconds $\ge$ 60 cards, which HYPO71 allows and which are now rolled over (114 lines); and S readings whose seconds fall just below the P seconds, which an earlier rule moved a minute later. None of the 34 such cards is a genuine minute wrap, because analysts wrote later S times as seconds $\ge$ 60 (506 cards), so an S earlier than its P is logged and skipped. Monthly blocks missing a separator line are split where picks are more than 20~s apart and each piece has at least three stations (12 blocks). The single-event files give 1,328 picks in 119 events and the monthly files 57,333 picks in 8,230 events; merging suppresses 593 duplicates (same station, phase and label within 0.5~s across the two sources) and leaves 58,068 picks.
+
+\subsection{Waveform--pick events}
+
+Each single-event pick group is matched to the waveform record that encloses it, and each monthly block is attached as a whole to the record containing most of its picks. Picks that duplicate another within an event (1,413, mostly repeated copies of the same event in the monthly files) are suppressed and recorded. The result is 21,691 events: 7,715 with waveform and picks, 13,744 waveform only and 232 picks only. Every pick appears exactly once, either in an event or in the suppressed table.
+
+\subsection{Hypocentres}
+
+All five sources are converted to UTC and indexed with source and line provenance, every line either indexed or listed with the reason it was not: 15,692 origins (4,632 and 3,601 HYPO71, 1,301 \file{GOLD.SUM}, 6,005 \file{b-run.sum} and 153 \citet{Jones_2001}). A magnitude of 0.00 means none was computed and is stored as missing, with the reported value kept. Origins within 5~s and 15~km are grouped into 7,167 earthquakes, and each group has a preferred origin chosen by a stated policy: the \citet{Jones_2001} locations, then \file{b-run.sum}, \file{GOLD.SUM}, \file{Pinatubo\_all.sum} and \file{PINAALL.DAT}, the later processing first. This is a curation choice, not evidence that one solution is more accurate. The preferred origin comes from \file{b-run.sum} in 5,651 groups, \file{GOLD.SUM} in 387, \citet{Jones_2001} in 153 and the HYPO71 summaries in 976. Because the sources use different magnitude scales (Sect.~\ref{sec:validation}), the preferred magnitude is always a HYPO71 value, and the other magnitudes are kept on their own origins; 3,751 groups, mostly located only in \file{b-run.sum}, have no preferred magnitude. Figure~\ref{fig:hypo} shows the preferred solutions. No hypocentre is recomputed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_hypocentres}
+\caption{Preferred solutions of the 7,167 hypocentre groups: map view (top left) with latitude--depth (top right), longitude--depth (bottom left) and depth--time (bottom right) sections, coloured by origin time (UTC). Symbol area scales with magnitude; magnitudes of 0.0 and below, and missing magnitudes (3,781 groups), are drawn at the smallest size. Depths are as reported, with no relocation or quality filtering; 618 solutions fall outside the map and 93 are deeper than 25~km. Contours and profiles are modern relief, about 250~m below the pre-eruption summit.}
+\label{fig:hypo}
+\end{figure}
+
+\subsection{The linked catalogue}
+
+Hypocentres are linked to events first through their picks: a hypocentre links to the event whose first P arrives 0--10~s after the origin, closest to the expected 1.7~s. Remaining hypocentres link to the waveform record whose window, extended 10~s before its start, contains the origin. Both stages are one-to-one. Of the 7,167 hypocentres, 6,935 are linked (6,544 through picks, 391 by window); 185 of the remaining 232 lie inside a record already linked to another hypocentre, typically a second earthquake in the same file. Each event records which of waveform (W), picks (P) and hypocentre (H) survive (Table~\ref{tab:classes}). The catalogue has 21,923 events, 15,692 origins, 56,655 arrivals and preferred magnitudes for 3,416 events, with each source's own magnitudes kept as well (10,939 in all). Waveforms, picks and hypocentres all overlap in two reporting windows, 4 May--10 June and 29 June--18 August, containing 12,121 events (Fig.~\ref{fig:daily}); the term describes archival overlap, not detection completeness.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Composition of the 21,923 catalogue events by surviving source.}\label{tab:classes}
+\begin{tabular}{lr}
+\toprule
+Class & Events\\
+\midrule
+Waveform, picks and hypocentre (W+P+H) & 6,432\\
+Waveform and picks (W+P) & 1,283\\
+Waveform and hypocentre (W+H) & 331\\
+Waveform only (W) & 13,413\\
+Picks and hypocentre (P+H) & 172\\
+Picks only (P) & 60\\
+Hypocentre only (H) & 232\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_daily_counts}
+\caption{Daily counts on UTC days of converted waveform records (21,459), merged picks (58,068) and hypocentre groups (7,167). These are different counting units, not counts of distinct earthquakes. The dashed line marks 15 June.}
+\label{fig:daily}
+\end{figure}
+
+\subsection{BOB products}
+
+One notebook converts each product with its own clock rule and a common set of quality outputs: coverage, daily coverage, date review, review flags and export status. Product-specific checks include: RSAM, EVNT and tilt values labelled at the end of their windows; all-zero SSAM rows treated as dropouts (36,037 of 635,862 rows); rain values repeated from the previous row flagged as carried forward, because the historical converter rewrote every channel's last value; the BOB missing-value code $-998$ kept distinct from genuine zeros; the tilt digitizer limit (8,192) masked; and auxiliary test channels excluded from coverage. SSAM values are mean spectral amplitudes in each band and are not on the same scale as RSAM.
+
+\subsection{Station metadata}
+
+The network history is built from the field synopsis \citep{Lockhart_1996}, maps and the waveform headers, with field-note dates converted from Philippine time to UTC; where the records and the documents disagree, the records decide the epoch and the difference is recorded. The result has 13 stations and 33 channel epochs at 3125/31~Hz, and every archived trace falls inside an epoch of its channel. For the 13 documented pre-eruption epochs a nominal response from ground velocity to counts is built from values documented for each type of equipment; the sources, the stages and a check against the recorded noise are given in the companion paper \citep{Thompson_history}.
+
+\section{Data products}\label{sec:products}
+
+Table~\ref{tab:products} lists the products in the release. All times are UTC; every table that holds a corrected time also holds the raw time, the clock rule and its nominal uncertainty.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Products in the archive.}\label{tab:products}
+\begin{tabular}{>{\raggedright}p{3.2cm}>{\raggedright}p{4.2cm}>{\raggedright\arraybackslash}p{7.6cm}}
+\toprule
+Product & Format & Content\\
+\midrule
+Waveforms & MiniSEED (32-bit integer counts, STEIM2, 4096-byte records) in a SEISAN WAV tree (\file{WAV/PNTBO/YYYY/MM}) & 21,459 files, 152,933 traces, 1.2~GB; SEED identifiers in network XB\\
+Waveform index & CSV & One row per file: UTC and raw start, clock rule, stations, traces, recovery and dropped-trace provenance\\
+Catalogue & QuakeML & 21,923 events with every source's origins, magnitudes and arrivals; origin time errors from the clock rules; comments carrying the rule, raw time and source line\\
+Catalogue & SEISAN REA (Nordic S-files) & One S-file per event, with a manifest of event identifiers\\
+Catalogue and waveform index & CSS3.0 flat files & Catalogue relations (event, origin, arrival, assoc, netmag) beside the REA tree; wfdisc of every trace, with site, sitechan, and calibration in the instrument and sensor relations\\
+Station metadata & StationXML & 13 stations, 33 channel epochs; three versions: without responses, sensor and attenuator only (volts), and nominal response to counts for the pre-eruption epochs; each with a selection-safe copy\\
+Indexes & CSV & Picks, events, hypocentre origins and groups, and their diagnostics, with source and line provenance\\
+BOB products & CSV with JSON metadata & RSAM, EVNT, SSAM, tilt, rain, mudflow, COSPEC, counts and radio-frequency maps, with quality flags\\
+Clock rules & CSV (\file{clock\_regimes.csv}) & Every rule, its offset, uncertainty, confidence and evidence\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The CSS3.0 files are written in pure Python, without Antelope, and follow the Antelope schema. In them the calibration is held in the instrument and sensor relations, and the wfdisc \texttt{calib} values are copies, so better metadata can replace the calibration without re-indexing the waveforms. The SEISAN export repairs three faults in ObsPy's Nordic writer (origin seconds written as the first digit of the microseconds, a missing magnitude type written as ``W'', and an RMS always written as zero).
+
+\section{Technical validation}\label{sec:validation}
+
+\paragraph{Time.} After conversion, 97.3\% of the 8,233 HYPO71 origins fall inside a waveform record (from 10~s before its start to its end), against 12.9\% on the recorded clocks, and the fraction is above 89\% in every week. The later solutions agree as well: 99.8\% of \file{GOLD.SUM}, 97.4\% of \file{b-run.sum} and all of the \citet{Jones_2001} origins fall inside a record. By month, picks inside waveform records rise from 77\% to 99.4\% in June and from 10--14\% to 95--98\% in July and August. RSAM event counts match the waveform trigger rate at zero lag in every window from May to December.
+
+\paragraph{Agreement between hypocentre sources.} For the same earthquake the sources agree closely in time and epicentre, with median differences of 0.04--0.75~s and 0.5--0.8~km in the step-47 comparison of every pair of sources (Fig.~\ref{fig:sources} shows the two HYPO71 summaries), but not in magnitude: HYPO71 magnitudes are a median 0.79 lower than those of \file{b-run.sum} (2,044 pairs), \file{GOLD.SUM} 0.60 lower (810) and \citet{Jones_2001} 0.90 lower (75). The offsets are systematic, with standard deviations of 0.10--0.23, so a constant correction could put one source on the HYPO71 scale for a single-source analysis, but sources should not be mixed without one.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{hypo_sources}
+\caption{Differences between the two HYPO71 summaries for the same hypocentre group (\file{PINAALL.DAT} minus \file{Pinatubo\_all.sum}): origin time, epicentre shift, depth and magnitude. Values beyond the plotted range are placed in the end bins.}
+\label{fig:sources}
+\end{figure}
+
+\paragraph{Completeness of the conversion.} Every DMX file and every dropped trace is accounted for; every pick appears exactly once, in an event or in the suppressed table; and every line of every hypocentre file is either indexed or listed with the reason it was not. Every one of the 152,933 wfdisc rows is verified by reading back the bytes it points to. The integer waveforms were checked sample by sample against the floating-point files they replaced. The StationXML is schema-valid, has no overlapping epochs, and every archived trace falls inside an epoch of its channel.
+
+\paragraph{Tests.} The conversion has 83 tests covering the clock rules, phase-card parsing, the hypocentre readers, the catalogue and export semantics, the BOB products and the network reconstruction, loaded from the notebooks' definition cells. FloVoPy has its own suite of more than 250 tests. Each product records its inputs, configuration and code hashes.
+
+\section{Example use}
+
+Putting every product on UTC lets those from different acquisition computers be read together. Figure~\ref{fig:june} shows 1--15 June 1991 on one time axis. The waveform panels use the event windows of a full-archive analysis (a second notebook sequence that measures noise and event windows for all 152,933 traces) at PIEZ and GRNZ, the two vertical channels that recorded until 14 June. Windows flagged for possible clipping or with an event-to-noise amplitude ratio below 6~dB are excluded, leaving 2,784 of 3,658. The frequency index is the base-2 logarithm of the ratio of mean absolute amplitudes in the 4--20 and 0.8--4~Hz bands \citep[after][]{Buurman_2010}, and the spectral centroid the power-weighted mean frequency of the Welch spectrum.
+
+Both measures fall through early June at both stations. At PIE the median frequency index drops from 0.43 for 1--5 June to $-$0.66 for 9--14 June and the median centroid from 8.6 to 4.0~Hz, mostly in steps on 7 and 8--9 June; at GRN the index drops from 0.94 to 0.02 and the centroid from 6.3 to 4.7~Hz. The shift matches the hybrid and long-period events that appeared from 8 June in the analog records \citep{Harlow_1996} and the growth of 0.5--2.5~Hz energy described in SSAM \citep{Power_1996}. The HYPO71 magnitudes (517 of the 1,150 hypocentre groups in this interval have one) show no comparable trend. RSAM at PIEZ, recorded by a different computer on its own clock, rises in the 10-minute sample that contains 00:51~UTC on 12 June, the time of the first large explosive eruption \citep{Wolfe_1996}, an independent check of its clock rule. The example is descriptive; amplitudes are uncalibrated counts, and a physical interpretation is left to later work.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_june_frequency}
+\caption{1--15 June 1991 on one UTC time axis. (a) Frequency index and (b) spectral centroid of each retained event window at PIEZ (green) and GRNZ (purple), with 12-hour running medians. (c) HYPO71 preferred magnitudes. (d) RSAM, 10-minute averages, at PIEZ and GRNZ. (e) SSAM bands BN01--BN10 (0.5--10.5~Hz), BUR on 11 June and CAB from 12 June. Dashed lines mark the first large explosive eruption (00:51~UTC, 12 June) and the climactic eruption (about 05:42~UTC, 15 June) \citep{Wolfe_1996}.}
+\label{fig:june}
+\end{figure}
+
+\section{Limitations and usage notes}
+
+\begin{itemize}
+\item \textbf{Sampling.} Triggered recording does not sample all seismicity. Of more than 400 deep long-period earthquakes identified on the analog records, only 18 were recorded digitally \citep{White_1996}. Waveform files, pick groups, hypocentres and catalogue events are different counting units, and none measures earthquake occurrence rates.
+\item \textbf{Absolute time.} Offsets of hours are corrected, but drift is not: absolute times carry about 25~s of uncertainty after 26 May and 60~s before. Relative timing within a file is unaffected, so waveform studies are largely unaffected; comparisons with external catalogues need the stated uncertainty. RSAM from 2 to 9 May and rain and mudflow after 15 November rest on weak or no evidence.
+\item \textbf{Amplitudes.} Waveforms are in counts. The nominal response covers only the pre-eruption epochs and uses values documented for the equipment types, not measurements of the 1991 units; it agrees with the recorded noise to within a factor of about two.
+\item \textbf{Locations and magnitudes.} No hypocentre is recomputed, and the preferred origin is a curation policy; the user can choose another source from the origins kept on every event. Magnitudes from different sources are on different scales. \file{b-run.sum} places 107 origins, and \file{GOLD.SUM} 10, 49--694~km from the volcano; none matches a global-catalogue event, and they may be regional earthquakes below global detection, mislocated local events, or artefacts. Users studying the volcano should select by distance.
+\item \textbf{Helicorders} are images with their own clock and are not digitized.
+\end{itemize}
+
+\section{Code and data availability}
+
+The archive is available at \todo{dataset DOI: updated release of EarthScope Assembled Dataset 25-028, or a USGS data release}. The earlier assembled release is \citet{XB_1991}. The conversion and analysis notebooks are at \url{https://github.com/gthompson/Pinatubo1991SeismicData} and the FloVoPy library at \url{https://github.com/gthompson/flovopy}; the versions used are archived at \todo{Zenodo DOIs}. The scanned helicorder records are USGS data release 10.5066/P13DUU3H \citep{Power_2025}. Global earthquake catalogues were obtained from the ISC \citep{ISC_2024} and USGS \citep{USGS_2017} through ObsPy \citep{Beyreuther_2010,Krischer_2015}.
+
+\section*{Author contributions}
+\todo{To be agreed.}
+
+\section*{Competing interests}
+The authors declare no competing interests.
+
+\section*{Acknowledgements}
+We thank the PHIVOLCS and VDAP personnel who installed, operated and interpreted the monitoring systems during the crisis and those who preserved the records afterward. The original seismic data were collected under the authority of PHIVOLCS, whose ownership and contribution to the monitoring effort are gratefully acknowledged. Thomas Murray recovered the BOB archive and explained its acquisition system. Clifford Thurber found and provided the final hypocentre files of the \citet{Jones_2001} relocations, computed by Joshua Jones. OpenAI Codex and Anthropic Claude assisted with source inspection, code, product accounting, figure preparation and drafting; the authors are responsible for verifying the manuscript, calculations and figures.
+
+\bibliographystyle{../SRL/SSAbib}
+\bibliography{../SRL/pinatubo,companion}
+
+\end{document}
