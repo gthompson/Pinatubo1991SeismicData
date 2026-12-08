@@ -1,9 +1,9 @@
-# Mount Pinatubo 1991 seismic archive: recovered, time-corrected waveforms, picks, hypocentres and station metadata
+# Mount Pinatubo 1991 seismic and volcano-monitoring archive: recovered, time-corrected waveforms, picks, hypocentres, station metadata and observatory products
 
 **Version:** 2.0 (draft README, 8 December 2026)
 **DOI:** TODO, the updated release of EarthScope Assembled Dataset 25-028 (or a USGS data release)
 **Supersedes:** EarthScope Assembled Dataset 25-028, PIN 1991 FAIR (network XB)
-**Described in:** Thompson et al., *A recovered, time-corrected seismic archive of the 1991 eruption of Mount Pinatubo, Philippines* (Earth System Science Data, in preparation). The 1991 monitoring system and its clocks are described in Thompson et al., *The 1991 Mount Pinatubo Seismic Monitoring System: Instruments, Clocks, and the Timing of Its Records* (Seismological Research Letters, in preparation).
+**Described in:** Thompson et al., *A recovered and time-corrected seismic and volcano-monitoring archive of the 1991 eruption of Mount Pinatubo, Philippines* (Earth System Science Data, in preparation). The 1991 monitoring system and its clocks are described in Thompson et al., *The 1991 Mount Pinatubo Seismic Monitoring System: Instruments, Clocks, and the Timing of Its Records* (Seismological Research Letters, in preparation).
 **Contact:** Glenn Thompson, School of Geosciences, University of South Florida
 
 ---
@@ -26,18 +26,45 @@ This release converts all of them to standard formats on a single UTC time base,
 | Product | Format | Count | Time span (UTC) |
 |---|---|---|---|
 | Waveforms | MiniSEED, int32 counts, STEIM2, 4096-byte records, in a SEISAN WAV tree | 21,459 files, 152,933 traces, 1.2 GB | 30 Apr – 5 Dec 1991 |
-| Phase picks | CSV index; arrivals in QuakeML, SEISAN and CSS3.0 | 58,068 merged picks (593 suppressed duplicates listed separately) | 30 Apr – 21 Aug 1991 |
-| Hypocentres | CSV indexes; origins in QuakeML, SEISAN and CSS3.0 | 15,692 origins from five sources, grouped into 7,167 earthquakes | 1 May – 19 Aug 1991 |
+| Phase picks | CSV index; arrivals in QuakeML, SEISAN and CSS3.0 | 58,068 merged picks, of which 56,655 are arrivals in the catalogue (section 7) | 30 Apr – 21 Aug 1991 |
+| Hypocentres | CSV indexes; origins in QuakeML, SEISAN and CSS3.0 | 15,692 origins from five sources, grouped into 7,167 hypocentre groups | 1 May – 19 Aug 1991 |
 | Linked catalogue | QuakeML, SEISAN REA (Nordic), CSS3.0 | 21,923 events | 30 Apr – 5 Dec 1991 |
 | Station metadata | StationXML (three versions) and CSV | 13 stations, 33 channel epochs | April – December 1991 |
 | BOB products | CSV with JSON metadata | RSAM, EVNT, SSAM, tilt, rain, mudflow, COSPEC, counts, radio maps | May – December 1991 |
 | Clock rules | CSV | 27 rules | — |
 
-## 3. Directory layout
+## 3. Quick start
+
+Python with ObsPy and pandas; paths are relative to the top of the release.
+
+```python
+import pandas as pd
+from obspy import read, read_events, read_inventory
+
+# One waveform file (int32 counts, UTC)
+st = read("SEISAN/WAV/PNTBO/1991/06/1991-06-01-0013-35M.PNTBO_008")
+
+# Station metadata: the recommended default (section 8)
+inv = read_inventory("metadata/network_history/pinatubo_nominal_count_models_selection_safe.xml")
+st.remove_response(inventory=inv, output="VEL")   # epochs before about 16 June only
+
+# Located earthquakes: hypocentre groups and their preferred origins
+groups = pd.read_csv("indexes/43_hypo71_event_index.csv", parse_dates=["preferred_origin_time"])
+june = groups[groups.preferred_origin_time.between("1991-06-01", "1991-06-15")]
+
+# The full catalogue (QuakeML, 21,923 events; slow to read)
+cat = read_events("metadata/50_pin_catalog.xml")
+
+# RSAM, 10-minute values on UTC; keep rows whose time correction is resolved
+rsam = pd.read_csv("BOB/rsam/rsam_records.csv", parse_dates=["recorded_time"], low_memory=False)
+pie = rsam[(rsam.series == "PIEZ") & (rsam.clock_status == "resolved") & ~rsam.value_01_missing]
+```
+
+## 4. Directory layout
 
 ```
 README.md                      this file
-clock_regimes.csv              the clock rules (section 4)
+clock_regimes.csv              the clock rules (section 5)
 SEISAN/
   WAV/PNTBO/1991/MM/           waveform files, one per trigger
   WAV/PNTBO/PNTBO.*            CSS3.0 waveform index: wfdisc, site, sitechan,
@@ -54,21 +81,25 @@ metadata/
   10_trace_id_mapping.csv      legacy channel name -> SEED identifier
   10_trace_id_provenance.csv   how each mapping was decided
   network_history/             StationXML, station and epoch tables,
-                               evidence and validation (section 7)
+                               evidence and validation (section 8)
 indexes/                       CSV indexes of files, picks, events, hypocentres
-BOB/                           observatory monitoring products (section 8)
+BOB/                           observatory monitoring products (section 9)
+clock_anchor_check/            distant earthquakes used to check absolute time
 ```
 
 Python pickles (`*.pkl`) produced by the pipeline are working copies of the QuakeML catalogues and are not part of the release.
 
-## 4. Time
+## 5. Time
 
-**All times in this release are UTC.** Every table that holds a corrected time also holds:
+**Times in this release are UTC, with one exception:** BOB rows whose clock could not be established keep their recorded label, marked `clock_status = unverified` (1,395 rain and 2,274 mudflow records after 15 November). Every table that holds a time also holds:
 
 - the raw time as recorded;
 - the name of the clock rule applied;
 - the offset in seconds;
-- the rule's nominal absolute uncertainty and a confidence level.
+- the rule's nominal absolute uncertainty and a confidence level (`high`, `medium` or `low`);
+- `clock_status`: `resolved` if a rule was applied, `unverified` if the label was kept.
+
+Filter on these columns to separate well-supported corrections from inferred or unverified ones.
 
 The rules are in `clock_regimes.csv`. Raw time plus `utc_offset_h` gives UTC. Its columns are:
 
@@ -86,9 +117,9 @@ The rules are in `clock_regimes.csv`. Raw time plus `utc_offset_h` gives UTC. It
 
 The comment lines at the top of the file explain each clock: H (DMX header), W (the seismic PC), R (RSAM/EVNT labels), L (lahar), C (hourly counts) and T (tilt).
 
-**Uncertainty.** Offsets of whole hours are corrected; clock drift is not.
+**Uncertainty.** Offsets of whole hours are corrected; clock drift is not. The uncertainties below are empirical estimates from the available evidence, not guaranteed bounds.
 
-- Waveforms and picks after WILLIE's clock was reset on 26 May: about 25 s. Arrivals of distant earthquakes show offsets of −23 to +12 s on different days.
+- Waveforms and picks after WILLIE's clock was reset on 26 May: about 25 s. This rests on MDETECT's timekeeping ("good to about 2 seconds per day") and on arrivals of distant earthquakes, which show offsets of −23 to +12 s on different days; that evidence is in `clock_anchor_check/`.
 - Before 26 May: about 60 s.
 - RSAM labels: 300 s, because the samples are 10-minute averages.
 - RSAM from 2 to 9 May: 3 h, because that rule is unexplained.
@@ -96,7 +127,7 @@ The comment lines at the top of the file explain each clock: H (DMX header), W (
 
 Relative timing within a waveform file is unaffected. The 16 channels were sampled in sequence, about 0.62 ms apart, and this offset is not corrected.
 
-## 5. Waveforms
+## 6. Waveforms
 
 - **Files.** `SEISAN/WAV/PNTBO/1991/MM/`, one MiniSEED file per triggered DMX file, named in SEISAN style by its UTC start time (for example `1991-06-01-0013-35M.PNTBO_008`).
 - **Identifiers.** SEED codes in network `XB`, for example `XB.PPO..EHZ`. Low-gain channels use band/instrument code `EL`, for example `XB.PI2..ELZ`. `metadata/10_trace_id_mapping.csv` maps every legacy name to its SEED code.
@@ -108,7 +139,7 @@ Relative timing within a waveform file is unaffected. The 16 channels were sampl
 
 **Reading them.** Any MiniSEED reader works, for example `obspy.read(path)`. SEISAN reads the tree directly. The CSS3.0 `wfdisc` in `SEISAN/WAV/PNTBO/` indexes every trace with byte offsets, for Antelope or any CSS3.0 reader.
 
-## 6. Picks, hypocentres and the catalogue
+## 7. Picks, hypocentres and the catalogue
 
 ### Hypocentre sources
 
@@ -117,14 +148,14 @@ Relative timing within a waveform file is unaffected. The 16 channels were sampl
 | `Pinatubo_all.sum` | HYPO71 | 4,632 | operational solutions from the crisis |
 | `PINAALL.DAT` | HYPO71 | 3,601 | overlaps `Pinatubo_all.sum` with slightly different solutions |
 | `GOLD.SUM` | HYPOELLIPSE | 1,301 | 18 May – 14 June; processed July 1992 – April 1993; authors and velocity model unknown |
-| `b-run.sum` | HYPOELLIPSE | 6,005 | includes 107 origins 49–694 km from the volcano (see section 10) |
+| `b-run.sum` | HYPOELLIPSE | 6,005 | includes 107 origins 49–694 km from the volcano (see section 11) |
 | `PinatuboRelocs.rtf` | Jones et al. (2001) | 153 | relocations provided by C. Thurber |
 
 None of these is the set of repicked, relocated hypocentres published in *Fire and Mud* (Harlow et al., 1996; Mori et al., 1996). Whether `GOLD.SUM` or `b-run.sum` corresponds to them is unknown.
 
 ### Grouping and preferred origins
 
-- **Groups.** Origins within 5 s and 15 km are grouped into 7,167 earthquakes.
+- **Groups.** Origins within 5 s and 15 km are grouped into 7,167 hypocentre groups. A group is meant to be one earthquake, but that is not independently established: two nearby earthquakes can share a group, and one earthquake's origins can fall into two.
 - **Preferred origin.** Each group has one, chosen by a stated curation policy: Jones et al. (2001), then `b-run.sum`, `GOLD.SUM`, `Pinatubo_all.sum` and `PINAALL.DAT`, later processing first. The policy is not a quality ranking. Every origin is kept, so a user can choose another.
 - **Missing magnitudes.** A magnitude of 0.00 in the sources means none was computed. It is stored as missing, and the reported value is kept in `reported_magnitude`.
 
@@ -147,6 +178,8 @@ The catalogue is provided in three forms:
 | SEISAN | `SEISAN/REA/PNTBO/` | one Nordic S-file per event |
 | CSS3.0 | `SEISAN/REA/PNTBO.*` | see `PNTBO_README.txt`. Unlocated events have `prefor = -1`; no origins are invented for them. `assoc` rows mark candidate membership (`timedef = n`), not location use |
 
+**Picks.** The phase files give 58,068 merged picks after 593 duplicates between the single-event and monthly files are removed (`22_suppressed_picks.csv`). Linking them to events removes a further 1,413 picks that repeat a station and phase already in the same event (`32_waveform_pick_event_map_suppressed_duplicates.csv`), leaving the 56,655 arrivals in the catalogue (`32_waveform_pick_event_map.csv`).
+
 **Counting units differ.** Waveform files, pick groups, hypocentre groups and catalogue events are different units, and none is a count of earthquakes. Triggered recording missed much of the seismicity: of more than 400 deep long-period earthquakes seen on the analog records, 18 were recorded digitally.
 
 ### Indexes (`indexes/`)
@@ -160,17 +193,23 @@ Every index row carries source and line provenance, the raw time, the clock rule
 | `22_merged_pick_index.csv` | 58,068 | merged picks from single-event and monthly phase files |
 | `22_suppressed_picks.csv` | 593 | duplicate picks removed, with the reason |
 | `32_waveform_pick_event_index.csv` | 21,691 | events linking waveforms and picks |
+| `32_waveform_pick_event_map.csv` | 56,655 | each pick and the event it belongs to |
+| `32_waveform_pick_event_map_suppressed_duplicates.csv` | 1,413 | picks repeating a station and phase within an event |
 | `40_*_index.csv`, `41_summary_file_index.csv` | — | each hypocentre source, as parsed |
 | `40_*_rejected_lines.csv`, `*_unparsed_lines.txt` | — | every line not indexed, with the reason |
 | `43_hypo71_origin_index.csv` | 15,692 | all origins, with group membership |
-| `43_hypo71_event_index.csv` | 7,167 | hypocentre groups and their preferred origins |
+| `43_hypo71_event_index.csv` | 7,167 | hypocentre groups and their preferred origins (all five sources, despite the name) |
 | `51_daily_event_counts.csv` | 89 | daily counts by event class |
 
-## 7. Station metadata (`metadata/network_history/`)
+## 8. Station metadata (`metadata/network_history/`)
 
 The metadata covers 13 stations, BUG, BUR, CAB, CRW, DON, FNG, GRN, LIL, PI2, PIE, PPO, QAD and UBO, in 33 channel epochs. Each epoch is reconstructed from field notes, manuals, *Fire and Mud*, and which stations appear in the waveform headers.
 
-There are three StationXML versions. Each also comes in a `_selection_safe` copy, whose epoch boundaries are encoded so that tools selecting by time never match two epochs at once (see `epoch_boundary_encoding.json`).
+There are three StationXML versions.
+
+**Recommended default:** `pinatubo_nominal_count_models_selection_safe.xml`. It has the nominal response for the pre-eruption epochs, and the same coordinates and epochs as the others for the rest of the year. Use `pinatubo_provisional_selection_safe.xml` if you need only coordinates and channel epochs.
+
+Each version also comes in a `_selection_safe` copy, whose epoch boundaries are encoded so that tools selecting by time never match two epochs at once (see `epoch_boundary_encoding.json`).
 
 | File | Response |
 |---|---|
@@ -201,7 +240,7 @@ Other files in this folder:
 | `source_metadata/` | the evidence files used to build the metadata |
 | `validation/`, `stationxml_audit.json`, `validation_summary.json` | checks: schema validity, no overlapping epochs, every trace inside an epoch |
 
-## 8. BOB products (`BOB/`)
+## 9. BOB products (`BOB/`)
 
 The observatory's low-rate products, converted from the BOB archive recovered by T. Murray:
 
@@ -231,24 +270,24 @@ Each stream folder contains:
 
 Values are as recorded by the BOB system. Amplitudes are in the system's units, not ground motion.
 
-## 9. Validation
+## 10. Validation
 
-- **Time.** 97.3% of the 8,233 HYPO71 origins fall inside a waveform record on the corrected times, against 12.9% on the recorded clocks, and above 89% in every week. RSAM event counts match the waveform trigger rate at zero lag in every window from May to December. RSAM at PIEZ rises in the 10-minute sample containing 00:51 UTC on 12 June, the first large explosive eruption.
+- **Time.** 97.3% of the 8,233 HYPO71 origins fall inside a waveform record on the corrected times, against 12.9% on the recorded clocks, and above 89% in every week. The lag of best correlation between RSAM event counts (EVNT) and the waveform trigger rate is zero in every window tested from May to December, but in some windows the correlation is too weak to constrain the lag (r = 0.08 in one October window, and weak after about 7 November). There the RSAM rule rests mainly on the RSAM–SSAM comparison, which agrees within 0–3 minutes from 14 November. RSAM at PIEZ rises in the 10-minute sample containing 00:51 UTC on 12 June, the first large explosive eruption.
 - **Completeness.** Every DMX file, dropped trace, pick and hypocentre line is accounted for. Every `wfdisc` row was verified by reading back the bytes it points to. The integer waveforms were checked sample by sample against the floating-point files they replaced.
-- **StationXML.** Schema-valid, with no overlapping epochs, and every trace inside an epoch.
-- **Tests.** The conversion code has 83 tests, and FloVoPy more than 250.
+- **StationXML.** Schema-valid, with no overlapping epochs, and every archived trace inside an epoch of its channel. An epoch records when a channel is known or inferred to have existed; it does not establish that the channel worked throughout.
+- **Tests.** At the last full run, all 83 tests of the conversion code and all 262 FloVoPy tests passed. TODO: regenerate these counts for the release.
 
-## 10. Known limitations
+## 11. Known limitations
 
 - **Sampling.** Triggered recording does not sample all seismicity; do not use counts from this archive as occurrence rates.
-- **Absolute time.** See section 4. Compare with external catalogues only within the stated uncertainty.
-- **Amplitudes.** Waveforms are in counts. The nominal response covers only the pre-eruption epochs and is nominal (section 7).
-- **Magnitudes.** Magnitudes from different sources are on different scales. HYPO71 magnitudes are a median 0.79 lower than `b-run.sum`, 0.60 lower than `GOLD.SUM` and 0.90 lower than Jones et al. (2001). The offsets are systematic, so correct for them before mixing sources.
+- **Absolute time.** See section 5. Compare with external catalogues only within the stated uncertainty.
+- **Amplitudes.** Waveforms are in counts. The nominal response covers only the pre-eruption epochs and is nominal (section 8).
+- **Magnitudes.** Magnitudes from different sources are on different scales. HYPO71 magnitudes are a median 0.79 lower than `b-run.sum`, 0.60 lower than `GOLD.SUM` and 0.90 lower than Jones et al. (2001). The offsets have small scatter (standard deviations 0.10–0.23), but whether they vary with magnitude has not been tested, so check any correction over the magnitude range you use before mixing sources.
 - **Distant origins.** `b-run.sum` places 107 origins, and `GOLD.SUM` 10, at 49–694 km from the volcano. None matches a global-catalogue event; they may be regional earthquakes, mislocated local events, or artefacts. Select by distance for volcano studies.
 - **Locations.** No hypocentres are recomputed. The preferred origin is a curation choice.
 - **Helicorders.** The scanned helicorder records are a separate USGS data release (Power, 2025, doi:10.5066/P13DUU3H) and keep their own clock.
 
-## 11. Changes from EarthScope 25-028
+## 12. Changes from EarthScope 25-028
 
 Assembled Dataset 25-028 holds the records much as they were recovered, on the clocks that stamped them. This release adds:
 
@@ -260,12 +299,12 @@ Assembled Dataset 25-028 holds the records much as they were recovered, on the c
 - StationXML with reconstructed epochs and a nominal response, and a CSS3.0 waveform index with calibration;
 - BOB products as UTC tables.
 
-## 12. Code and provenance
+## 13. Code and provenance
 
 - **Code.** The conversion notebooks are at https://github.com/gthompson/Pinatubo1991SeismicData and the FloVoPy library at https://github.com/gthompson/flovopy. The archived versions used for this release are TODO (Zenodo DOIs).
 - **Provenance.** Each product records its inputs, configuration and code hashes, for example `step70_provenance.json` and the `export_status.json` files.
 
-## 13. Citation and licence
+## 14. Citation and licence
 
 Please cite this dataset (TODO DOI), the data paper, and, for the clock reconstruction, the companion paper.
 
@@ -273,6 +312,6 @@ The original data were collected under the authority of PHIVOLCS, whose ownershi
 
 Licence: TODO, to be agreed with PHIVOLCS and USGS (CC BY 4.0 proposed).
 
-## 14. Acknowledgements
+## 15. Acknowledgements
 
 PHIVOLCS and USGS VDAP staff installed, operated and interpreted the 1991 network. T. Murray recovered the BOB archive. C. Thurber provided the Jones et al. (2001) relocations, computed by J. Jones.
