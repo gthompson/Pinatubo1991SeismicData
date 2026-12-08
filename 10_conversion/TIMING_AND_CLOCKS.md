@@ -62,6 +62,7 @@ Evidence:
 - 2–9 May: the labels equal H. This is unexplained.
 - 9 May to about 13 September: Philippine time. This also matches the eruption onsets.
 - From about 09:00 on 13 September (±3 h): GMT.
+- 18 October 11:00 to 22 October 08:30 (R labels): GMT, but with the date set 3 days early. After an outage (labels stop 17 Oct 21:50 R and resume 18 Oct 11:00 R), the PC restarted with the wrong date; the labels then jump from 22 Oct 08:30 to 25 Oct 08:40 R with no gap in true time. Found by step 74 (rule `R_GMT_date_3d_early`, +72 h; true times 21 Oct 11:00 – 25 Oct 08:30 UTC).
 - 10 November: Philippine time again for one block of labels (01:20–22:20). See the RSAM–SSAM check below.
 
 **SSAM was on the seismic PC's clock (WILLIE), not the RSAM PC's.** Comparing SSAM and SSAM DATA with RSAM, station by station (r = 0.72–0.99):
@@ -71,10 +72,16 @@ Evidence:
 So SSAM was on GMT from the start of its data (1 June), like the seismic PC after the reset.
 
 **RSAM against summed SSAM, day by day (step 69).** Summing SSAM bands BN01–BN10 gives a 1-minute proxy for RSAM. Each day's RSAM is cross-correlated with its 10-minute mean, station by station, on the UTC times. This compares the RSAM PC (Tandy) with the MDETECT PC directly.
-- Of 465 station-days (1 June – 22 November), 412 have r ≥ 0.5 (most r ≈ 0.9). All but six are within 4 min of zero.
+- Of 465 station-days (1 June – 22 November), 431 have r ≥ 0.5 (most r ≈ 0.9), and all 431 are within 4 min of zero (with the 3-day rule; 412 and 411 before it).
 - The lag moves in a sawtooth: it grows by about 1 min per day, then jumps back (e.g. 0 → 3 min over 1–7 July, 0 → 3 min over 7–10 October). That is drift between the two PCs, reset when one of them was restarted. It is not corrected.
-- **10 November:** all five station pairs are exactly 8 h apart (r = 0.92–0.94), and the EVNT counts match the waveform triggers 8 h earlier (r = 0.59). So the RSAM PC ran on Philippine time that day. RSAM and SSAM both resume at about 17:10 UTC on 9 November after a gap, which suggests the RSAM PC was restarted on local time. A separate rule (`R_PHT_10Nov`) now covers it; with it, all five pairs are at 0 min on 10 November and 411 of the 412 reliable station-days are within 4 min.
-- One station-day (FNG1, 19 October, r = 0.52) has a −58 min lag; no other station shows it.
+- **10 November:** all five station pairs are exactly 8 h apart (r = 0.92–0.94), and the EVNT counts match the waveform triggers 8 h earlier (r = 0.59). So the RSAM PC ran on Philippine time that day. RSAM and SSAM both resume at about 17:10 UTC on 9 November after a gap, which suggests the RSAM PC was restarted on local time. A separate rule (`R_PHT_10Nov`) now covers it; with it, all five pairs are at 0 min on 10 November.
+- One station-day (FNG1, 19 October, r = 0.52) had a −58 min lag before the 3-day rule; it fell inside the misdated block.
+
+**SSAM against RSAM in detail (step 74).** Step 74 extends step 69 in four ways:
+- **Bands.** Over 457 station-days, the root-sum-square of BN01–BN10 tracks RSAM best (median daily r = 0.915), just ahead of their sum (0.911). The source's "RSAM replacement" bands BN11 (0.7–10 Hz, 0.876) and BN15 (1–5 Hz, 0.859) are worse; single bands range from 0.84 (BN02, BN04) down to 0.57 (BN10); the mudflow band BN16 (15–25 Hz) gives 0.37.
+- **SSAM label convention.** SSAM and the triggers share WILLIE's clock, so 174 isolated triggers test it directly. Onsets in the first 10 s of a minute appear first in that minute's own label (19 of 24); onsets late in a minute mostly in the next. End-of-minute labels would put early onsets in the next label too, so the labels most likely mark the start of each minute; the late-minute cases are explained by a 1-minute mean needing tens of seconds of signal to double. Not settled, and irrelevant at the few-minute drift between the PCs.
+- **Jumps.** A rule-free scan of every day over ±10 days (hourly lags) on raw clocks: all 126 constrained days of RSAM vs SSAM and all 45 of EVNT vs triggers match the rules. Before the 3-day rule, the only disagreements were 18–21 October (R labels) at +72 h.
+- **Drift.** In 6-hour windows after the rules, 98.3% of 1,449 reliable station-windows (r ≥ 0.7) are within 5 min. The network median shows the sawtooth (±4 min); two isolated windows (mid-September, 21 October) exceed 8 min.
 
 **Rain, mudflow and the hourly CAB counts: clocks found from the data.** Mudflow was acquired on RICKY. Rain is not in the system diagram; it is assumed to share RICKY's clock because it matches the mudflow records at 0 h throughout and switches with them. The CAB counts were entered by hand. None of their headers can be trusted, so each was cross-correlated with RSAM or EVNT, which are already verified in UTC. RICKY, the Tandy and the CAB counts all switch from Philippine time to GMT on about 13 September. These are separate PCs, so this looks like an operational decision to change the time base, not one shared clock:
 - **Mudflow:** amplitudes match RSAM at −8 h until 12 September (r = 0.4–0.7 for USAC, GUMA and MARL) and at 0 h from 15 September. Every file says "converted from GMT to local", even after the switch.
@@ -98,7 +105,7 @@ So SSAM was on GMT from the start of its data (1 June), like the seismic PC afte
 | Monthly picks from 27 June | W | — | 0 | 0 | 25 s |
 | Hypocentres (`PINAALL.DAT`, `Pinatubo_all.sum`) | W | −8 h | 0 | 0 | 60 s / 25 s |
 | SSAM, SSAM DATA | W | (no data) | 0 | 0 | 60 s (1-min labels) |
-| RSAM, EVNT | R | −15 h (2–9 May, low confidence); −8 h from 9 May | −8 h to 13 Sep, then 0 | 0, except −8 h for 10 Nov | 300 s (10-min labels) |
+| RSAM, EVNT | R | −15 h (2–9 May, low confidence); −8 h from 9 May | −8 h to 13 Sep, then 0, except +72 h for 18–22 Oct R labels | 0, except −8 h for 10 Nov | 300 s (10-min labels) |
 | Hourly CAB counts | C | (no data) | −8 h to 13 Sep, then 0 | 0 (to 6 Nov) | 1800 s |
 | Rain, mudflow | L | (no data) | −8 h to 13 Sep, then 0 | 0 to 15 Nov; unverified after | 600 s |
 | Tilt | T | (no data) | −8 h | (no data) | 1 h |
@@ -121,18 +128,20 @@ Every product keeps the raw time in a `raw_*` column, with the rule applied in `
   Step 72 (`72_external_clock_anchors.ipynb`, 19 November) checks the data against ISC and USGS events for May–November 1991. Its products are in `output_root/clock_anchor_check`.
   - **Pinatubo's own M 4–6 earthquakes** in the global catalogues: most fall on 15–17 June, when HYPO71 has no locations. After the reset, the nearest HYPO71 origins differ by tens of seconds (closest −10, −17 and +22 s). With global depths fixed at 10–35 km and one or two local events a minute, this rules out minute- or hour-level errors but cannot measure seconds.
   - **1-minute SSAM** shows no rise at the predicted arrival of any of 45 distant events, including M 7.2 at 5,000 km. SSAM cannot anchor the clock.
-  - **Triggered waveform records** that contain a predicted distant P, reviewed by an analyst. Of 13 records reviewed, 8 show a distant arrival. The apparent offsets (first clear arrival minus predicted arrival; positive means the waveform times are late, i.e. the clock was fast):
+  - **Triggered waveform records** that contain a predicted distant P, reviewed by an analyst. The review table holds 8 records: 2 are local events and 6 show a distant arrival. The apparent offsets (first clear arrival minus predicted arrival; positive means the waveform times are late, i.e. the clock was fast):
 
-    | Date (1991) | Record | Event | Apparent offset |
-    |---|---|---|---|
-    | 21 May (before the reset) | 9105220C | M 6.6, 2,602 km | −40 s |
-    | 30 May | 9105300K | M 4.6, 591 km, 100 km deep | +12 s |
-    | 30 May | 9105301M | M 7.0, 7,863 km (Alaska Peninsula) | +12.5 s, or a weak P followed by pP/sP |
-    | 8 Aug | 91080826 | M 5.0, 351 km | −23 s |
-    | 15 Aug | 91081528 | M 6.3, 6,272 km, 187 km deep | +4 s relative to pP (the predicted P falls before the record) |
-    | 5 Sep | 9109055G | M 4.9, 420 km | +9 s |
+    | Date (1991) | Record | Event | Apparent offset | Recheck, 8 Dec 2026 | Identification |
+    |---|---|---|---|---|---|
+    | 21 May (before the reset) | 9105220C | M 6.6, 2,602 km | −40 s | −40 s | fair |
+    | 30 May | 9105300K | M 4.6, 591 km, 100 km deep | +12 s | +11 s | good |
+    | 30 May | 9105301M | M 7.0, 7,863 km (Alaska Peninsula) | +12.5 s, or a weak P followed by pP/sP | +12 s from P | fair |
+    | 8 Aug | 91080826 | M 5.0, 351 km | −23 s | −22 s | poor: looks local (largest and earliest at BUG), no clear S |
+    | 15 Aug | 91081528 | M 6.3, 6,272 km, 187 km deep | +4 s relative to pP (the predicted P falls before the record) | +4.5 s from pP (+47 s if the onset were P) | fair |
+    | 5 Sep | 9109055G | M 4.9, 420 km | +9 s | +9 s | good |
 
-    - After the reset the offsets range from −23 to +12 s and change sign from day to day: drift of about 2 s a day with only occasional resets, not one systematic error. No correction is applied.
+    The recheck (`validation/anchor_recheck.py`, plots in `clock_anchor_check/recheck/`) recomputed the phase times with TauP, looked for competing catalogue events (none for any record), picked the onset automatically and reviewed each record. Every record starts about 11 s before the arrival that triggered it, so a search around a predicted arrival always finds an onset about 11 s in; each offset is only as good as the case that this onset is the distant event.
+
+    - After the reset the apparent offsets range from −23 to +12 s, but the −23 s anchor is doubtful. Without it the four are all positive, +4.5 to +12 s; the two best identified give +11 s (30 May) and +9 s (5 September). Four anchors cannot tell a drifting, occasionally reset clock from a constant lag of about 9 s, so no correction is applied; the 25 s allowance covers both.
     - The nominal uncertainty after the reset was 5 s, and four of the five anchors exceed it. It is now 25 s in `clock_regimes.csv` (from 19 November), which matches these checks; it reaches every index and the QuakeML `time_errors` at the next rerun from step 10. Before the reset, −40 s fits the 60 s assumed.
     - Records 9108080A (8 August, two local events) and 9107063R (6 July) are local. A few remaining candidates have their predicted P before the record start and were not identified.
   - These are single-day checks. They bound the residual error but give no correction, because drift and sporadic resets change the offset from day to day.
@@ -199,7 +208,7 @@ The last column also includes two later fixes. Step 32 attaches whole monthly bl
 - **Still unlinked (62 hypocentres):** 46 of them fall inside a record already linked to another hypocentre, typically two earthquakes in one file. These keep a comment naming that record. The rest have no record or picks nearby.
 
 **RSAM, EVNT and SSAM versus waveforms:**
-- In the UTC products, EVNT matches the waveform trigger rate at zero lag in every window from May to December.
+- Step 73 (8 Dec 2026) makes this reproducible, without using the rules: it cross-correlates EVNT counts on raw labels (R) with the trigger rate on raw header times (H). In all 14 weeks and 45 days where the correlation peak stands out (robust z ≥ 5) and one rule applies throughout, the measured R − H equals the value the rules imply. Between the last constrained day before and the first after, the measured offset steps between 8 and 12 May (0 to −7 h), 25 and 27 May (−7 to +1 h), 12 and 14 September (+1 to −7 h), 17 and 31 October (−7 to −8 h; no constrained day nearer 27 October; the ±16 h scan cannot see the 3-day misdating of 18–22 October, which step 74 finds), and is 0 h on 10 November. Each bracket contains the date the rules give. On UTC, all 18 constrained weeks peak at zero lag; 14 weeks, mostly June–August, do not constrain the lag. EVNT values match the triggers in the 10 minutes before their labels (r = 0.30) better than after (0.17).
 - SSAM matches RSAM at zero lag (r = 0.71–0.92).
 - Before correction, the offsets ranged from −7 h to +1 h, and SSAM–RSAM was off by 8 h.
 

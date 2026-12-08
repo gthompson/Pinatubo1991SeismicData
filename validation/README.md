@@ -42,3 +42,11 @@ python -m pytest -q -p no:cacheprovider \
 ```
 
 `10_conversion/tests/test_revision_regressions.py` exercises the fixes with synthetic counterexamples and temporary exports. The scientific grouping policy, duplicate-pick policy, clock corrections and measured anchor offsets are unchanged. Grouping sensitivity, representative-origin decisions, local travel-time modelling and manual waveform assessment remain separate validation work.
+
+## Anchor recheck (8 December 2026)
+
+`anchor_recheck.py` rechecks the step-72 anchor records read-only: TauP iasp91 phase times relative to each record start, any competing catalogue event, an automatic onset from the network envelope, and a plot per record. It writes to `<output_root>/clock_anchor_check/recheck/`. The resulting offsets and identification grades are recorded in step 72's review table (`recheck_offset_s`, `identification`, `recheck_note`).
+
+```sh
+python validation/anchor_recheck.py /path/to/Pinatubo1991Processing/utc
+```

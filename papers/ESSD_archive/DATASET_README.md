@@ -119,7 +119,7 @@ The comment lines at the top of the file explain each clock: H (DMX header), W (
 
 **Uncertainty.** Offsets of whole hours are corrected; clock drift is not. The uncertainties below are empirical estimates from the available evidence, not guaranteed bounds.
 
-- Waveforms and picks after WILLIE's clock was reset on 26 May: about 25 s. This rests on MDETECT's timekeeping ("good to about 2 seconds per day") and on arrivals of distant earthquakes, which show offsets of −23 to +12 s on different days; that evidence is in `clock_anchor_check/`.
+- Waveforms and picks after WILLIE's clock was reset on 26 May: about 25 s. This rests on MDETECT's timekeeping ("good to about 2 seconds per day") and on arrivals of distant earthquakes, which show offsets of +4.5 to +12 s at four anchors and −22 s at a fifth whose identification is doubtful; that evidence, with the recheck, is in `clock_anchor_check/`.
 - Before 26 May: about 60 s.
 - RSAM labels: 300 s, because the samples are 10-minute averages.
 - RSAM from 2 to 9 May: 3 h, because that rule is unexplained.
@@ -282,7 +282,7 @@ Values are as recorded by the BOB system. Amplitudes are in the system's units, 
 - **Sampling.** Triggered recording does not sample all seismicity; do not use counts from this archive as occurrence rates.
 - **Absolute time.** See section 5. Compare with external catalogues only within the stated uncertainty.
 - **Amplitudes.** Waveforms are in counts. The nominal response covers only the pre-eruption epochs and is nominal (section 8).
-- **Magnitudes.** Magnitudes from different sources are on different scales. HYPO71 magnitudes are a median 0.79 lower than `b-run.sum`, 0.60 lower than `GOLD.SUM` and 0.90 lower than Jones et al. (2001). The offsets have small scatter (standard deviations 0.10–0.23), but whether they vary with magnitude has not been tested, so check any correction over the magnitude range you use before mixing sources.
+- **Magnitudes.** Magnitudes from different sources are on different scales. Relative to `b-run.sum`, magnitudes are a median 0.79 lower in the HYPO71 summaries (2,044 origin pairs), 0.60 lower in `GOLD.SUM` (810) and 0.90 lower in Jones et al. (2001) (75). These statistics are over origin pairs, not earthquakes, so groups with repeated origins weigh more. The offsets have small scatter (standard deviations 0.10–0.23), but whether they vary with magnitude has not been tested, so check any correction over the magnitude range you use before mixing sources.
 - **Distant origins.** `b-run.sum` places 107 origins, and `GOLD.SUM` 10, at 49–694 km from the volcano. None matches a global-catalogue event; they may be regional earthquakes, mislocated local events, or artefacts. Select by distance for volcano studies.
 - **Locations.** No hypocentres are recomputed. The preferred origin is a curation choice.
 - **Helicorders.** The scanned helicorder records are a separate USGS data release (Power, 2025, doi:10.5066/P13DUU3H) and keep their own clock.

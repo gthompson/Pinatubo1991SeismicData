@@ -2,6 +2,7 @@
 \pdfoutput=1
 \switchlinenumbers* % SSA class + lineno v5 put numbers in the gutter; this restores outer margins
 
+% SUPERSEDED (8 Dec 2026): merged into papers/ESSD_archive/pinatubo_archive.tex. Kept for reference and for the future VDAP history paper.
 % DRAFT of paper 1 of 2 (SRL, Historical Seismologist). Paper 2 (ESSD) describes the recovered archive.
 % Text and numbers are drawn from papers/SRL/pinatubo_srl.tex and its supplement (commit 912fee4);
 % figures and generated tables are read from there, so they stay in step with the notebooks.
@@ -146,22 +147,29 @@ The phase picks changed clock in June. The single-event phase files (3--16 June)
 
 Each of the other products was tested against a product already on UTC.
 \begin{itemize}
-\item \textbf{RSAM and EVNT} (Tandy). Cross-correlating EVNT counts with the waveform trigger rate shows that the labels were Philippine time from 9 May to about 09:00 on 13 September ($\pm$3~hr) and GMT afterwards. Each 10-minute value is labelled at the end of its window. On 10 November one block of labels is on Philippine time again. From 2 to 9 May the labels equal H, which we cannot explain.
-\item \textbf{SSAM} (WILLIE). Station by station, SSAM labels are 8~hr behind RSAM until 13 September and match it afterwards ($r = 0.72$--0.99), so SSAM was on GMT from its first surviving data on 1 June, like WILLIE after the reset.
+\item \textbf{RSAM and EVNT} (Tandy). Cross-correlating EVNT counts with the waveform trigger rate shows that the labels were Philippine time from 9 May to about 09:00 on 13 September ($\pm$3~hr) and GMT afterwards. Each 10-minute value is labelled at the end of its window. After an outage from 17 to 21 October the Tandy restarted with its date 3 days early: labels from 18 October 11:00 to 22 October 08:30 belong 72~hr later, and the labels then jump forward 3 days with no gap in the data. On 10 November one block of labels is on Philippine time again. From 2 to 9 May the labels equal H, which we cannot explain.
+\item \textbf{SSAM} (WILLIE). Station by station, SSAM labels are 8~hr behind RSAM until 13 September and match it afterwards ($r = 0.72$--0.99), so SSAM was on GMT from its first surviving data on 1 June, like WILLIE after the reset. The root-sum-square of the ten 1-Hz SSAM bands from 0.5 to 10.5~Hz, averaged over 10 minutes, reproduces RSAM closely (median daily $r = 0.92$), so the two computers can be compared directly, and a scan of every day over lags of up to $\pm$10 days finds the Philippine-time periods and the 3-day error and nothing else (Fig.~\ref{fig:rsamssam}).
 \item \textbf{Mudflow and rain} (RICKY). Despite file headers saying ``converted from GMT to local,'' mudflow amplitudes match RSAM at $-$8~hr until 12 September and at 0~hr from 15 September; rain matches mudflow throughout. Files from 15 November have a new format and nothing to test against.
 \item \textbf{Hourly CAB counts}, entered by hand, match EVNT at $-$8~hr until 13 September and at 0~hr afterwards, despite a ``TIME IN GMT'' header.
 \item \textbf{Tilt} (SLEEPY) labels are Philippine time: battery charging starts at the 07:00 label and peaks at 11:00--14:00 each day.
 \end{itemize}
 RSAM, mudflow and the CAB counts all change from Philippine time to GMT around 13 September. These were separate computers, so the change looks like an operational decision, not one shared clock.
 
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{fig_rsam_ssam_before_after}
+\caption{RSAM from the Tandy (blue) and the 10-minute root-sum-square of SSAM bands 0.5--10.5~Hz from WILLIE, scaled to RSAM units (orange), as recorded (left) and after the clock rules (right), for one window of each kind of Tandy clock error: Philippine time (June, CAB), the change to GMT on 13 September, the date set 3 days early in October, and Philippine time again on 10 November (BUG). $r$ is the correlation of the logarithms over each window.}
+\label{fig:rsamssam}
+\end{figure*}
+
 \subsection{Rules}
 
-We encode the history as a table of rules, one row per product and period: the interval on the product's own raw clock, an optional sequence bound and header marker, the offset to UTC, a nominal absolute uncertainty, a confidence label and the evidence (Fig.~\ref{fig:clockrules}, Table~\ref{tab:corrections}). A generic engine applies the table wherever a raw time is read, rejecting records that match no rule or more than one, and every product keeps the raw time beside the corrected one. The effect is large (Fig.~\ref{fig:timing}): the fraction of HYPO71 origins inside a waveform record (from 10~s before its start to its end) rises from 12.9\% to 97.3\%, and is above 89\% in every week. By month, picks inside waveform records rise from 77\% to 99.4\% in June and from 10--14\% to 95--98\% in July and August, and RSAM event counts match the waveform trigger rate at zero lag in every window from May to December.
+We encode the history as a table of rules, one row per product and period: the interval on the product's own raw clock, an optional sequence bound and header marker, the offset to UTC, a nominal absolute uncertainty, a confidence label and the evidence (Fig.~\ref{fig:clockrules}, Table~\ref{tab:corrections}). A generic engine applies the table wherever a raw time is read, rejecting records that match no rule or more than one, and every product keeps the raw time beside the corrected one. The effect is large (Fig.~\ref{fig:timing}): the fraction of HYPO71 origins inside a waveform record (from 10~s before its start to its end) rises from 12.9\% to 97.3\%, and is above 89\% in every week. By month, picks inside waveform records rise from 77\% to 99.4\% in June and from 10--14\% to 95--98\% in July and August, and RSAM event counts match the waveform trigger rate at zero lag in every week in which the lag is well defined.
 
 \begin{figure*}
 \centering
 \includegraphics[width=\textwidth]{fig_clock_rules}
-\caption{Clock rules by data product: the offset added to each raw time to obtain UTC. Rule boundaries are on each product's own raw clock. H, W, R, L, C and T are the clocks of the DMX headers, WILLIE's wall clock, the Tandy RSAM computer, RICKY, the hand-entered CAB counts and SLEEPY. Short rules resolving the repeated hours of 26 May by file or line order are omitted.}
+\caption{Clock rules by data product: the offset added to each raw time to obtain UTC. Rule boundaries are on each product's own raw clock. H, W, R, L, C and T are the clocks of the DMX headers, WILLIE's wall clock, the Tandy RSAM computer, RICKY, the hand-entered CAB counts and SLEEPY. The narrow $+$72~hr RSAM rule covers labels 18--22 October, when the Tandy's date was set 3 days early. Short rules resolving the repeated hours of 26 May by file or line order are omitted.}
 \label{fig:clockrules}
 \end{figure*}
 
@@ -175,7 +183,7 @@ Single-event picks; monthly picks and \file{b-run.sum} to 10 Jun & H & $-$15 hr 
 Monthly picks and \file{b-run.sum} from 27 Jun & W & -- & 0 & 0 & 25 s \trowsep
 HYPO71 summaries; \file{GOLD.SUM}; \citet{Jones_2001} & W & $-$8 hr & 0 & 0 & 60 s; 25 s after reset \trowsep
 SSAM & W & (no data) & 0 & 0 & 60 s \trowsep
-RSAM, EVNT & R & $-$15 hr (2--9 May)$^{a}$; $-$8 hr & $-$8 hr to 13 Sep, then 0 & 0 ($-$8 hr on 10 Nov) & 300 s \trowsep
+RSAM, EVNT & R & $-$15 hr (2--9 May)$^{a}$; $-$8 hr & $-$8 hr to 13 Sep, then 0; $+$72 hr for labels 18--22 Oct & 0 ($-$8 hr on 10 Nov) & 300 s \trowsep
 Hourly CAB counts & C & (no data) & $-$8 hr to 13 Sep, then 0 & 0 & 1800 s \trowsep
 Rain, mudflow & L & (no data) & $-$8 hr to 13 Sep, then 0 & 0 to 15 Nov; unverified after & 600 s \trowsep
 Tilt & T & (no data) & $-$8 hr & (no data) & 3600 s \\
@@ -193,7 +201,7 @@ Tilt & T & (no data) & $-$8 hr & (no data) & 3600 s \\
 
 \subsection{Drift}
 
-The rules remove offsets of hours, not drift. Comparing RSAM with summed SSAM bands day by day measures the Tandy clock against WILLIE's directly (Fig.~\ref{fig:drift}). Of 465 station-days from 1 June to 22 November, 412 correlate with $r \ge 0.5$, and 411 of those lie within 4 minutes of zero lag after the rules are applied. The lag moves in a sawtooth, growing by about a minute a day and jumping back when one of the computers was restarted. MDETECT's sample counting and WILLIE's daily restarts suggest that most of this drift is in the Tandy's clock, but the comparison alone cannot say which clock moved. The drift is not corrected; it lies within the 300~s uncertainty assigned to RSAM labels.
+The rules remove offsets of hours, not drift. Comparing RSAM with summed SSAM bands day by day measures the Tandy clock against WILLIE's directly (Fig.~\ref{fig:drift}). Of 465 station-days from 1 June to 22 November, 431 correlate with $r \ge 0.5$, and all of those lie within 4 minutes of zero lag after the rules are applied. The lag moves in a sawtooth, growing by about a minute a day and jumping back when one of the computers was restarted. MDETECT's sample counting and WILLIE's daily restarts suggest that most of this drift is in the Tandy's clock, but the comparison alone cannot say which clock moved. The drift is not corrected; it lies within the 300~s uncertainty assigned to RSAM labels.
 
 \begin{figure*}
 \centering
@@ -206,28 +214,28 @@ The rules remove offsets of hours, not drift. Comparing RSAM with summed SSAM ba
 
 Relative timing within a waveform file is good to a sample, and because picks and hypocenters were made from the same PC's waveforms, drift does not affect how they associate. It does affect their absolute time, and without an external time reference the only independent check is the arrival of earthquakes whose origin times are known from global networks. We predicted first-P arrival times at Pinatubo for ISC \citep{ISC_2024} and USGS \citep{USGS_2017} events from May to November 1991, within 6$^\circ$ ($M \ge 3$) and worldwide ($M \ge 6$), with TauP \citep{Crotwell_1999} in iasp91 \citep{Kennett_1991}, and reviewed every triggered record holding a predicted P from an event of $M \ge 4.5$ (Fig.~\ref{fig:anchors}). The local hypocenters cannot serve: no HYPO71 origin lies beyond 49~km of the volcano, and the nearest HYPO71 origins to global-catalog events within 80~km differ from them by tens of seconds, which rules out errors of minutes but cannot measure seconds.
 
-Six records show a distant arrival with low frequency and little moveout across the network (Table~\ref{tab:anchors}). Two independent events on 30 May, a regional $M$~4.6 at 591~km and 100~km depth and an $M$~7.0 off the Alaska Peninsula, both arrive about 12~s after their predicted P. Later anchors give $-$23~s (8 August), $+$4~s relative to pP (15 August) and $+$9~s (5 September), and before the reset a teleseism on 21 May arrives 40~s before its predicted P. The offsets change sign from day to day, as expected of drift of about 2~s a day with occasional restarts, so no correction is applied. Four of the five post-reset anchors exceed the 5~s that MDETECT's specification would suggest. We therefore assign provisional nominal uncertainties of 25~s after the reset and 60~s before it. These values encompass the observed residuals but are not statistical bounds, and larger errors may occur between anchors.
+Six records show a distant arrival with low frequency and little moveout across the network (Table~\ref{tab:anchors}); two further candidates are local events. Each record starts about 11~s before the arrival that triggered it, so a search near a predicted arrival always finds an onset about 11~s in, and each offset is only as good as the case that this onset is the distant event. We therefore rechecked every record with independently computed phase times and an automatic onset pick, and found no competing catalog event for any of them. The two best-identified anchors, a regional $M$~4.6 at 591~km and 100~km depth on 30 May and an $M$~4.9 at 420~km on 5 September, give $+$11 and $+$9~s. An $M$~7.0 off the Alaska Peninsula on 30 May gives $+$12~s and an $M$~6.3 on 15 August $+$4.5~s relative to pP, its P falling before the record. The 8 August record gives $-$22~s, but its signal is largest and earliest at BUG and has no clear S, so it may be local, and we treat it as doubtful. Without it, the four post-reset anchors are all positive, $+$4.5 to $+$12~s. Before the reset, a teleseism on 21 May arrives 40~s before its predicted P. Four anchors cannot distinguish a clock that drifted about 2~s a day with occasional restarts from a constant lag of about 9~s, so no correction is applied. All four exceed the 5~s that MDETECT's specification would suggest. We therefore assign provisional nominal uncertainties of 25~s after the reset and 60~s before it. These values encompass the observed residuals, including the doubtful one, but are not statistical bounds, and larger errors may occur between anchors.
 
 \begin{table}
-\tbl{Clock anchors from distant earthquakes in triggered records. Offset is the first clear arrival minus the predicted arrival of the reference phase; positive means waveform times are late (the clock was fast).\label{tab:anchors}}
-{\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llll@{}}
+\tbl{Clock anchors from distant earthquakes in triggered records, as rechecked. Offset is the first clear arrival minus the predicted arrival of the reference phase; positive means waveform times are late (the clock was fast). Identification rates how clearly the onset is the distant event.\label{tab:anchors}}
+{\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lllll@{}}
 \toprule
-\textbf{Date (1991)} & \textbf{Record} & \textbf{Event} & \textbf{Offset} \trowsep
-21 May$^{a}$ & 9105220C & $M$ 6.6, 2,602 km & $-$40 s \trowsep
-30 May & 9105300K & $M$ 4.6, 591 km & $+$12 s \trowsep
-30 May & 9105301M & $M$ 7.0, 7,863 km & $+$12.5 s \trowsep
-8 Aug & 91080826 & $M$ 5.0, 351 km & $-$23 s \trowsep
-15 Aug & 91081528 & $M$ 6.3, 6,272 km & $+$4 s (pP) \trowsep
-5 Sep & 9109055G & $M$ 4.9, 420 km & $+$9 s \\
+\textbf{Date (1991)} & \textbf{Record} & \textbf{Event} & \textbf{Offset} & \textbf{Ident.} \trowsep
+21 May$^{a}$ & 9105220C & $M$ 6.6, 2,602 km & $-$40 s & fair \trowsep
+30 May & 9105300K & $M$ 4.6, 591 km & $+$11 s & good \trowsep
+30 May & 9105301M & $M$ 7.0, 7,863 km & $+$12 s & fair \trowsep
+8 Aug & 91080826 & $M$ 5.0, 351 km & $-$22 s & poor$^{b}$ \trowsep
+15 Aug & 91081528 & $M$ 6.3, 6,272 km & $+$4.5 s (pP) & fair \trowsep
+5 Sep & 9109055G & $M$ 4.9, 420 km & $+$9 s & good \\
 \botrule
 \end{tabular*}}
-{$^{a}$Before the 26 May reset.}
+{$^{a}$Before the 26 May reset. $^{b}$Largest and earliest at BUG, no clear S; possibly local.}
 \end{table}
 
 \begin{figure*}
 \centering
 \includegraphics[width=0.95\textwidth]{fig_clock_anchors}
-\caption{Four of the reviewed records, filtered 0.5--3~Hz, vertical components, with the predicted first P (red) and later phases (orange) of the matched ISC/USGS event. (a) 21 May, before the reset: the teleseismic wavetrain precedes the predicted P by about 40~s. (b) 30 May: first clear arrival about 12~s after the predicted P. (c) 8 August: onset about 23~s before the predicted Pn. (d) 5 September: onset about 9~s after the predicted P.}
+\caption{Four of the reviewed records, filtered 0.5--3~Hz, vertical components, with the predicted first P (red) and later phases (orange) of the matched ISC/USGS event. (a) 21 May, before the reset: the teleseismic wavetrain precedes the predicted P by about 40~s. (b) 30 May: first clear arrival about 11~s after the predicted P. (c) 8 August: onset about 22~s before the predicted Pn; this anchor is doubtful, as the signal is largest and earliest at BUG and may be local. (d) 5 September: onset about 9~s after the predicted P.}
 \label{fig:anchors}
 \end{figure*}
 

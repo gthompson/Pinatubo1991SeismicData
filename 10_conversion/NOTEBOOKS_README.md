@@ -40,7 +40,9 @@ Each data stream was time-stamped by its own acquisition PC, and those clocks ch
 | 69 | `69_bob_coverage_and_review` | Network-wide BOB availability overview | 61–68 |
 | 70 | `70_network_history_and_stationxml` | Network history, channel epochs on UTC, StationXML and audits; run last, once every dataset is on UTC | 10 (and 60–69 done) |
 | 71 | `71_validate_network_history` | Checks on the step-70 products (every trace inside an epoch) | 70 |
-| 72 | `72_external_clock_anchors` | Absolute clock check: ISC/USGS events against HYPO71, long S−P pick groups, SSAM and triggered records; analyst review of candidate records | 10, 22, 43, 62; network for the first download |
+| 72 | `72_external_clock_anchors` | Absolute clock check: ISC/USGS events against HYPO71, long S−P pick groups, SSAM and triggered records; analyst review of candidate records, with the 8 Dec 2026 recheck | 10, 22, 43, 62; network for the first download |
+| 73 | `73_evnt_trigger_lags` | Rule-free relative clock check: EVNT counts (RSAM PC labels) against the waveform trigger rate (MDETECT headers), weekly and daily, compared with the rules; dates each clock change | 10, 61 |
+| 74 | `74_ssam_rsam_clock` | SSAM against RSAM: best band combination, SSAM label convention from isolated triggers, rule-free ±10-day jump scan (RSAM vs SSAM, EVNT vs triggers), 6-hour drift, the October 3-day block, and the as-recorded vs UTC figure used in both papers | 10, 61, 62, 69 |
 | 80 | `80_build_seisan_rea_catalog` | SEISAN REA S-files (exports run last) | 50 |
 | 81 | `81_seisan_rea_diagnostics` | Audit of the written REA database | 80 |
 | 82 | `82_export_antelope_css3` | Antelope CSS3.0 catalogue and wfdisc, with site, sitechan and calib from the step-70 StationXML | 50, 70, 80 |
