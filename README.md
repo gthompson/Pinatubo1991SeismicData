@@ -164,7 +164,7 @@ Outputs go under `output_root`:
 output_root/
 ├── FAIR/
 │   ├── SEISAN/WAV/PNTBO/YYYY/MM/         MiniSEED waveforms
-│   ├── SEISAN/REA/YYYY/MM/               Nordic S-files
+│   ├── SEISAN/REA/PNTBO/YYYY/MM/         Nordic S-files (CSS3.0 catalogue tables beside them)
 │   ├── metadata/                         Catalogue (QuakeML, pickle), StationXML, network history
 │   └── BOB/<product>/                    BOB products and QC
 └── pipeline_tmp/                         Indexes, logs and QC between steps

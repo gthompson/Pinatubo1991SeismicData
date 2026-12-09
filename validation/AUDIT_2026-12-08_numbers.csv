@@ -1,0 +1,221 @@
+location,claim text,value in paper,value now,source,status
+pinatubo_archive.tex:45,disagreed by up to 15 hr,15 hr,15 hr (H_PHT rule -15 h),10_conversion/clock_regimes.csv max |utc_offset_h| excl +72,match
+pinatubo_archive.tex:45,"21,459 triggered waveform files","21,459","21,458",utc/pipeline_tmp/10_waveform_index.csv rows; 10_file_log status=written,stale-known-change
+pinatubo_archive.tex:45,"152,933 traces","152,933","152,899",utc/10_waveform_index.ntraces sum; 10_file_log traces_saved; PNTBO.wfdisc rows,stale-known-change
+pinatubo_archive.tex:45,"58,068 merged phase picks","58,068","58,068",utc/22_merged_pick_index.csv rows,match
+pinatubo_archive.tex:45,"15,692 hypocentre solutions","15,692","15,692",utc/43_hypo71_origin_index.csv rows; QuakeML <origin>,match
+pinatubo_archive.tex:45,"7,167 hypocentre groups","7,167","7,167",utc/43_hypo71_event_index.csv rows,match
+pinatubo_archive.tex:45,"linked catalogue of 21,923 events","21,923","21,922","utc/50 notebook ""Catalog ALL events""; QuakeML <event>; PNTBO.event",stale-known-change
+pinatubo_archive.tex:45,97.3% of HYPO71 hypocentres inside a record,97.3%,"97.3% (n=8,233)",recomputed with make_figures cell 10 logic on current 10_waveform_index + 43_origin_index,match
+pinatubo_archive.tex:45,against 12.9% before,12.9%,12.9%,"same recomputation, raw clocks",match
+pinatubo_archive.tex:45,residual offsets +4.5 to +12 s,+4.5..+12 s,"+4.5, +8.8, +11.0, +12.1 s",utc/clock_anchor_check/analyst_review.csv recheck_offset_s,match
+pinatubo_archive.tex:45,nominal uncertainty 25 s / 60 s before reset,25 s; 60 s,25; 60,clock_regimes.csv uncertainty_s; 10_waveform_index clock_uncertainty_s,match
+pinatubo_archive.tex:45,nominal response agrees with noise within factor ~2,~x2,ratios 0.45-1.94,network_history/response_noise_check.csv ratio,match
+pinatubo_archive.tex:50,seven telemetered seismic stations,7,7 pre-eruption stations (UBO PIE PPO BUR GRN BUG CAB) + LIL temporary,network_history/pinatubo_channel_epochs.csv,match
+pinatubo_archive.tex:52,disagreed by up to 15 hr; only 12.9% of hypocentres inside,15 hr; 12.9%,15 h; 12.9%,as abstract,match
+pinatubo_archive.tex:54,EarthScope Assembled Dataset 25-028,25-028,-,citation,not traceable
+pinatubo_archive.tex:60,"LIL 25 Apr, PIE 30 Apr, CAB/UBO 1 May (local)",dates,"LIL 24 Apr 16:00Z, PIE 29 Apr 16:00Z, CAB 30 Apr 16:00Z = local dates; UBO data from 30 Apr 12:10Z",pinatubo_channel_epochs.csv,match
+pinatubo_archive.tex:60,network complete on 13 May,13 May,GRN epoch starts 13 May 16:00 UTC = 14 May local,pinatubo_channel_epochs.csv (GRN start),mismatch
+pinatubo_archive.tex:60,stations 1 to 19 km from the summit,1-19 km,"1.7-18.0 km (pre-eruption, summit 15.13N 120.35E as in make_figures); LIL 20.6 km",pinatubo_stations.csv + gps2dist; summit ref is approximate,not traceable
+pinatubo_archive.tex:70,PPO L-22D replaced L-4 on 12 May,12 May,PPO EHZ L22-D from 11 May 16:00Z (12 May local),pinatubo_channel_epochs.csv,match
+pinatubo_archive.tex:70,attenuations 18 to 36 dB,18-36 dB,18-36 dB,pinatubo_channel_epochs.csv attenuation_db,match
+pinatubo_archive.tex:70,100 mV p-p; 340 Hz spacing 680-3060 Hz; +/-125 Hz,various,-,cited Lockhart 1996 / McChesney 1999,not traceable
+pinatubo_archive.tex:72,"406-418 MHz; RF maps 14 May, 27 Jun, 8 Jul; 40 dB vs 72 dB",various,72 dB = 12-bit (72.2 dB); RF maps in BOB/radio,cited; BOB/radio/radio_records.csv,not traceable
+pinatubo_archive.tex:81,UBO failed 22:00 local 11 June,22:00 local,UBO EHZ documented epoch ends 11 Jun 14:00Z,pinatubo_channel_epochs.csv,match
+pinatubo_archive.tex:81,CAB stopped ~07:00 UTC 15 June,07:00 UTC 15 Jun,last pre-eruption waveform 14 Jun 04:05 UTC,cited Lockhart; 10_waveform_index starttime,not traceable
+pinatubo_archive.tex:81,six stations locating again by 29 June; later network BUG CAB CRW DON FNG PI2 QAD,6; 7 codes,7 post-eruption codes in epochs,cited Mori 1996a; pinatubo_channel_epochs.csv,match
+pinatubo_archive.tex:81,"No waveforms, picks or hypocentres survive from 11 to 29 June",11-29 Jun gap,"waveforms exist 11-14 Jun (766), 18-25 Jun (32), 27-29 Jun; picks to 11 Jun 17:11Z; 138 origins 11-14 Jun","10_waveform_index, 22_merged_pick_index, 43_origin_index",mismatch
+pinatubo_archive.tex:85,9-dB Yagi antennas,9 dB,-,cited,not traceable
+pinatubo_archive.tex:95,"16 channels, 15 seismic + time; header rate 100.80645 = 3125/31 Hz",16; 100.80645,sampling_rate 100.80645161 = 3125/31,10_waveform_index sampling_rate,match
+pinatubo_archive.tex:95,events up to about 120 s,~120 s,"record lengths median 71 s, IQR 51-76 s, max 244 s",10_waveform_index endtime-starttime,not traceable
+pinatubo_archive.tex:96,SSAM 16 bands; BN01-10 1-Hz bands 0.5-10.5 Hz,16; 0.5-10.5,16 value columns; bands from source TXT,BOB/ssam/ssam_metadata.json,match
+pinatubo_archive.tex:97,"Tandy 8 bits, ~50 sps, 10-min, three EVNT channels",various,-,cited Murray 1989,not traceable
+pinatubo_archive.tex:98,SLEEPY every 10 minutes,10 min,-,cited / tilt_metadata.json,not traceable
+pinatubo_archive.tex:101,"2 Mb/s network; SQUAB 5-12 June, <12 hr behind",various,-,cited Murray 1996,not traceable
+pinatubo_archive.tex:101,16 station cards; 5-layer model 3.30/5.00/5.70/6.70/8.00 km/s tops 0/1/4/15/25 km; Vp/Vs 1.78,16; values,16 cards; same layers; 1.78,10_conversion/hypo71_settings_199106.txt,match
+pinatubo_archive.tex:103,-998 missing value,-998,-998,BOB metadata json,match
+pinatubo_archive.tex:105,good to about 2 s per day,2 s/day,-,cited Lee 1988,not traceable
+pinatubo_archive.tex:109,UTC+8; local midnight = 16:00 UTC previous day; CAB 30->24 dB at 12:45 local 5 May = 04:45 UTC,04:45 UTC,"CAB EHZ epoch boundary 5 May 04:45Z, 30->24 dB",pinatubo_channel_epochs.csv,match
+pinatubo_archive.tex:109,"PPO vertical 24 dB, horizontals 30 dB, vertical reset to 30 dB on 30 May",24/30; 30 May,EHZ 24 dB to 29 May 16:00Z then 30 dB; EHN/EHE 30 dB,pinatubo_channel_epochs.csv,match
+pinatubo_archive.tex:109,GRN 24 dB inferred,24 dB,24,pinatubo_channel_epochs.csv,match
+pinatubo_archive.tex:109,CAB differs by ~1.25 km and BUR ~280 m between sources,1.25 km; 280 m,"1,252 m; 279 m",network_history/alternative_coordinates.csv horizontal_distance_from_selected_m,match
+pinatubo_archive.tex:111,UBO recorded from 12:10 UTC on 30 April,12:10 UTC 30 Apr,1991-04-30T12:10:09,10_waveform_index min starttime (9105010W),match
+pinatubo_archive.tex:111,"BUR to 21 June, PIE/PPO/UBO to 22 June, GRN to 25 June",dates,"BUR 21 Jun 09:02, PIE/PPO/UBO 22 Jun 07:25, GRN 25 Jun 03:34",pinatubo_channel_epochs.csv,match
+pinatubo_archive.tex:111,13 stations and 33 channel epochs,13; 33,13; 33,validation_summary.json; stationxml_audit.json; PNTBO.site/sitechan,match
+pinatubo_archive.tex:111,"Fig. compares all 33 epochs; every one of the 152,933 archived traces inside an epoch","152,933","152,899 (step 71 test_epochs_on_utc_cover_archived_data passed)",10_waveform_index; validation/71_controlled_checks.json,stale-known-change
+pinatubo_archive.tex:115,Noise: first 5 s of up to 60 records in first three days; 100 mV = 82 counts,60; 3 d; 82,max records 60; expected_pp_counts 81.92,response_noise_check.csv,match
+SRL/supplement/tables/response_epochs.tex,"response_epochs table: epoch bounds, sensors, attenuation (all 26 rows)",table,all rows agree,pinatubo_channel_epochs.csv,match
+SRL/supplement/tables/response_epochs.tex,Counts per um/s 140/70/557/71/142/279; nm per count,values,consistent with S=Ssensor*10^((90-A)/20)*819.2 (e.g. 18 dB L4 = 557),recomputed from response_assumptions.json,match
+SRL/supplement/tables/response_epochs.tex,Noise p-p (n): UBO 159(60) PIE 154(46) PPO.EHE 46(8) EHN 52(8) EHZ 142/58/36(60) BUR 132(46) GRN 116(23) CAB 145/91(60),values,159(60) 154.5(46) 46.5(8) 51.5(8) 142.5/58.5/36.5(60) 132.5(46) 116(23) 145/91(60),"response_noise_check.csv median_pp_counts, records",match
+pinatubo_archive.tex:126,"L-4C 1 Hz, 0.7, 170.9 V/(m/s), 5500/8905 ohm; L-22D 2 Hz 0.707 88 V/(m/s)",values,"1.0, 0.7, 170.85; 2.0, 0.707, 88.0",network_history/source_metadata/response_assumptions.json,match
+pinatubo_archive.tex:126,"90 dB; 115 Hz per 4.05 V; DT2821 +/-10 V gains 1,2,4,8; gain 4 -> +/-2.5 V, 819.2 counts/V",values,90 dB; 28.395 Hz/V; 819.2,10_conversion/nominal_electronics.json,match
+pinatubo_archive.tex:130,5.6e8 counts per m/s for L-4 at 18 dB,5.6e8,5.57e8,170.85*10^(72/20)*819.2,match
+pinatubo_archive.tex:130,passband 1-10 Hz,1-10 Hz,-,statement,not traceable
+pinatubo_archive.tex:143,"21,475 PC-SUDS DMX files","21,475","21,475",10_file_log.csv rows,match
+pinatubo_archive.tex:151,143 scanned drum records,143,-,Power 2025 data release (not in pipeline outputs),not traceable
+pinatubo_archive.tex:157,"window typically 50-80 s, starting ~11 s before trigger",50-80 s; 11 s,IQR 50.8-76.2 s,10_waveform_index; 11 s not computed,match
+pinatubo_archive.tex:160,119 single-event phase files (3-16 June),119; 3-16 Jun,119 files; filenames 910603..910610 (+TRIAL2.PHA); picks 3 Jun 00:39 - 11 Jun 17:11 UTC,20_individual_pick_index.csv,mismatch
+pinatubo_archive.tex:160,four monthly phase files (May-August),4,4,"21 notebook ""Monthly PHA files: 4""",match
+pinatubo_archive.tex:160,"Pinatubo_all.sum 4,632; PINAALL.DAT 3,601","4,632; 3,601","4,632; 3,601",40/41 summary indexes,match
+pinatubo_archive.tex:160,"GOLD.SUM 1,303 HYPOELLIPSE locations 18 May-14 June","1,303","1,301 indexed + 2 clock-unresolved = 1,303; 18 May-14 Jun",40 notebook cell 20; 47_source_inventory,match
+pinatubo_archive.tex:160,processed July 1992-April 1993,Jul 1992-Apr 1993,1992-07..1993-04,40_gold_index processing_date,match
+pinatubo_archive.tex:160,"b-run.sum 6,005 locations 1 May-7 Aug, processed May 2001","6,005","6,005 indexed (+1 clock-unresolved); 1 May-7 Aug; 2001-05",40 notebook; 47 notebook,match
+pinatubo_archive.tex:160,337 and 340 further records have no location,337; 340,337; 340 (+1 GOLD non-summary record),40 notebook cell 20,match
+pinatubo_archive.tex:160,b-run.sum lists about 200 earthquakes twice,~200,193 groups hold >=2 b-run origins,43 notebook source combinations,match
+pinatubo_archive.tex:160,153 Jones et al. locations 30 May-3 June,153,153; 30 May-3 Jun,40_pepi_index; 47_source_inventory,match
+pinatubo_archive.tex:160,"MORIPRE.SUM = first 1,111 records of Pinatubo_all.sum","1,111",-,no output checks MORIPRE/TESTALL/moriall/PINAHYPO,not traceable
+pinatubo_archive.tex:163,RSAM and EVNT cover 206 days (19 April-22 November),206,205 (19 Apr-22 Nov); same in prev run,FAIR/BOB/overview/coverage_by_data_type.csv observed_days,mismatch
+pinatubo_archive.tex:163,SSAM 135 days (1 Jun 1991-21 Mar 1992),135,135,coverage_by_data_type.csv,match
+pinatubo_archive.tex:163,"counts 178, rain 122, mudflow 121, COSPEC 17, tilt 14 days (31 May-13 Jun)",178/122/121/17/14,178/122/121/17/14; tilt 31 May-13 Jun,coverage_by_data_type.csv,match
+pinatubo_archive.tex:163,"143 images of PIE, UBO, CAB, 30 April-17 June",143,-,Power 2025,not traceable
+pinatubo_archive.tex:176,offset about 7 hr; only 12.9% inside,7 hr; 12.9%,7 h; 12.9%,clock rules; recomputation,match
+pinatubo_archive.tex:180,"H = W+7 h in PDT, W+8 h after 02:00 PDT 27 Oct",7/8 h; 27 Oct,rules H_UTC_PDT -7 / H_UTC_PST -8 at 1991-10-27T09:00 H,clock_regimes.csv,match
+pinatubo_archive.tex:182,from 26 May each DMX filename date = date of H-7 h (H-8 h from 28 Oct),all,"20,191 of 20,192 post-reset files (exception 9110142O)",10_waveform_index event_id vs raw_starttime,mismatch
+pinatubo_archive.tex:183,82-100% of origins have a record 0-20 s before origin+7 h in every week May-Aug,82-100%,82.6-100% weekly (15 weeks),recomputed: HYPO71 raw origins vs sorted raw H starts,match
+pinatubo_archive.tex:184,lag steps -7 to -8 hr at filename change,-7 -> -8,R-H -7 (17 Oct) -> -8 (31 Oct),clock_evnt_trigger/73_summary.json transitions,match
+pinatubo_archive.tex:189,91052617 (H 15:41) followed by 9105261G (H 08:40),15:41; 08:40,15:41:33; 08:40:26,10_waveform_index raw_starttime,match
+pinatubo_archive.tex:189,PINAALL.DAT line 217 (08:31) to line 218 (01:40); line 218+7 hr = 9105261G,08:31; 01:40,08:31:25; 01:40:38 (+7 h = 08:40:38),41_summary_file_index raw_origin_time,match
+pinatubo_archive.tex:189,"localtime 0 up to 91052617 and -25,200 s from 9105261G through December","0; -25,200","0 for 1,266 files to 91052617; -25200 for 20,192 after",10_waveform_index dmx_localtime,match
+pinatubo_archive.tex:189,reset 00:41-01:40 UTC 26 May; times 00:41-08:41 occur twice,00:41-01:40,00:41:33-01:40:26 UTC,10_waveform_index starttime,match
+pinatubo_archive.tex:189,"header and file order agree for all 21,459 files","21,459","21,458",10_waveform_index (no unresolved),stale-known-change
+pinatubo_archive.tex:191,single-event files (3-16 June) and monthly picks to 10 June on H: all inside records at zero offset,all,"single-event 100%; monthly H-clock 99.95% (12,852/12,858)",recomputed raw pick vs raw record windows,mismatch
+pinatubo_archive.tex:191,from 27 June monthly picks 88-100% inside once 7 h added,88-100%,87.7-100% weekly,recomputed,match
+pinatubo_archive.tex:191,gap with no picks between 10 and 27 June,10-27 Jun,"monthly picks: last 9 Jun 17:07Z (raw 10 Jun), next 27 Jun 01:03Z",21_monthly_pick_index,match
+pinatubo_archive.tex:197,RSAM/EVNT PHT from 9 May to ~09:00 13 Sep (+/-3 hr),9 May; 13 Sep 09:00,R_PHT 1991-05-09T06:00 - 1991-09-13T09:00,clock_regimes.csv; 73 transitions bracket 12-14 Sep,match
+pinatubo_archive.tex:197,outage 17-21 Oct; labels 18 Oct 11:00 - 22 Oct 08:30 belong 72 hr later,dates; 72 h,R_GMT_date_3d_early 18 Oct 11:00 - 22 Oct 08:40 (excl.),clock_regimes.csv; 74_summary october_block,match
+pinatubo_archive.tex:197,10 Nov one block PHT again; 2-9 May labels equal H,10 Nov; 2-9 May,R_PHT_10Nov; R_ahead to 9 May 06:00; 73 R-H=0 to 8 May,clock_regimes.csv; 73_summary transitions,match
+pinatubo_archive.tex:198,"SSAM 8 hr behind RSAM until 13 Sep, r = 0.72-0.99",0.72-0.99,-,only in 10_conversion/TIMING_AND_CLOCKS.md; no output file,not traceable
+pinatubo_archive.tex:198,"RSS of ten 1-Hz bands reproduces RSAM, median daily r = 0.92",0.92,0.915 (457 station-days),clock_ssam_rsam/74_summary.json band_scores,match
+pinatubo_archive.tex:199,"mudflow matches RSAM at -8 hr until 12 Sep, 0 hr from 15 Sep; files from 15 Nov new format",dates,"rules L_PHT to 13 Sep 09:00, L_GMT to 15 Nov",clock_regimes.csv; correlation values only in TIMING_AND_CLOCKS.md,not traceable
+pinatubo_archive.tex:200,hourly CAB counts -8 hr until 13 Sep,13 Sep,C_PHT to 13 Sep 09:00,clock_regimes.csv (evidence text only),not traceable
+pinatubo_archive.tex:201,"tilt: charging starts 07:00 label, peaks 11:00-14:00",07:00; 11-14,stated in tilt_metadata.json notes; no computed output,BOB/tilt/tilt_metadata.json,not traceable
+pinatubo_archive.tex:214,"1,395 rain and 2,274 mudflow records after 15 Nov unverified","1,395; 2,274","1,395; 2,274","BOB/rain,mudflow *_records.csv clock_status=unverified",match
+pinatubo_archive.tex:219,+72 hr rule covers labels 18-22 Oct,18-22 Oct,18 Oct 11:00-22 Oct 08:40,clock_regimes.csv,match
+pinatubo_archive.tex:230,"Table corrections: all offsets and uncertainties (waveforms -15/-7/-8, 60/25 s; picks; W 0, 25 s; HYPO71 -8/0, 60/25 s; SSAM 0, 60 s; RSAM -15/-8/0/+72, 300 s; CAB 1800 s; rain/mudflow 600 s; tilt -8 h 3600 s)",values,"all agree (RSAM 2-9 May rule is 10,800 s, noted in caption only as low confidence)",clock_regimes.csv,match
+pinatubo_archive.tex:298,step 74 scan up to +/-10 days,10 d,jump_max_lag_days 10,74_summary.json settings,match
+pinatubo_archive.tex:306,"2,048-count digitizer offset","2,048",-,code constant (12-bit midpoint),not traceable
+pinatubo_archive.tex:306,rounding to 100 Hz stretches records by 0.8%,0.8%,0.806%,3125/31/100,match
+pinatubo_archive.tex:306,"16 channels ~0.62 ms apart, up to 9.3 ms",0.62; 9.3 ms,0.620; 9.30 ms,1/(16*3125/31); 15x,match
+pinatubo_archive.tex:306,"21,475 accounted: 21,459 converted, 11 failed, 5 empty","21,459/11/5","21,458/12/5",10_file_log.csv status,stale-known-change
+pinatubo_archive.tex:306,Ten damaged files keep complete traces before first defect,10,34 files with partial_recovery=True,10_waveform_index partial_recovery; 10 notebook warnings,stale-known-change
+pinatubo_archive.tex:306,"21,459 files hold 152,933 traces","21,459; 152,933","21,458; 152,899",10_waveform_index,stale-known-change
+pinatubo_archive.tex:306,"dropped traces 16,586 flat, 514 IRIG, 25 no samples","16,586/514/25","16,585/514/25",10_file_log traces_flat/irig/no_samples,stale-known-change
+pinatubo_archive.tex:317,minute-60 / seconds>=60 cards rolled over (114 lines),114,not reported by any output; crude fixed-column recount ~115,21_monthly_pick_index raw_line cols 18-19/20-24 (approximate),not traceable
+pinatubo_archive.tex:317,34 S-before-P cards logged and skipped,34,31 in 21_monthly_pick_parse_errors.log; 0 in 20 log,"grep ""earlier than P""",mismatch
+pinatubo_archive.tex:317,analysts wrote later S as seconds >= 60 (506 cards),506,not reported; crude recount ~518 lines with S seconds >= 60,raw_line cols 32-36 (approximate),not traceable
+pinatubo_archive.tex:317,12 blocks split at missing separators,12,12 (event_ids with _2 suffix),21_monthly_pick_index event_id,match
+pinatubo_archive.tex:317,"single-event 1,328 picks in 119 events; monthly 57,333 in 8,230 events","1,328/119; 57,333/8,230","1,328/119; 57,333/8,230",20 and 21 notebook summaries,match
+pinatubo_archive.tex:317,merging suppresses 593 duplicates (same station/phase/label within 0.5 s across the two sources),593 across sources,593 total = 210 within single-event + 136 within monthly + 247 monthly suppressed by single-event,22 notebook STEP 22 SUMMARY; 22_suppressed_picks.csv,mismatch
+pinatubo_archive.tex:317,"leaves 58,068 picks","58,068","58,068",22_merged_pick_index,match
+pinatubo_archive.tex:321,"1,413 within-event duplicates suppressed","1,413","1,413",32_..._suppressed_duplicates.csv,match
+pinatubo_archive.tex:321,"21,691 events: 7,715 W+P, 13,744 W only, 232 P only","21,691/7,715/13,744/232","21,690/7,715/13,743/232",32_waveform_pick_event_index event_class,stale-known-change
+pinatubo_archive.tex:325,"15,692 origins (4,632, 3,601, 1,301 GOLD, 6,005, 153)",values,same,43 notebook origins by source,match
+pinatubo_archive.tex:325,"grouped within 5 s and 15 km into 7,167 groups","5 s; 15 km; 7,167","time_tol 5, dist_tol 15; 7,167",43 notebook config/summary,match
+pinatubo_archive.tex:325,"preferred origin b-run 5,651, GOLD 387, Jones 153, HYPO71 976","5,651/387/153/976","5,651/387/153/976 (961+15)",43_hypo71_event_index preferred_origin_source,match
+pinatubo_archive.tex:325,"3,751 groups have no preferred magnitude","3,751","3,751",43 notebook preferred magnitude none,match
+pinatubo_archive.tex:330,"magnitude <=0 or missing (3,781 groups); 618 off map; 93 deeper than 25 km","3,781/618/93","3,781/618/93",make_figures cell 16 logic recomputed,match
+pinatubo_archive.tex:336,"first P 0-10 s after origin, expected 1.7 s; window extended 10 s",0-10; 1.7; 10,max_first_arrival_s 10; origin_lead_s 10; 1.7,50 notebook config/output,match
+pinatubo_archive.tex:336,"6,935 linked (6,544 picks, 391 window)","6,935/6,544/391","6,935/6,544/391",50 notebook output,match
+pinatubo_archive.tex:336,185 of remaining 232 inside a record already linked,185; 232,185 (strictly inside a hypocentre-linked record; 191 with -10 s extension),recomputed from event_manifest.csv + 10_waveform_index,match
+pinatubo_archive.tex:336,"catalogue 21,923 events","21,923","21,922",QuakeML; PNTBO.event,stale-known-change
+pinatubo_archive.tex:336,"15,692 origins","15,692","15,692",QuakeML <origin>; PNTBO.origin,match
+pinatubo_archive.tex:336,"56,655 arrivals","56,655","56,655 picks in QuakeML (0 <arrival> elements); 56,655 rows PNTBO.arrival",QuakeML tag count; CSS arrival,match
+pinatubo_archive.tex:336,"preferred magnitudes for 3,416 events; 10,939 magnitudes","3,416; 10,939","3,416; 10,939","QuakeML preferredMagnitudeID, <magnitude>; PNTBO.netmag",match
+pinatubo_archive.tex:336,"reporting windows 4 May-10 June and 29 June-18 August, 12,121 events","dates; 12,121","same; 12,121",51 notebook output,match
+pinatubo_archive.tex:345,"Table classes: W+P+H 6,432; W+P 1,283; W+H 331; W 13,413; P+H 172; P 60; H 232",values,"6,432/1,283/331/13,412/172/60/232",50 notebook EVENT_CLASS,stale-known-change
+pinatubo_archive.tex:340,"caption: 21,923 catalogue events","21,923","21,922",50 notebook,stale-known-change
+pinatubo_archive.tex:359,"caption daily counts: 21,459 waveform records, 58,068 picks, 7,167 groups","21,459","21,458 / 58,068 / 7,167 (figure file dated 7 Dec, not regenerated)",make_figures cell 18 logic; figures/ mtime,stale-known-change
+pinatubo_archive.tex:365,"all-zero SSAM rows 36,037 of 635,862","36,037/635,862","36,037/635,862",BOB/overview/review.json ssam,match
+pinatubo_archive.tex:365,"tilt digitizer limit 8,192","8,192",8192,BOB/tilt/tilt_metadata.json,match
+pinatubo_archive.tex:378,"Waveforms: 4096-byte records; 21,459 files, 152,933 traces, 1.2 GB","21,459/152,933/1.2 GB","21,458/152,899/1.18 GB",WAV tree file count and byte sum,stale-known-change
+pinatubo_archive.tex:380,"QuakeML 21,923 events with every source origins, magnitudes and arrivals","21,923; arrivals","21,922; QuakeML has picks but no <arrival>",QuakeML tag count,stale-known-change
+pinatubo_archive.tex:383,"StationXML 13 stations, 33 channel epochs",13; 33,13; 33,stationxml_audit.json,match
+pinatubo_archive.tex:391,three faults repaired in ObsPy Nordic writer,3,-,code statement,not traceable
+pinatubo_archive.tex:397,within 6 deg (M>=3) and worldwide (M>=6); reviewed M>=4.5,criteria,"catalogue_merged 216 events, M 3.55-7.5",clock_anchor_check/catalogue_merged.csv,match
+pinatubo_archive.tex:397,no HYPO71 origin beyond 49 km,49 km,max 48.96 km from 15.13N 120.35E,43_origin_index hypo40+pinaall distance,match
+pinatubo_archive.tex:397,global events within 80 km differ from nearest HYPO71 by tens of seconds,80 km; tens of s,"84 events <=75 km; median -16.7 s, but range to ~397 s",local_catalogue_vs_hypo71.csv,match
+pinatubo_archive.tex:397,SSAM shows no rise for any of 45 distant events,45,45,clock_anchor_check/ssam_event_scores.csv rows,match
+pinatubo_archive.tex:399,six records; two further candidates local,6; 2,"6 with offsets; 2 local (9107063R, 9108080A)",analyst_review.csv,match
+pinatubo_archive.tex:399,"M4.6 at 591 km, 100 km depth, 30 May +11 s; M4.9 420 km 5 Sep +9 s",values,"4.55, 591 km, 100 km, +11.0 s; 4.9, 420 km, +8.8 s",analyst_review.csv,match
+pinatubo_archive.tex:399,M7.0 30 May +12 s; M6.3 15 Aug +4.5 s rel. pP; 8 Aug -22 s; 21 May -40 s,values,+12.1; +4.5 (pP); -21.7; -40.1,analyst_review.csv,match
+pinatubo_archive.tex:399,4 anchors: 2 s/day drift vs ~9 s constant lag; all exceed 5 s,~9 s; 5 s,mean of 4 = 9.1 s,analyst_review.csv,match
+pinatubo_archive.tex:408,"Table anchors: dates, records, M, distances, offsets, identification (6 rows)",values,all agree (9105300K M4.55 shown as 4.6),analyst_review.csv,match
+pinatubo_archive.tex:421,"caption: -40, 11, 22, 9 s",values,"-40.1, 11.0, -21.7, 8.8",analyst_review.csv,match
+pinatubo_archive.tex:427,"465 station-days 1 Jun-22 Nov; 431 with r>=0.5, all within 4 min of zero lag",465/431/4 min,465/431/max |lag| 4 min,FAIR/BOB/overview/ssam_rsam_lag_by_day.csv,match
+pinatubo_archive.tex:427,lag grows ~1 minute a day,~1 min/day,-,no slope computed in outputs (74_drift_6h.csv has lags),not traceable
+pinatubo_archive.tex:427,"nominal uncertainties 300 to 3,600 s",300-3600,300-3600,clock_regimes.csv,match
+pinatubo_archive.tex:432,caption: lags beyond +/-10 min not shown,10 min,-,figure code (not in repo make_figures; BOB 69 plot),not traceable
+pinatubo_archive.tex:438,+/-6 dB,6 dB,uncertainty_db 6.0,nominal_electronics.json,match
+pinatubo_archive.tex:438,82 counts; medians 37 to 159 counts; median ratio 1.4; attenuation range 18 dB,37-159; 1.4,36.5-159; median ratio 1.42,response_noise_check.csv,match
+pinatubo_archive.tex:438,PPO L-22D epochs low (37-59 counts),37-59,36.5-58.5 (table prints 36-58),response_noise_check.csv,match
+pinatubo_archive.tex:442,"median time diffs 0.04-0.75 s, epicentre 0.5-0.8 km",values,|dt| 0.04-0.75 s; 0.47-0.83 km,qc/step47.../47_pair_statistics.csv (47 notebook cell 8),match
+pinatubo_archive.tex:442,"magnitudes 0.79 lower HYPO71 (2,044 pairs), 0.60 GOLD (810), 0.90 Jones (75)",values,"-0.79/2,044 (hypo40 only); -0.60/810; -0.90/75",47 notebook cell 8,match
+pinatubo_archive.tex:442,"HYPO71-b-run 3,650 pairs from 3,462 groups; SD 0.10-0.23",values,"3,650/3,462; 0.10-0.23",47 notebook cell 8,match
+pinatubo_archive.tex:455,"97.3% of 8,233 HYPO71 origins; 12.9%; >89% every week","97.3/8,233/12.9/>89","97.3/8,233/12.9/min 89.5",recomputation (make_figures cell 10),match
+pinatubo_archive.tex:455,"99.8% GOLD, 97.4% b-run, all Jones",99.8/97.4/100,99.85/97.40/100,recomputation,match
+pinatubo_archive.tex:455,picks inside: June 77% -> 99.4%; July/Aug 10-14% -> 95-98%,values,Jun 76.5->99.4; Jul 13.7->94.7; Aug 10.4->97.8,recomputation (no -10 s lead),match
+pinatubo_archive.tex:464,14 weeks and 45 days constrained match rules; 18 UTC weeks at zero; 14 weeks unconstrained mostly Jun-Aug,14/45/18/14,14/45/18/14 (9 of 14 in Jun-Aug),clock_evnt_trigger/73_summary.json,match
+pinatubo_archive.tex:464,peak at least 5 robust SD,5,min_peak_z 5.0,73_summary settings,match
+pinatubo_archive.tex:464,RSAM vs SSAM all 126 well-defined days,126,126,74_summary jump_scan,match
+pinatubo_archive.tex:464,"October block +72 hr at all five stations r = 0.69-0.93, ~0 at zero lag; EVNT same lag",values,5/5 at 72 h; r 0.69-0.93; r0 -0.07..0.05; EVNT 72 h,74_summary october_block,match
+pinatubo_archive.tex:468,"every one of the 152,933 wfdisc rows verified","152,933","152,899 (rows_verified all, 0 problems)",WAV/PNTBO/PNTBO_wfdisc_summary.json,stale-known-change
+pinatubo_archive.tex:472,FloVoPy more than 250 tests,>250,308 test functions defined (not run),grep def test in flovopy,not traceable
+pinatubo_archive.tex:476,"full-archive analysis for all 152,933 traces","152,933","analysis run ae5ba07c13a7 (23 Nov) has 152,933 event windows = previous archive; current archive 152,899",analysis/notebook_workflow/*/window_metrics.csv,stale-known-change
+pinatubo_archive.tex:476,PIEZ and GRNZ recorded until 14 June,14 Jun,last windows 14 Jun 04:01/04:05 UTC,window_metrics.csv,match
+pinatubo_archive.tex:476,"6 dB; leaving 2,784 of 3,658","2,784/3,658","2,784/3,658",make_figures cell 20 logic recomputed,match
+pinatubo_archive.tex:476,4-20 and 0.8-4 Hz bands,bands,sam.log2_hf_lf_ratio,window_metrics column,match
+pinatubo_archive.tex:478,"PIE index 0.43 -> -0.66; centroid 8.6 -> 4.0 Hz; GRN 0.94 -> 0.02, 6.3 -> 4.7 Hz",values,same,recomputed,match
+pinatubo_archive.tex:478,steps on 7 and 8-9 June,dates,-,visual reading of figure,not traceable
+pinatubo_archive.tex:478,"517 of 1,150 groups have a HYPO71 magnitude","517/1,150","517/1,150",43_hypo71_event_index 1-15 Jun,match
+pinatubo_archive.tex:478,RSAM PIEZ rises in 10-min sample containing 00:51 UTC 12 June,00:51,sample labelled 01:00 (window 00:50-01:00): 122 -> 1429,BOB/rsam/rsam_records.csv value_01,match
+pinatubo_archive.tex:483,caption: 12-hour running medians; 00:51 and ~05:42 UTC,values,"ROLL 12h; marks 00:51, 05:42",make_figures cell 20,match
+pinatubo_archive.tex:490,"more than 400 DLP events, only 18 digital",400; 18,-,cited White 1996,not traceable
+pinatubo_archive.tex:491,"25 s after 26 May, 60 s before",25/60,25/60,clock_regimes.csv,match
+pinatubo_archive.tex:493,b-run 107 origins and GOLD 10 at 49-694 km,107; 10; 49-694,107; 10; 49.0-698.6 km (summit 15.13N 120.35E),43_origin_index distances (no distance column in outputs),not traceable
+DATASET_README.md:20,products disagreed by up to 15 hours,15 h,15 h,clock_regimes.csv,match
+DATASET_README.md:28,"Waveforms 21,459 files, 152,933 traces, 1.2 GB; 30 Apr-5 Dec 1991","21,459/152,933","21,458/152,899/1.18 GB; 30 Apr-5 Dec",10_waveform_index; WAV tree,stale-known-change
+DATASET_README.md:29,"58,068 merged picks, 56,655 arrivals; 30 Apr-21 Aug",values,"58,068; 56,655; 30 Apr-21 Aug",22_merged_pick_index; 32 map,match
+DATASET_README.md:30,"15,692 origins, 7,167 groups; 1 May-19 Aug",values,same,43 indexes,match
+DATASET_README.md:31,"Linked catalogue 21,923 events; 30 Apr-5 Dec","21,923","21,922",50 notebook,stale-known-change
+DATASET_README.md:32,"13 stations, 33 channel epochs",13/33,13/33,validation_summary.json,match
+DATASET_README.md:33,BOB products May-December 1991,May-Dec 1991,19 Apr 1991 - 21 Mar 1992 (RSAM from 19 Apr; SSAM to Mar 1992),coverage_by_data_type.csv,mismatch
+DATASET_README.md:34,Clock rules: 27 rules,27,29 rows (21 regime names; 47 stream-rule rows),10_conversion/clock_regimes.csv,mismatch
+DATASET_README.md:55,"QuakeML 21,923 events","21,923","21,922",QuakeML,stale-known-change
+DATASET_README.md:69,SEISAN tree REA/PNTBO/1991/MM/,path,S-files are in SEISAN/REA/1991/MM (REA/PNTBO is the CSS descriptor file),FAIR/SEISAN/REA listing,mismatch
+DATASET_README.md:78,"50_pin_catalog.xml all 21,923 events","21,923","21,922",QuakeML,stale-known-change
+DATASET_README.md:79,"50_pin_catalog_waveform.xml 21,459 events","21,459","21,458","50 notebook ""Catalog WAVEFORM events""",stale-known-change
+DATASET_README.md:94,"1,395 rain and 2,274 mudflow unverified","1,395/2,274","1,395/2,274",records clock_status,match
+DATASET_README.md:122,"+4.5 to +12 s at four anchors, -22 s fifth",values,+4.5..+12.1; -21.7,analyst_review.csv,match
+DATASET_README.md:124,RSAM labels 300 s,300,300,clock_regimes.csv,match
+DATASET_README.md:125,RSAM 2-9 May 3 h,3 h,"10,800 s",clock_regimes.csv R_ahead,match
+DATASET_README.md:128,16 channels ~0.62 ms apart,0.62 ms,0.620 ms,computed,match
+DATASET_README.md:135,3125/31 Hz (100.80645); 0.8%,values,same,computed,match
+DATASET_README.md:136,Ten damaged DMX files,10,34,10_waveform_index partial_recovery,stale-known-change
+DATASET_README.md:137,"16,586 flat, 514 IRIG, 25 empty traces; each listed in dropped_trace_ids","16,586/514/25","16,585/514/25 (file log); dropped_trace_ids lists 16,575 flat + 512 irig",10_file_log; 10_waveform_index,stale-known-change
+DATASET_README.md:138,"21,475 DMX: 21,459 converted, 11 failed, 5 empty","21,459/11/5","21,458/12/5",10_file_log status,stale-known-change
+DATASET_README.md:148,"source table 4,632/3,601/1,301/6,005/153; 107 origins 49-694 km",values,same; 49-699 km,indexes; distances recomputed,match
+DATASET_README.md:150,GOLD 18 May-14 June; processed Jul 1992-Apr 1993,dates,same,40_gold_index,match
+DATASET_README.md:158,"5 s and 15 km; 7,167 groups",values,same,43 config,match
+DATASET_README.md:164,"21,923 events","21,923","21,922",50,stale-known-change
+DATASET_README.md:177,"waveform subset 21,459 events","21,459","21,458",50,stale-known-change
+DATASET_README.md:181,"593 duplicates between single-event and monthly files; 1,413; 56,655",593 between sources,"593 total of which 247 between sources; 1,413; 56,655",22 summary; 32,mismatch
+DATASET_README.md:183,">400 DLP, 18 digital",400/18,-,cited,not traceable
+DATASET_README.md:191,"10_waveform_index.csv 21,459 rows","21,459","21,458",row count,stale-known-change
+DATASET_README.md:192,"10_file_log.csv 21,475","21,475","21,475",row count,match
+DATASET_README.md:193,"22_merged_pick_index 58,068; 22_suppressed_picks 593","58,068/593","58,068/593",row count,match
+DATASET_README.md:195,"32_waveform_pick_event_index 21,691","21,691","21,690",row count,stale-known-change
+DATASET_README.md:196,"32 map 56,655; suppressed 1,413","56,655/1,413","56,655/1,413",row count,match
+DATASET_README.md:200,"43 origin index 15,692; event index 7,167","15,692/7,167","15,692/7,167",row count,match
+DATASET_README.md:202,51_daily_event_counts.csv 89 rows,89,89,row count,match
+DATASET_README.md:206,"13 stations listed, 33 epochs",13/33,13/33,pinatubo_stations.csv,match
+DATASET_README.md:218,nominal response to about 16 June,16 Jun,pre-eruption epochs end 11-15 Jun 16:00Z,pinatubo_channel_epochs.csv,match
+DATASET_README.md:223,90 dB less attenuator (+/-6 dB); 819.2 counts/V,values,same,nominal_electronics.json,match
+DATASET_README.md:227,agrees with noise within about a factor of two,x2,ratios 0.45-1.94,response_noise_check.csv,match
+DATASET_README.md:275,"97.3% of 8,233; 12.9%; above 89% every week",values,"97.3/8,233/12.9/89.5",recomputed,match
+DATASET_README.md:275,EVNT best lag zero in every window tested May-December,all zero,"week of 7 Oct: best UTC lag -14 h (unconstrained); weeks 25 Nov, 2 Dec no data",73_weekly_lags.csv,mismatch
+DATASET_README.md:275,r = 0.08 in one October window; weak after ~7 Nov,0.08,"7 Oct week utc_r 0.135 at -14 h, r at 0 = 0.087; Oct block EVNT r0 0.08",73_weekly_lags.csv; 74_summary,match
+DATASET_README.md:275,RSAM-SSAM agrees within 0-3 minutes from 14 November,0-3 min,-1 to +4 min (36 reliable station-days),"ssam_rsam_lag_by_day.csv date>=14 Nov, reliable",mismatch
+DATASET_README.md:275,RSAM PIEZ rises in sample containing 00:51 UTC 12 June,00:51,sample 00:50-01:00 (label 01:00) 122 -> 1429,rsam_records.csv,match
+DATASET_README.md:278,83 conversion tests and 262 FloVoPy tests passed,83; 262,not in outputs (28 test functions in 10_conversion/tests; 308 in flovopy; step 71 ran 6 tests),grep; 71_controlled_checks.json,not traceable
+DATASET_README.md:285,"0.79 (2,044), 0.60 (810), 0.90 (75); SD 0.10-0.23",values,same,47 notebook,match
+DATASET_README.md:286,"b-run 107, GOLD 10, 49-694 km",values,107; 10; 49-699 km,recomputed,match

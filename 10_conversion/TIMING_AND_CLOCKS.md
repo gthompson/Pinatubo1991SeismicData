@@ -39,7 +39,7 @@ The MDETECT → SUDSPICK → HYPO71 chain all traces back to one clock, the seis
 
 **MDETECT assumed the PC was in California.** It converted the PC clock to "GMT" by adding the US Pacific offset: the DOS default time zone `TZ=PST8PDT`, applied through `mktime()`. So:
 - H = W + 7 h during daylight time;
-- H = W + 8 h after daylight time ended at 02:00 PDT on 27 Oct 1991.
+- H = W + 8 h after daylight time ended at 02:00 PDT on 27 Oct 1991, from MDETECT's first restart after that time. MDETECT converts its clock once, at start-up, so files `91102707`–`9110270D` (H 09:19–11:41) are still on +7 h, and the change took effect at a restart in the H gap 11:41–15:10 (IDs `9110270E`–`F` are missing). At +8 h, `91102707` would start 31 min before `91102706`; SSAM peaks at −7 h for `91102709`, `0A` and `0C` and at −8 h for `9110270I`, `0N`, `91102710` and `9110271J` (found by the 8 Dec 2026 audit).
 
 Evidence:
 - **Filenames:** each DMX filename date equals the date of (H − 7 h), and of (H − 8 h) from 28 October.

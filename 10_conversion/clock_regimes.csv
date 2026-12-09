@@ -1,7 +1,9 @@
 # Pinatubo 1991 clock regimes. Raw time + utc_offset_h = UTC.
 # Times in start/end are on each stream's OWN raw clock, half-open [start, end).
 # Clocks: H = DMX header epoch, written by MDETECT, which assumed the PC was in California (DOS mktime, TZ=PST8PDT):
-#             H = PC wall clock + 7 h (PDT), + 8 h (PST, from 27 Oct 1991 09:00 UTC).
+#             H = PC wall clock + 7 h (PDT), + 8 h (PST). MDETECT converts its clock once, at start-up, so the change
+#             to PST took effect at its first restart after 02:00 PDT on 27 Oct (PC clock 02:00 = UTC, H 09:00 at +7 h):
+#             files 91102707-9110270D (H 09:19-11:41) are still on +7 h; 9110270G (H 15:10) onward on +8 h.
 #         W = seismic PC (WILLIE, IBM-AT, MDETECT + SSAM) wall clock: Philippine time (UTC+8) until a new MDETECT version was installed and the clock
 #             set to GMT on 26 May (~00:41-01:40 UTC); GMT afterwards. The PC was rebooted daily.
 #         R = RSAM/EVNT labels, 10-min bins, from the RSAM acquisition PC (Tandy Model 100; stream "tandy_rsam").
@@ -41,12 +43,12 @@
 #   Lee, Tottingham & Ellis (1988) USGS OFR 88-751 (MDETECT); Ward (1989) USGS OFR 89-188 (SUDS).
 stream,regime,clock,start,end,seq_min,seq_max,marker,utc_offset_h,uncertainty_s,confidence,evidence
 waveform,H_PHT,H,,1991-05-26T16:45:00,,91052617,0,-15,60,high,"Old MDETECT (DMX localtime 0); PC clock on PHT; hypocenters = H - 7 h; RSAM labels (PHT) = H - 7 h 10-26 May; last file 91052617 (H 15:41:33)"
-waveform,H_UTC_PDT,H,1991-05-26T07:40:00,1991-10-27T09:00:00,9105261G,,-25200,-7,25,high,"New MDETECT (DMX localtime -25200) from 9105261G (H 08:40:26 = PINAALL line 218 + 7 h); PC clock on GMT; filename date = date(H - 7 h); RSAM labels (PHT) = H + 1 h"
-waveform,H_UTC_PST,H,1991-10-27T09:00:00,,9105261G,,-25200,-8,25,high,"US DST ended 27 Oct 1991 02:00 PDT; filename date = date(H - 8 h) from 28 Oct; EVNT lag steps -7 h to -8 h"
+waveform,H_UTC_PDT,H,1991-05-26T07:40:00,1991-10-27T13:30:00,9105261G,,-25200,-7,25,high,"New MDETECT (DMX localtime -25200) from 9105261G (H 08:40:26 = PINAALL line 218 + 7 h); PC clock on GMT; filename date = date(H - 7 h); RSAM labels (PHT) = H + 1 h"
+waveform,H_UTC_PST,H,1991-10-27T13:30:00,,9105261G,,-25200,-8,25,high,"US DST ended 27 Oct 1991 02:00 PDT, but MDETECT converts at start-up: switch at the restart in the H gap 11:41-15:10 (IDs 9110270E-F missing); 91102707 at -8 h would precede 91102706, and SSAM peaks at -7 h for 9110270[9AC] and -8 h for 9110270I/N, 91102710, 9110271J; filename date = date(H - 8 h) from 28 Oct; EVNT lag steps -7 h to -8 h"
 pick_individual;pick_monthly;hypo_brun,H_PHT,H,,1991-05-26T07:40:00,,,,-15,60,high,"Picks on the header clock before the reset"
 pick_individual,H_PHT_seq,H,1991-05-26T07:40:00,1991-05-26T16:45:00,,91052617,,-15,60,high,"Last file before the reset is 91052617"
 pick_individual,H_UTC_seq,H,1991-05-26T07:40:00,1991-05-26T16:45:00,9105261G,,,-7,25,high,"First file after the reset is 9105261G"
-pick_individual,H_UTC_PDT,H,1991-05-26T16:45:00,1991-10-27T09:00:00,,,,-7,25,high,"Single-event PHA files (3-16 June): 100% inside waveform windows on H"
+pick_individual,H_UTC_PDT,H,1991-05-26T16:45:00,1991-10-27T13:30:00,,,,-7,25,high,"Single-event PHA files (3-16 June): 100% inside waveform windows on H"
 pick_monthly;hypo_brun,H_PHT_seq,H,1991-05-26T07:40:00,1991-05-26T16:45:00,,pinmay91.pha:005541,,-15,60,high,"pinmay91.pha has no pre-reset picks in the repeated window"
 pick_monthly;hypo_brun,H_UTC_seq,H,1991-05-26T07:40:00,1991-05-26T16:45:00,pinmay91.pha:005542,,,-7,25,high,"pinmay91.pha line 5542 onward matches post-reset files 9105261H..."
 pick_monthly;hypo_brun,H_UTC_PDT_until_switch,H,1991-05-26T16:45:00,1991-06-10T12:00:00,,,,-7,25,high,"Monthly picks on H up to 10 June 00:06 (100% inside waveform windows)"

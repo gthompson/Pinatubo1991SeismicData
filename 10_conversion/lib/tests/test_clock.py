@@ -39,8 +39,15 @@ class PinatuboClockTests(unittest.TestCase):
         self.assertEqual(wav('1991-05-10T12:00', '91051000')[0], UTCDateTime('1991-05-09T21:00'))
 
     def test_header_rows_match_mktime_after_reset(self):
-        for t in ['1991-06-15T03:00', '1991-10-27T08:59', '1991-10-27T09:01', '1991-12-01T00:00']:
+        for t in ['1991-06-15T03:00', '1991-10-27T08:59', '1991-12-01T00:00']:
             self.assertEqual(wav(t, '91999999')[0], dos_mktime_wall_clock(t))
+
+    def test_pst_starts_at_mdetect_restart_not_at_0200_pdt(self):
+        # MDETECT converts its clock at start-up: files after 02:00 PDT stay on +7 h until the restart.
+        self.assertEqual(wav('1991-10-27T08:50:35', '91102706')[0], UTCDateTime('1991-10-27T01:50:35'))
+        self.assertEqual(wav('1991-10-27T09:19:52', '91102707')[0], UTCDateTime('1991-10-27T02:19:52'))
+        self.assertEqual(wav('1991-10-27T11:41:14', '9110270D')[0], UTCDateTime('1991-10-27T04:41:14'))
+        self.assertEqual(wav('1991-10-27T15:10:44', '9110270G')[0], UTCDateTime('1991-10-27T07:10:44'))
 
     def test_monthly_picks_switch_clock(self):
         df = pd.DataFrame(dict(pha_file=['pinmay91.pha', 'pinmay91.pha', 'pinjun91.pha', 'pinjul91.pha'],

@@ -70,10 +70,10 @@ SEISAN/
   WAV/PNTBO/PNTBO.*            CSS3.0 waveform index: wfdisc, site, sitechan,
                                instrument, sensor, snetsta, schanloc
   REA/PNTBO/1991/MM/           Nordic S-files, one per catalogue event
-  REA/PNTBO.*                  CSS3.0 catalogue: event, origin, arrival,
+  REA/PNTBO/PNTBO.*            CSS3.0 catalogue: event, origin, arrival,
                                assoc, netmag, remark
-  REA/PNTBO_README.txt         notes on the CSS3.0 catalogue
-  REA/PNTBO_membership.json    event membership of unlocated events
+  REA/PNTBO/PNTBO_README.txt   notes on the CSS3.0 catalogue
+  REA/PNTBO/PNTBO_membership.json event membership of unlocated events
 metadata/
   50_pin_catalog.xml           QuakeML, all 21,923 events
   50_pin_catalog_waveform.xml  QuakeML, the 21,459 events with a waveform
@@ -176,7 +176,7 @@ The catalogue is provided in three forms:
 |---|---|---|
 | QuakeML | `metadata/50_pin_catalog.xml` | the authoritative form; `50_pin_catalog_waveform.xml` is the subset of 21,459 events with a waveform |
 | SEISAN | `SEISAN/REA/PNTBO/` | one Nordic S-file per event |
-| CSS3.0 | `SEISAN/REA/PNTBO.*` | see `PNTBO_README.txt`. Unlocated events have `prefor = -1`; no origins are invented for them. `assoc` rows mark candidate membership (`timedef = n`), not location use |
+| CSS3.0 | `SEISAN/REA/PNTBO/PNTBO.*` | see `PNTBO_README.txt`. Unlocated events have `prefor = -1`; no origins are invented for them. `assoc` rows mark candidate membership (`timedef = n`), not location use |
 
 **Picks.** The phase files give 58,068 merged picks after 593 duplicates between the single-event and monthly files are removed (`22_suppressed_picks.csv`). Linking them to events removes a further 1,413 picks that repeat a station and phase already in the same event (`32_waveform_pick_event_map_suppressed_duplicates.csv`), leaving the 56,655 arrivals in the catalogue (`32_waveform_pick_event_map.csv`).
 

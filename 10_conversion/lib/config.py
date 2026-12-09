@@ -99,7 +99,8 @@ def pipeline_paths(data_top=None, *, output_root=None, config_file=None):
     p['QUAKEML_ALL'] = f"{p['CATALOG_PREFIX']}.xml"
     p['QUAKEML_WAVEFORM'] = f"{p['CATALOG_PREFIX']}_waveform.xml"
     p['ORIGIN_TIME_TOL_S'] = '10.0'
-    p['FAIR_REA_DIR'] = f"{p['FAIR_TOP']}/SEISAN/REA"
+    # SEISAN database layout: S-files in REA/<DB>/YYYY/MM; the CSS3.0 catalogue tables sit beside them (step 82).
+    p['FAIR_REA_DIR'] = f"{p['SEISAN_TOP']}/REA/{p['DB']}"
     p['DEFAULT_AUTHOR'] = 'GT__'
     p['DEFAULT_EVTYPE'] = 'L'
     p['SEISAN_DIAG_DIR'] = f"{p['QC_DIR']}/step81_seisan_rea_diagnostics"
