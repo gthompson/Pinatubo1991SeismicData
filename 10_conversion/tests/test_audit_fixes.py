@@ -169,3 +169,34 @@ def test_step70_dead_epochs_after_failure(tmp_path):
     assert e['BUG', 'first_header']['start'] == '1991-07-02T01:00:00'
     assert e['CAB', 'first_header']['start'] == '1991-06-15T16:00:00' and ('CAB', 'label_after_documented_end') not in e
     assert 'channel was dead' in e['PIE', 'label_after_documented_end']['note']
+
+
+def test_portable_paths_round_trip(tmp_path):
+    from lib.portable import portable, localize
+    P = dict(FAIR_TOP=str(tmp_path / 'out/FAIR'), OUTPUT_ROOT=str(tmp_path / 'out'), LEGACY_TOP=str(tmp_path / 'data/LEGACY'),
+             DATA_TOP=str(tmp_path / 'data'))
+    record = {'config:' + str(tmp_path / 'data/LEGACY/a.json'): [str(tmp_path / 'out/FAIR/SEISAN/x.mseed'), Path(tmp_path / 'out/log.txt')],
+              'root': str(tmp_path / 'out/FAIR'), 'n': 3, 'home': str(Path.home() / 'notes.txt')}
+    out = portable(record, P)
+    assert out == {'config:$LEGACY/a.json': ['$FAIR/SEISAN/x.mseed', '$OUTPUT_ROOT/log.txt'], 'root': '$FAIR', 'n': 3, 'home': '~/notes.txt'}
+    assert localize('$FAIR/SEISAN/x.mseed', P) == str(tmp_path / 'out/FAIR/SEISAN/x.mseed')
+    assert localize('$FAIR', P) == str(tmp_path / 'out/FAIR') and localize('plain', P) == 'plain'
+    frame = portable(pd.DataFrame(dict(path=[str(tmp_path / 'data/LEGACY/b.DMX'), None], n=[1, 2])), P)
+    assert frame.path.tolist()[0] == '$LEGACY/b.DMX' and frame.n.tolist() == [1, 2]
+
+
+def test_step70_source_copy_drops_local_download_paths():
+    drop = definitions('70_network_history_and_stationxml.ipynb', PIPELINE=str(ROOT))['_drop_local_paths']
+    assert drop([{'url': 'u', 'local': '/Users/x/Downloads/a.pdf', 'files': [{'local': 'p', 'sha256': 'h'}]}]) == \
+        [{'url': 'u', 'files': [{'sha256': 'h'}]}]
+
+
+def test_bob_tables_are_written_in_time_order():
+    nb = json.loads((ROOT / '61_rsam_and_events.ipynb').read_text())
+    source = ''.join(next(''.join(c['source']) for c in nb['cells'] if 'def export_product' in ''.join(c['source'])))
+    assert "sort_values(['series','_t'],kind='stable',na_position='last')" in source
+    frame = pd.DataFrame(dict(series=['A', 'A', 'B', 'A'], recorded_time=['1991-11-01', '1991-10-01', '1991-10-05', None]))
+    order = pd.to_datetime(frame.recorded_time, errors='coerce')
+    out = frame.assign(_t=order).sort_values(['series', '_t'], kind='stable', na_position='last').drop(columns='_t')
+    t = out.recorded_time.tolist()
+    assert t[:2] == ['1991-10-01', '1991-11-01'] and pd.isna(t[2]) and t[3] == '1991-10-05'
