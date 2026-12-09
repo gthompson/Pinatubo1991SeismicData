@@ -1,0 +1,30 @@
+name: pinatubo1991
+# Pinned environment for the release build of the Pinatubo 1991 archive (audit item 1.6).
+# Versions match the environment the 2026-12 outputs were made with (flovopy_asl on macOS,
+# conda-forge). environment.yml is the unpinned, minimal version of the same list.
+# FloVoPy is installed afterwards from its checkout at the commit recorded in provenance:
+#   conda env create -f environment_pinned.yml
+#   conda activate pinatubo1991
+#   pip install --no-deps -e ../flovopy
+channels:
+  - conda-forge
+  - nodefaults
+
+dependencies:
+  - python=3.12.13
+  - numpy=2.4.6
+  - scipy=1.18.0
+  - pandas=3.0.5
+  - matplotlib=3.11.0
+  - obspy=1.5.0
+  - pyarrow=26.0.0
+  - pyproj=3.7.2
+  - xarray=2026.4.0
+  - ipython=9.14.1
+  - ipykernel=7.3.0
+  - nbclient=0.11.0
+  - nbformat=5.10.4
+  - nbconvert
+  - jupyter_client=8.9.1
+  - pytest=9.1.1
+  - pip

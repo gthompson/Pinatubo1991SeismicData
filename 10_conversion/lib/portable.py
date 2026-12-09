@@ -20,14 +20,16 @@ def _roots(P):
     named = [('$FAIR', P.get('FAIR_TOP')), ('$OUTPUT_ROOT', P.get('OUTPUT_ROOT')), ('$LEGACY', P.get('LEGACY_TOP')),
              ('$DATA', P.get('DATA_TOP')), ('$REPO', str(REPO))]
     pairs = []
+    home = str(Path.home())
     for token, root in named:
         if not root:
             continue
-        for spelling in {str(Path(root)), str(Path(root).resolve())}:
+        spellings = {str(Path(root)), str(Path(root).resolve())}
+        spellings |= {'~' + x[len(home):] for x in spellings if x.startswith(home + '/')}  # as written in a config
+        for spelling in spellings:
             pairs.append((token, spelling.rstrip('/')))
     # Longest prefix first, so $FAIR wins over $OUTPUT_ROOT and $LEGACY over $DATA.
     pairs.sort(key=lambda pair: len(pair[1]), reverse=True)
-    home = str(Path.home())
     return pairs, home
 
 

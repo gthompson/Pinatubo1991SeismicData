@@ -181,6 +181,8 @@ def test_portable_paths_round_trip(tmp_path):
     assert out == {'config:$LEGACY/a.json': ['$FAIR/SEISAN/x.mseed', '$OUTPUT_ROOT/log.txt'], 'root': '$FAIR', 'n': 3, 'home': '~/notes.txt'}
     assert localize('$FAIR/SEISAN/x.mseed', P) == str(tmp_path / 'out/FAIR/SEISAN/x.mseed')
     assert localize('$FAIR', P) == str(tmp_path / 'out/FAIR') and localize('plain', P) == 'plain'
+    home_root = dict(P, DATA_TOP=str(Path.home() / 'Box/DATA'))
+    assert portable({'data_top': '~/Box/DATA', 'x': '~/Box/DATA/LEGACY/y'}, home_root) == {'data_top': '$DATA', 'x': '$DATA/LEGACY/y'}
     frame = portable(pd.DataFrame(dict(path=[str(tmp_path / 'data/LEGACY/b.DMX'), None], n=[1, 2])), P)
     assert frame.path.tolist()[0] == '$LEGACY/b.DMX' and frame.n.tolist() == [1, 2]
 
