@@ -17,8 +17,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def definitions(notebook):
-    ns = dict(Path=Path, json=json, os=os, re=re, np=np, pd=pd, hashlib=hashlib, datetime=datetime,
+def definitions(notebook, **extra):
+    ns = dict(**extra, Path=Path, json=json, os=os, re=re, np=np, pd=pd, hashlib=hashlib, datetime=datetime,
               timezone=timezone, plt=plt, display=lambda *args: None)
     for cell in json.loads((ROOT / notebook).read_text())['cells']:
         if cell['cell_type'] == 'code' and 'pipeline_definitions' in cell.get('metadata', {}).get('tags', []):
@@ -48,8 +48,19 @@ def test_step67_corrects_listed_date_typos_and_flags_them():
             ns['correct_date_typos'](ds, {('CAB_CNT.DAT', 99): '1991-07-13 06:30'})
 
 
+def distinct_raw_labels(ns):
+    """Make each row's raw label unique, as when a clock rule maps two raw labels onto one UTC time."""
+    clock = ns['apply_bob_clock']
+    def wrapped(*args, **kwargs):
+        frame = clock(*args, **kwargs)
+        frame['raw_recorded_time'] = [f'raw-{i}' for i in range(len(frame))]
+        return frame
+    ns['apply_bob_clock'] = wrapped
+    return ns
+
+
 def test_bob_helper_drops_empty_slots_that_collide_after_the_clock():
-    ns = definitions('61_rsam_and_events.ipynb')
+    ns = distinct_raw_labels(definitions('61_rsam_and_events.ipynb'))
     with tempfile.TemporaryDirectory() as tmp:
         ds = counts_fixture(ns, Path(tmp), '14 JUL 91 00:30 5\n14 JUL 91 00:30 1\n14 JUL 91 01:30 2\n'
                                             '14 JUL 91 01:30 2\n14 JUL 91 02:30 3\n')
@@ -63,12 +74,24 @@ def test_bob_helper_drops_empty_slots_that_collide_after_the_clock():
 
 
 def test_bob_helper_keeps_one_row_when_every_colliding_slot_is_empty():
-    ns = definitions('61_rsam_and_events.ipynb')
+    ns = distinct_raw_labels(definitions('61_rsam_and_events.ipynb'))
     with tempfile.TemporaryDirectory() as tmp:
         ds = counts_fixture(ns, Path(tmp), '14 JUL 91 00:30 5\n14 JUL 91 00:30 1\n')
         ds.data['value_01'] = np.nan
         frame, _ = ns['quality_frame'](ds, 'counts')
         assert len(frame) == 1 and not frame.duplicate_timestamp.any()
+
+
+def test_bob_helper_keeps_rows_that_share_one_raw_label():
+    # A radio map: many rows, one date, no values. They were never moved by a clock rule, so none is dropped.
+    ns = definitions('68_radio_maps.ipynb')
+    with tempfile.TemporaryDirectory() as tmp:
+        ds = counts_fixture(ns, Path(tmp), '14 JUL 91 00:30 5\n14 JUL 91 00:30 1\n14 JUL 91 00:30 2\n')
+        ds.data['value_01'] = np.nan
+        frame, _ = ns['quality_frame'](ds, 'counts')
+        assert len(frame) == 3 and 'empty_slots_dropped_after_clock' not in frame.attrs
+        frame, _ = ns['quality_frame'](type(ds)(ds.data.drop(columns='duplicate_timestamp', errors='ignore'), ds.metadata, ds.errors), 'counts')
+        assert 'duplicate_timestamp' not in frame
 
 
 def test_step80_nordic_pick_weights():
@@ -117,3 +140,32 @@ def test_step76_best_picks_pools_components_and_prefers_low_weight():
     b = ns['best_picks'](pm, w).set_index('station')
     assert b.loc['CAB', 'weight_P'] == 0 and str(b.loc['CAB', 't_P'])[17:19] == '01'   # the weight-0 Z pick, not the earlier weight-5 N
     assert b.loc['CAB', 'weight_S'] == 1 and pd.isna(b.loc['PIE', 't_S'])
+
+
+def test_step77_rails_classification_and_coherence():
+    ns = definitions('77_channels_after_failure.ipynb')
+    assert ns['bad_samples'](np.array([0, 5, 5, 2047, -2048, 3])).tolist() == [False, False, True, True, True, False]
+    c = ns['classify']
+    assert c(dict(rail_frac=0.9, repeat_frac=0.9, frac_1_10=0.5, centroid_hz=7)) == 'railed'
+    assert c(dict(rail_frac=0.0, repeat_frac=0.01, frac_1_10=0.05, centroid_hz=30)) == 'hf_noise'
+    assert c(dict(rail_frac=0.0, repeat_frac=0.01, frac_1_10=0.6, centroid_hz=6)) == 'seismic_band'
+    rng = np.random.default_rng(1)
+    burst = np.r_[np.zeros(30), np.hanning(20) * 3, np.zeros(30)]
+    a, b = burst + rng.normal(0, .05, 80), np.roll(burst, 2) + rng.normal(0, .05, 80)
+    assert ns['lagged_corr'](a, b) > 0.9 and ns['lagged_corr'](a, rng.normal(0, 1, 80)) < 0.5
+    gaps = a.copy(); gaps[:70] = np.nan                                    # too few usable seconds
+    assert np.isnan(ns['lagged_corr'](gaps, b))
+
+
+def test_step70_dead_epochs_after_failure(tmp_path):
+    build = definitions('70_network_history_and_stationxml.ipynb', PIPELINE=str(ROOT))['build_channel_epochs']
+    rows = [dict(file_month=m, station=s, channel='EHZ', date=d, first=f'{d}T01:00:00Z', last=f'{d}T01:01:00Z', files=1)
+            for m, s, d in [('06', 'BUG', '1991-06-20'), ('07', 'BUG', '1991-07-02'), ('06', 'PIE', '1991-06-20'),
+                            ('06', 'CAB', '1991-06-20'), ('07', 'CAB', '1991-07-02')]]
+    pd.DataFrame(rows).to_csv(tmp_path / 'waveform_header_presence.csv', index=False)
+    e = {(r['station'], r['basis']): r for r in build(header_data_dir=tmp_path) if r['channel'] == 'EHZ'}
+    assert (e['BUG', 'label_after_documented_end']['start'], e['BUG', 'label_after_documented_end']['end']) == \
+        ('1991-06-15T16:00:00', '1991-06-20T01:01:00')
+    assert e['BUG', 'first_header']['start'] == '1991-07-02T01:00:00'
+    assert e['CAB', 'first_header']['start'] == '1991-06-15T16:00:00' and ('CAB', 'label_after_documented_end') not in e
+    assert 'channel was dead' in e['PIE', 'label_after_documented_end']['note']

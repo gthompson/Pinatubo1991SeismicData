@@ -29,7 +29,7 @@ This release converts all of them to standard formats on a single UTC time base,
 | Phase picks | CSV index; arrivals in QuakeML, SEISAN and CSS3.0 | 58,068 merged picks, of which 56,655 are arrivals in the catalogue (section 7) | 30 Apr – 21 Aug 1991 |
 | Hypocentres | CSV indexes; origins in QuakeML, SEISAN and CSS3.0 | 15,692 origins from five sources, grouped into 7,167 hypocentre groups | 1 May – 19 Aug 1991 |
 | Linked catalogue | QuakeML, SEISAN REA (Nordic), CSS3.0 | 21,923 events | 30 Apr – 5 Dec 1991 |
-| Station metadata | StationXML (three versions) and CSV | 13 stations, 33 channel epochs | April – December 1991 |
+| Station metadata | StationXML (three versions) and CSV | 13 stations, 34 channel epochs | April – December 1991 |
 | BOB products | CSV with JSON metadata | RSAM, EVNT, SSAM, tilt, rain, mudflow, COSPEC, counts, radio maps | May – December 1991 |
 | Clock rules | CSV | 27 rules | — |
 
@@ -203,7 +203,9 @@ Every index row carries source and line provenance, the raw time, the clock rule
 
 ## 8. Station metadata (`metadata/network_history/`)
 
-The metadata covers 13 stations, BUG, BUR, CAB, CRW, DON, FNG, GRN, LIL, PI2, PIE, PPO, QAD and UBO, in 33 channel epochs. Each epoch is reconstructed from field notes, manuals, *Fire and Mud*, and which stations appear in the waveform headers.
+The metadata covers 13 stations, BUG, BUR, CAB, CRW, DON, FNG, GRN, LIL, PI2, PIE, PPO, QAD and UBO, in 34 channel epochs. Each epoch is reconstructed from field notes, manuals, *Fire and Mud*, and which stations appear in the waveform headers.
+
+**Dead channels:** BUR, PPO and UBO continue in the waveform headers after 11 June 1991, and BUG, GRN and PIE after 15 June, until 21–25 June. Their epochs have basis `label_after_documented_end` and a note that the channel was dead. Almost all of these traces sit at the 12-bit digitizer limits or are high-frequency noise, so do not use them as seismic data. CAB's traces from 3 June to 14:39 UTC on 11 June are noise from a battery outage.
 
 There are three StationXML versions.
 
