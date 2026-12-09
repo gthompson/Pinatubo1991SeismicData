@@ -12,7 +12,7 @@ def _load_pipeline_notebook(filename):
 import pandas as pd
 from obspy import UTCDateTime
 from obspy.core.event import Catalog,Event,Origin,Pick,WaveformStreamID,Comment,ResourceIdentifier
-from flovopy.core import vdap
+import flovopy
 # Exercise the implementation embedded in the canonical notebook.
 import json, types
 _notebook = Path(__file__).resolve().parents[2] / '20_parse_individual_phase_files.ipynb'
@@ -37,7 +37,7 @@ for _cell in json.loads((Path(__file__).resolve().parents[2] / '43_associate_hyp
 s43 = types.SimpleNamespace(**_ns_s43)
 s80 = _load_pipeline_notebook('80_build_seisan_rea_catalog.ipynb')
 
-FIXTURES=Path(vdap.__file__).parents[1]/'tests/data/vdap'
+FIXTURES=Path(flovopy.__file__).parent/'tests/data/vdap'
 class PipelineMigrationTests(unittest.TestCase):
     def test_individual_pha_adapter_real_input(self):
         with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):

@@ -2,7 +2,7 @@
 """
 pha_parser.py — Pinatubo wrappers around FloVoPy's VDAP PHA readers.
 
-All phase-card decoding now lives in ``flovopy.core.vdap``
+All phase-card decoding now lives in ``flovopy.legacy.hypo71.phases``
 (parse_vdap_phase_line, read_vdap_pha_blocks, read_vdap_pha_file,
 dedupe_picks, filter_picks_near_median). This module keeps the names the
 step-20/21 notebooks import and the Pinatubo-specific policy values:
@@ -22,7 +22,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import List, Optional
 
-from flovopy.core.vdap import (
+from flovopy.legacy.hypo71.phases import (
     dedupe_picks,
     filter_picks_near_median,
     parse_vdap_phase_line,
