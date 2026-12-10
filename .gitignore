@@ -183,3 +183,8 @@ papers/**/*.out
 
 # Scratch pickles (never publish)
 *.pkl
+
+# Private material kept locally, never published (purged from history 2026-12-10)
+references/
+feedback/
+*EMAIL_DRAFT*
