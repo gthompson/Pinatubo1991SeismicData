@@ -202,3 +202,24 @@ def test_bob_tables_are_written_in_time_order():
     out = frame.assign(_t=order).sort_values(['series', '_t'], kind='stable', na_position='last').drop(columns='_t')
     t = out.recorded_time.tolist()
     assert t[:2] == ['1991-10-01', '1991-11-01'] and pd.isna(t[2]) and t[3] == '1991-10-05'
+
+
+def test_portable_paths_use_config_spelling_and_home_links(tmp_path, monkeypatch):
+    """hal: /data is a link to /mnt/..., and ~/Developer is a link to another disk."""
+    import json
+    import lib.portable as portable_module
+    from lib.portable import portable, localize
+    real = tmp_path / 'mnt/share/data'
+    (real / 'v2/LEGACY').mkdir(parents=True)
+    (tmp_path / 'data').symlink_to(tmp_path / 'mnt/share/data')
+    config = tmp_path / 'config.json'
+    config.write_text(json.dumps({'data_top': str(tmp_path / 'data/v2'), 'output_root': str(tmp_path / 'data/v2/build/utc')}))
+    P = dict(DATA_TOP=str(real / 'v2'), OUTPUT_ROOT=str(real / 'v2/build/utc'), FAIR_TOP=str(real / 'v2/build/utc/FAIR'),
+             LEGACY_TOP=str(real / 'v2/LEGACY'), CONFIG_FILE=str(config))
+    out = portable({'data_top': str(tmp_path / 'data/v2'), 'f': str(tmp_path / 'data/v2/build/utc/FAIR/x')}, P)
+    assert out == {'data_top': '$DATA', 'f': '$FAIR/x'}
+    assert Path(localize('$LEGACY/a', P)).resolve() == (real / 'v2/LEGACY/a').resolve()
+    other = tmp_path / 'disk2/Developer'
+    (other / 'flovopy').mkdir(parents=True)
+    monkeypatch.setattr(portable_module, '_home_links', lambda: ((str(other), str(Path.home() / 'Developer')),))
+    assert portable(str(other / 'flovopy/__init__.py'), P) == '~/Developer/flovopy/__init__.py'

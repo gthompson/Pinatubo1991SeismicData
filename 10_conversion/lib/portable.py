@@ -5,6 +5,7 @@ Absolute paths under a known root are written as a token plus the relative part:
 ``$REPO/10_conversion/...``. Anything else under the home directory becomes ``~/...``.
 ``localize`` reverses this on the machine that reads the file.
 """
+from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
@@ -19,12 +20,24 @@ def _roots(P):
         P = pipeline_paths()
     named = [('$FAIR', P.get('FAIR_TOP')), ('$OUTPUT_ROOT', P.get('OUTPUT_ROOT')), ('$LEGACY', P.get('LEGACY_TOP')),
              ('$DATA', P.get('DATA_TOP')), ('$REPO', str(REPO))]
+    config_file = P.get('CONFIG_FILE')
+    if config_file and Path(config_file).is_file():  # the roots as the config spells them, e.g. /data before /mnt/...
+        import json
+        raw = json.loads(Path(config_file).read_text())
+        named += [('$DATA', raw.get('data_top')), ('$OUTPUT_ROOT', raw.get('output_root')),
+                  ('$FAIR', raw.get('output_root') and str(Path(raw['output_root']).expanduser() / 'FAIR'))]
     pairs = []
     home = str(Path.home())
+    links = _home_links()
     for token, root in named:
         if not root:
             continue
-        spellings = {str(Path(root)), str(Path(root).resolve())}
+        root = str(Path(root).expanduser())
+        if not Path(root).is_absolute():  # a relative config value would match fragments of other paths
+            continue
+        spellings = {root, str(Path(root).resolve())}
+        for target, link in links:  # e.g. /superfast2TB/home2/u/Developer/x also spelled ~/Developer/x
+            spellings |= {link + x[len(target):] for x in list(spellings) if x.startswith(target + '/')}
         spellings |= {'~' + x[len(home):] for x in spellings if x.startswith(home + '/')}  # as written in a config
         for spelling in spellings:
             pairs.append((token, spelling.rstrip('/')))
@@ -33,11 +46,25 @@ def _roots(P):
     return pairs, home
 
 
+@lru_cache(maxsize=1)
+def _home_links():
+    """(resolved target, path in home) for home-directory symlinks to other disks, longest target first."""
+    home = Path.home()
+    try:
+        links = [(str(p.resolve()), str(p)) for p in home.iterdir()
+                 if p.is_symlink() and p.resolve().is_dir() and not p.resolve().is_relative_to(home.resolve())]
+    except OSError:
+        return []
+    return tuple(sorted(links, key=lambda pair: len(pair[0]), reverse=True))
+
+
 def _text(s, pairs, home):
     for token, root in pairs:
         if s == root:
             return token
         s = s.replace(root + '/', token + '/')
+    for target, link in _home_links():
+        s = s.replace(target + '/', link + '/')
     return s.replace(home + '/', '~/')
 
 
