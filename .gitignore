@@ -180,3 +180,6 @@ papers/**/*.blg
 papers/**/*.fdb_latexmk
 papers/**/*.fls
 papers/**/*.out
+
+# Scratch pickles (never publish)
+*.pkl
