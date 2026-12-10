@@ -223,3 +223,20 @@ def test_portable_paths_use_config_spelling_and_home_links(tmp_path, monkeypatch
     (other / 'flovopy').mkdir(parents=True)
     monkeypatch.setattr(portable_module, '_home_links', lambda: ((str(other), str(Path.home() / 'Developer')),))
     assert portable(str(other / 'flovopy/__init__.py'), P) == '~/Developer/flovopy/__init__.py'
+
+
+def test_step50_arrivals_link_picks_to_preferred_origin_only():
+    from obspy import UTCDateTime
+    from obspy.core.event import Event, Origin, Pick, ResourceIdentifier
+    ns = definitions('50_build_obspy_catalog.ipynb')
+    preferred = Origin(resource_id=ResourceIdentifier('origin/a'), time=UTCDateTime(0))
+    other = Origin(resource_id=ResourceIdentifier('origin/b'), time=UTCDateTime(1))
+    picks = [Pick(resource_id=ResourceIdentifier(f'pick/{i}'), time=UTCDateTime(2 + i), phase_hint=ph)
+             for i, ph in enumerate('PS')]
+    event = Event(origins=[preferred, other], picks=picks, preferred_origin_id=preferred.resource_id)
+    ns['attach_arrivals'](event)
+    ns['attach_arrivals'](event)  # idempotent
+    assert [(str(a.pick_id), a.phase) for a in preferred.arrivals] == [('pick/0', 'P'), ('pick/1', 'S')]
+    assert not other.arrivals
+    assert all(a.time_residual is None and a.time_weight is None and a.distance is None for a in preferred.arrivals)
+    ns['attach_arrivals'](Event(picks=picks))  # no origin: nothing to attach, no error
