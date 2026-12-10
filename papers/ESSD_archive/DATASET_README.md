@@ -279,7 +279,7 @@ Values are as recorded by the BOB system. Amplitudes are in the system's units, 
 - **Time.** 97.3% of the 8,233 HYPO71 origins fall inside a waveform record on the corrected times, against 12.9% on the recorded clocks, and above 89% in every week. The lag of best correlation between RSAM event counts (EVNT) and the waveform trigger rate is zero in every window tested from May to December, but in some windows the correlation is too weak to constrain the lag (r = 0.08 in one October window, and weak after about 7 November). There the RSAM rule rests mainly on the RSAM–SSAM comparison, which agrees within 0–3 minutes from 14 November. RSAM at PIEZ rises in the 10-minute sample containing 00:51 UTC on 12 June, the first large explosive eruption.
 - **Completeness.** Every DMX file, dropped trace, pick and hypocentre line is accounted for. Every `wfdisc` row was verified by reading back the bytes it points to. The integer waveforms were checked sample by sample against the floating-point files they replaced.
 - **StationXML.** Schema-valid, with no overlapping epochs, and every archived trace inside an epoch of its channel. An epoch records when a channel is known or inferred to have existed; it does not establish that the channel worked throughout.
-- **Tests.** On 10 December 2026 the conversion and analysis code passed 200 tests (6 of them, which rebuild the network history from LEGACY, skip on a machine without LEGACY), and FloVoPy (commit adf4310) passed 318, with 2 skipped for want of the EarthScope SDK and a sample MVO S-file. TODO: rerun both on the release commits and update.
+- **Tests.** On 10 December 2026 the conversion and analysis code passed 200 tests (6 of them, which rebuild the network history from LEGACY, skip on a machine without LEGACY), and FloVoPy (commit adf4310; v0.2.0 adds only packaging metadata) passed 318, with 2 skipped for want of the EarthScope SDK and a sample MVO S-file. TODO: rerun both on the release commits and update.
 
 ## 11. Known limitations
 
@@ -305,7 +305,7 @@ Assembled Dataset 25-028 holds the records much as they were recovered, on the c
 
 ## 13. Code and provenance
 
-- **Code.** The conversion notebooks are at https://github.com/gthompson/Pinatubo1991SeismicData and the FloVoPy library at https://github.com/gthompson/flovopy. The archived versions used for this release are TODO (Zenodo DOIs).
+- **Code.** The conversion notebooks are at https://github.com/gthompson/Pinatubo1991SeismicData and the FloVoPy library at https://github.com/gthompson/flovopy. FloVoPy v0.2.0, the version used for this release, is archived at https://doi.org/10.5281/zenodo.25073720. The archived version of the notebooks is TODO (Zenodo DOI).
 - **Provenance.** Each product records its inputs, configuration and code hashes, for example `step70_provenance.json` and the `export_status.json` files.
 
 ## 14. Citation and licence
