@@ -9,13 +9,13 @@ No archive conversion or analysis is started by editing or loading configuration
 
 | Setting | Default |
 |---|---|
-| Conversion `data_top` (existing archive, read inputs) | `~/Library/CloudStorage/Box-Box/thompsong/DATA/pinatubo1991` |
+| Conversion `data_top` (existing archive, read inputs) | `~/PINATUBO1991` (the folder that contains `LEGACY/`) |
 | Conversion `output_root` | `~/work/Pinatubo1991Processing/utc` |
 | Analysis waveforms (read) | conversion `<output_root>/FAIR/SEISAN/WAV/PNTBO`; optional `wav_root` override |
 | Analysis `output_root` | `~/work/Pinatubo1991Processing/analysis` |
 | Analysis station metadata (read) | conversion `<output_root>/FAIR/metadata/network_history` (step 70) |
 
-The Box input directories exist on the inspected machine. Change these settings
+Put the downloaded archive at `~/PINATUBO1991` or change `data_top`. Change these settings
 for another machine, drive, selected archive version or deliberately separate run.
 `~` expands to the current user's home. Relative paths are resolved against the
 configuration directory, so a relative `products` inside the checkout is rejected.
@@ -34,7 +34,7 @@ header rate (3125/31 Hz = 100.80645 Hz); a number would overwrite the header rat
 without resampling. `recover_partial: true` keeps the complete traces before the
 first defect of a damaged file and records it in the waveform index.
 
-Notebook 15 writes network history, channel epochs, StationXML and audits to
+Notebook 70 writes network history, channel epochs, StationXML and audits to
 `<conversion-output>/FAIR/metadata/network_history`, reading the station evidence
 under `LEGACY/STATION_METADATA/NETWORK_HISTORY`. The step order and products of
 every notebook are listed in `10_conversion/NOTEBOOKS_README.md`.

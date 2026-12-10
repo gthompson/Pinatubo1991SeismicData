@@ -1,5 +1,5 @@
 {
-  "data_top": "~/Library/CloudStorage/Box-Box/thompsong/DATA/pinatubo1991",
+  "data_top": "~/PINATUBO1991",
   "output_root": "~/work/Pinatubo1991Processing/utc",
   "time_basis": "utc",
   "clock_regimes": "clock_regimes.csv",

@@ -18,3 +18,11 @@ for _cell in json.loads(_notebook.read_text())['cells']:
         exec(compile(''.join(_cell['source']), str(_notebook), 'exec'), _namespace)
 
 ReconstructionTests = _namespace['ReconstructionTests']
+
+# The checks rebuild epochs from the LEGACY station evidence. Skip them, with the reason,
+# on a machine that has the code but not LEGACY (data_top in conversion_config.json).
+import unittest
+from lib.config import pipeline_paths
+_evidence = Path(pipeline_paths()['NETWORK_HISTORY_INPUT'])
+if not (_evidence / 'stations.json').is_file():
+    ReconstructionTests = unittest.skip(f'LEGACY station evidence not found at {_evidence}')(ReconstructionTests)

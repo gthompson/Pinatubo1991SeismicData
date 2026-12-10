@@ -26,7 +26,7 @@ This release converts all of them to standard formats on a single UTC time base,
 | Product | Format | Count | Time span (UTC) |
 |---|---|---|---|
 | Waveforms | MiniSEED, int32 counts, STEIM2, 4096-byte records, in a SEISAN WAV tree | 21,459 files, 152,933 traces, 1.2 GB | 30 Apr – 5 Dec 1991 |
-| Phase picks | CSV index; arrivals in QuakeML, SEISAN and CSS3.0 | 58,068 merged picks, of which 56,655 are arrivals in the catalogue (section 7) | 30 Apr – 21 Aug 1991 |
+| Phase picks | CSV index; arrivals in QuakeML, SEISAN and CSS3.0 | 58,068 merged picks, of which 56,655 are in the catalogue (section 7) | 30 Apr – 21 Aug 1991 |
 | Hypocentres | CSV indexes; origins in QuakeML, SEISAN and CSS3.0 | 15,692 origins from five sources, grouped into 7,167 hypocentre groups | 1 May – 19 Aug 1991 |
 | Linked catalogue | QuakeML, SEISAN REA (Nordic), CSS3.0 | 21,923 events | 30 Apr – 5 Dec 1991 |
 | Station metadata | StationXML (three versions) and CSV | 13 stations, 34 channel epochs | April – December 1991 |
@@ -166,7 +166,7 @@ Waveforms (W), picks (P) and hypocentres (H) are linked into 21,923 events. `eve
 Each event carries all of the following:
 
 - every origin and magnitude from every source;
-- all arrivals;
+- all of its picks and, when it has a hypocentre, an arrival for each pick on the preferred origin (event membership, not use in that location; see below);
 - origin-time errors from the clock rules;
 - comments giving the rule, raw time and source line.
 
@@ -178,7 +178,9 @@ The catalogue is provided in three forms:
 | SEISAN | `SEISAN/REA/PNTBO/` | one Nordic S-file per event |
 | CSS3.0 | `SEISAN/REA/PNTBO/PNTBO.*` | see `PNTBO_README.txt`. Unlocated events have `prefor = -1`; no origins are invented for them. `assoc` rows mark candidate membership (`timedef = n`), not location use |
 
-**Picks.** The phase files give 58,068 merged picks after 593 duplicates between the single-event and monthly files are removed (`22_suppressed_picks.csv`). Linking them to events removes a further 1,413 picks that repeat a station and phase already in the same event (`32_waveform_pick_event_map_suppressed_duplicates.csv`), leaving the 56,655 arrivals in the catalogue (`32_waveform_pick_event_map.csv`).
+**Picks.** The phase files give 58,068 merged picks after 593 duplicates between the single-event and monthly files are removed (`22_suppressed_picks.csv`). Linking them to events removes a further 1,413 picks that repeat a station and phase already in the same event (`32_waveform_pick_event_map_suppressed_duplicates.csv`), leaving 56,655 picks in the catalogue (`32_waveform_pick_event_map.csv`).
+
+**Arrivals.** In the QuakeML each pick of an event that has a hypocentre is linked to its preferred origin by an arrival, 49,398 in all; the CSS3.0 `assoc` table holds the same links. Picks were promoted to arrivals by linking to the event, not by a location. PVO located the events with HYPO71PC from the same analysts' phase cards, so most arrivals are probably the picks behind the preferred origin, but this cannot be shown pick by pick: the preferred origin may come from another source, and residuals, weights, distances and azimuths did not survive. They are left empty. Step 76 compares the pick times with travel times predicted from each linked hypocentre.
 
 **Counting units differ.** Waveform files, pick groups, hypocentre groups and catalogue events are different units, and none is a count of earthquakes. Triggered recording missed much of the seismicity: of more than 400 deep long-period earthquakes seen on the analog records, 18 were recorded digitally.
 
@@ -277,7 +279,7 @@ Values are as recorded by the BOB system. Amplitudes are in the system's units, 
 - **Time.** 97.3% of the 8,233 HYPO71 origins fall inside a waveform record on the corrected times, against 12.9% on the recorded clocks, and above 89% in every week. The lag of best correlation between RSAM event counts (EVNT) and the waveform trigger rate is zero in every window tested from May to December, but in some windows the correlation is too weak to constrain the lag (r = 0.08 in one October window, and weak after about 7 November). There the RSAM rule rests mainly on the RSAM–SSAM comparison, which agrees within 0–3 minutes from 14 November. RSAM at PIEZ rises in the 10-minute sample containing 00:51 UTC on 12 June, the first large explosive eruption.
 - **Completeness.** Every DMX file, dropped trace, pick and hypocentre line is accounted for. Every `wfdisc` row was verified by reading back the bytes it points to. The integer waveforms were checked sample by sample against the floating-point files they replaced.
 - **StationXML.** Schema-valid, with no overlapping epochs, and every archived trace inside an epoch of its channel. An epoch records when a channel is known or inferred to have existed; it does not establish that the channel worked throughout.
-- **Tests.** At the last full run, all 83 tests of the conversion code and all 262 FloVoPy tests passed. TODO: regenerate these counts for the release.
+- **Tests.** On 10 December 2026 the conversion and analysis code passed 200 tests (6 of them, which rebuild the network history from LEGACY, skip on a machine without LEGACY), and FloVoPy (commit adf4310) passed 318, with 2 skipped for want of the EarthScope SDK and a sample MVO S-file. TODO: rerun both on the release commits and update.
 
 ## 11. Known limitations
 
@@ -312,7 +314,7 @@ Please cite this dataset (TODO DOI), the data paper, and, for the clock reconstr
 
 The original data were collected under the authority of PHIVOLCS, whose ownership and contribution to the monitoring effort are gratefully acknowledged.
 
-Licence: TODO, to be agreed with PHIVOLCS and USGS (CC BY 4.0 proposed).
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. The code is under the MIT licence.
 
 ## 15. Acknowledgements
 

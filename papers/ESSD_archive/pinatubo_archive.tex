@@ -123,11 +123,11 @@ Where the records and the documents disagree, the records decide the epoch and t
 \label{fig:epochs}
 \end{figure}
 
-No calibration of the 1991 electronics survives, so we build a nominal response from values documented for each type of equipment. The seismometers are modelled as an L-4C (1~Hz, damping 0.7, 170.9~V/(m/s) for a 5500~$\Omega$ coil with an 8905~$\Omega$ shunt) and an L-22D (2~Hz, damping 0.707, 88~V/(m/s)). For the VCO we take the J502's unattenuated gain of 90~dB, less the recorded attenuation, and its deviation of 115~Hz per 4.05~V \citep{McChesney_1999}. The discriminators are taken to invert that deviation, since \citet{McChesney_1999} notes that the VCO amplifier output and the discriminator output have about the same amplitude. WILLIE's DT2821 has a $\pm$10~V range and input gains of 1, 2, 4 and 8; the SUDS channel descriptors record a gain of 4 on the seismic inputs, giving $\pm$2.5~V and 819.2~counts/V. The sensitivity at 5~Hz is then
+No calibration of the 1991 electronics survives, so we build a nominal response from values documented for each type of equipment. The seismometers are modelled as an L-4C (1~Hz, damping 0.7, 170.9~V/(m/s) for a 5500~$\Omega$ coil with an 8905~$\Omega$ shunt) and an L-22D (2~Hz, damping 0.707, 88~V/(m/s) above its natural frequency). For the VCO we take the J502's unattenuated gain of 90~dB, less the recorded attenuation, and its deviation of 115~Hz per 4.05~V \citep{McChesney_1999}. The discriminators are taken to invert that deviation, since \citet{McChesney_1999} notes that the VCO amplifier output and the discriminator output have about the same amplitude. WILLIE's DT2821 has a $\pm$10~V range and input gains of 1, 2, 4 and 8; the SUDS channel descriptors record a gain of 4 on the seismic inputs, giving $\pm$2.5~V and 819.2~counts/V. The sensitivity at 5~Hz is then
 \[
 S = S_\mathrm{sensor}\times10^{(90-A)/20}\times819.2\ \mathrm{counts\,(m/s)^{-1}},
 \]
-with $A$ the attenuation in dB: $5.6\times10^{8}$ counts per m/s for an L-4 at 18~dB. The discriminator and anti-alias filters are unknown and not modelled, so the response is meant for the passband around 1--10~Hz. Epochs after the eruption, whose sensors and settings are unknown, have no response. The StationXML is written in three versions: without responses, with the sensor and attenuator only (output in volts), and with the full nominal response; each assumed value is named in the file. Its uncertainty is assessed in Sect.~\ref{sec:unc_amp}.
+with $A$ the attenuation in dB and $S_\mathrm{sensor}$ the seismometer's response at 5~Hz, 170.9~V/(m/s) for the L-4C and 86.9~V/(m/s) for the L-22D: $5.6\times10^{8}$ counts per m/s for an L-4 at 18~dB. The discriminator and anti-alias filters are unknown and not modelled, so the response is meant for the passband around 1--10~Hz. Epochs after the eruption, whose sensors and settings are unknown, have no response. The StationXML is written in three versions: without responses, with the sensor and attenuator only (output in volts), and with the full nominal response; each assumed value is named in the file. Its uncertainty is assessed in Sect.~\ref{sec:unc_amp}.
 
 \section{Source data}\label{sec:sources}
 
@@ -380,7 +380,7 @@ Product & Format & Content\\
 \midrule
 Waveforms & MiniSEED (32-bit integer counts, STEIM2, 4096-byte records) in a SEISAN WAV tree (\file{WAV/PNTBO/YYYY/MM}) & 21,459 files, 152,933 traces, 1.2~GB; SEED identifiers in network XB\\
 Waveform index & CSV & One row per file: UTC and raw start, clock rule, stations, traces, recovery and dropped-trace provenance\\
-Catalogue & QuakeML & 21,923 events with every source's origins, magnitudes and arrivals; origin time errors from the clock rules; comments carrying the rule, raw time and source line\\
+Catalogue & QuakeML & 21,923 events with every source's origins and magnitudes, the picks, and arrivals linking each pick to the preferred origin; origin time errors from the clock rules; comments carrying the rule, raw time and source line\\
 Catalogue & SEISAN REA (Nordic S-files) & One S-file per event, with a manifest of event identifiers\\
 Catalogue and waveform index & CSS3.0 flat files & Catalogue relations (event, origin, arrival, assoc, netmag) beside the REA tree; wfdisc of every trace, with site, sitechan, and calibration in the instrument and sensor relations\\
 Station metadata & StationXML & 13 stations, 34 channel epochs; three versions: without responses, sensor and attenuator only (volts), and nominal response to counts for the pre-eruption epochs; each with a selection-safe copy\\
@@ -501,7 +501,7 @@ Every DMX file and every dropped trace is accounted for; every pick appears exac
 
 \subsection{Tests}
 
-The conversion has tests covering the clock rules and checks, phase-card parsing, the hypocentre readers, the catalogue and export semantics, the BOB products and the network reconstruction, loaded from the notebooks' definition cells. FloVoPy has its own suite of more than 250 tests. Each product records its inputs, configuration and code hashes.
+The conversion has tests covering the clock rules and checks, phase-card parsing, the hypocentre readers, the catalogue and export semantics, the BOB products and the network reconstruction, loaded from the notebooks' definition cells. FloVoPy has its own suite of more than 300 tests. Each product records its inputs, configuration and code hashes.
 
 \section{Example use}\label{sec:example}
 
@@ -529,7 +529,7 @@ Both measures fall through early June at both stations. At PIE the median freque
 
 \section{Code and data availability}
 
-The archive is available at \todo{dataset DOI: updated release of EarthScope Assembled Dataset 25-028, or a Zenodo deposit}. The earlier assembled release is \citet{XB_1991}. The conversion and analysis notebooks are at \url{https://github.com/gthompson/Pinatubo1991SeismicData} and the FloVoPy library at \url{https://github.com/gthompson/flovopy}; the versions used are archived at \todo{Zenodo DOIs}. The scanned helicorder records are USGS data release 10.5066/P13DUU3H \citep{Power_2025}. Global earthquake catalogues were obtained from the ISC \citep{ISC_2024} and USGS \citep{USGS_2017} through ObsPy \citep{Beyreuther_2010,Krischer_2015}. The supplement describes the monitoring system from field sensor to analyst in more detail, and gives the radio-frequency maps, the HYPO71 control file and velocity model, the complete clock-rule table with further clock evidence, the stages and sources of the nominal instrument response, and the checks on the station metadata.
+The archive is available at \todo{dataset DOI: updated release of EarthScope Assembled Dataset 25-028, or a Zenodo deposit}. The earlier assembled release is \citet{XB_1991}. The conversion and analysis notebooks are at \url{https://github.com/gthompson/Pinatubo1991SeismicData} and the FloVoPy library at \url{https://github.com/gthompson/flovopy}; the versions used are archived at \todo{Zenodo DOIs}. The archive is released under the Creative Commons Attribution 4.0 International licence (CC~BY~4.0); the code is under the MIT licence. The scanned helicorder records are USGS data release 10.5066/P13DUU3H \citep{Power_2025}. Global earthquake catalogues were obtained from the ISC \citep{ISC_2024} and USGS \citep{USGS_2017} through ObsPy \citep{Beyreuther_2010,Krischer_2015}. The supplement describes the monitoring system from field sensor to analyst in more detail, and gives the radio-frequency maps, the HYPO71 control file and velocity model, the complete clock-rule table with further clock evidence, the stages and sources of the nominal instrument response, and the checks on the station metadata.
 
 \section*{Author contributions}
 \todo{To be agreed.}
