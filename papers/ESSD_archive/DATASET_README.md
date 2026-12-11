@@ -228,7 +228,7 @@ The nominal response to counts is built from values documented for each equipmen
 - VCO and discriminator;
 - DT2821 digitizer at 819.2 counts/V.
 
-It agrees with the recorded background noise to within about a factor of two (`response_noise_check.csv`). Use it for relative amplitudes and order-of-magnitude ground motion, not for calibrated magnitudes. `source_metadata/response_assumptions.json` and `response_completeness.json` list every assumed value and its source.
+It agrees with the recorded background noise to within about a factor of two (`response_noise_check.csv`), and the relative P amplitudes of three distant earthquakes in May agree between stations to within about a factor of two. Use it for relative amplitudes and order-of-magnitude ground motion, not for calibrated magnitudes. `source_metadata/response_assumptions.json` and `response_completeness.json` list every assumed value and its source.
 
 In the CSS3.0 waveform index the calibration is held in the `instrument` and `sensor` relations, and the `wfdisc` `calib` values are copies. Better metadata can therefore replace the calibration without re-indexing the waveforms.
 
