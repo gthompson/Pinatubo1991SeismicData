@@ -200,6 +200,12 @@ Rogers, J.~A. and C.~D. Stephens (1995).
 \newblock {\em Bull. Seismol. Soc. Am.\/}~{\bf 85\/}(2), 632--639, doi:
   \refdoi{10.1785/BSSA0850020632}.
 
+\bibitem[\protect\citeauthoryear{Thompson}{Thompson}{2026}]{Thompson_FLOVOpy_2026}
+Thompson, G. (2026).
+\newblock {FLOVOpy}: {Florida} {Virtual} {Volcano} {Observatory} tools for
+  {Python}.
+\newblock Zenodo [software], doi: \refdoi{10.5281/zenodo.25073720}.
+
 \bibitem[\protect\citeauthoryear{Thompson, Power, Braunmiller, Lockhart, Lynch,
   McCausland, Rowe, Shea, White, and Breithaupt}{Thompson
   et~al.}{2020}]{Thompson_2020}

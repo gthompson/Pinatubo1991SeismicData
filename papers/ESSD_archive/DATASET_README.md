@@ -25,13 +25,13 @@ This release converts all of them to standard formats on a single UTC time base,
 
 | Product | Format | Count | Time span (UTC) |
 |---|---|---|---|
-| Waveforms | MiniSEED, int32 counts, STEIM2, 4096-byte records, in a SEISAN WAV tree | 21,459 files, 152,933 traces, 1.2 GB | 30 Apr – 5 Dec 1991 |
+| Waveforms | MiniSEED, int32 counts, STEIM2, 4096-byte records, in a SEISAN WAV tree | 21,458 files, 152,899 traces, 1.2 GB | 30 Apr – 5 Dec 1991 |
 | Phase picks | CSV index; arrivals in QuakeML, SEISAN and CSS3.0 | 58,068 merged picks, of which 56,655 are in the catalogue (section 7) | 30 Apr – 21 Aug 1991 |
 | Hypocentres | CSV indexes; origins in QuakeML, SEISAN and CSS3.0 | 15,692 origins from five sources, grouped into 7,167 hypocentre groups | 1 May – 19 Aug 1991 |
-| Linked catalogue | QuakeML, SEISAN REA (Nordic), CSS3.0 | 21,923 events | 30 Apr – 5 Dec 1991 |
+| Linked catalogue | QuakeML, SEISAN REA (Nordic), CSS3.0 | 21,922 events | 30 Apr – 5 Dec 1991 |
 | Station metadata | StationXML (three versions) and CSV | 13 stations, 34 channel epochs | April – December 1991 |
-| BOB products | CSV with JSON metadata | RSAM, EVNT, SSAM, tilt, rain, mudflow, COSPEC, counts, radio maps | May – December 1991 |
-| Clock rules | CSV | 27 rules | — |
+| BOB products | CSV with JSON metadata | RSAM, EVNT, SSAM, tilt, rain, mudflow, COSPEC, counts, radio maps | 19 Apr 1991 – 21 Mar 1992 |
+| Clock rules | CSV | 29 rules | — |
 
 ## 3. Quick start
 
@@ -52,7 +52,7 @@ st.remove_response(inventory=inv, output="VEL")   # epochs before about 16 June 
 groups = pd.read_csv("indexes/43_hypo71_event_index.csv", parse_dates=["preferred_origin_time"])
 june = groups[groups.preferred_origin_time.between("1991-06-01", "1991-06-15")]
 
-# The full catalogue (QuakeML, 21,923 events; slow to read)
+# The full catalogue (QuakeML, 21,922 events; slow to read)
 cat = read_events("metadata/50_pin_catalog.xml")
 
 # RSAM, 10-minute values on UTC; keep rows whose time correction is resolved
@@ -75,8 +75,8 @@ SEISAN/
   REA/PNTBO/PNTBO_README.txt   notes on the CSS3.0 catalogue
   REA/PNTBO/PNTBO_membership.json event membership of unlocated events
 metadata/
-  50_pin_catalog.xml           QuakeML, all 21,923 events
-  50_pin_catalog_waveform.xml  QuakeML, the 21,459 events with a waveform
+  50_pin_catalog.xml           QuakeML, all 21,922 events
+  50_pin_catalog_waveform.xml  QuakeML, the 21,458 events with a waveform
   50_pin_catalog_exports/      event manifest (CSV, JSON)
   10_trace_id_mapping.csv      legacy channel name -> SEED identifier
   10_trace_id_provenance.csv   how each mapping was decided
@@ -133,9 +133,9 @@ Relative timing within a waveform file is unaffected. The 16 channels were sampl
 - **Identifiers.** SEED codes in network `XB`, for example `XB.PPO..EHZ`. Low-gain channels use band/instrument code `EL`, for example `XB.PI2..ELZ`. `metadata/10_trace_id_mapping.csv` maps every legacy name to its SEED code.
 - **Samples.** 32-bit integer digitizer counts. The 2,048-count digitizer offset has been subtracted; nothing else has been done to the samples. The IRIG time-code trace is removed.
 - **Sample rate.** The header rate, 3125/31 Hz (100.80645 Hz), is kept. Do not round it to 100 Hz: that stretches every record by 0.8%.
-- **Damaged files.** Ten damaged DMX files keep their complete traces up to the first defect; `partial_recovery` and `recovery_details` in the waveform index say what was kept.
-- **Dropped traces.** 16,586 flat, 514 IRIG and 25 empty traces are not written. Each is listed in the waveform index (`dropped_trace_ids`).
-- **Accounting.** Of 21,475 DMX files, 21,459 were converted, 11 failed and 5 were empty (`indexes/10_file_log.csv`).
+- **Damaged files.** Thirty-four damaged DMX files keep their complete traces up to the first defect; `partial_recovery` and `recovery_details` in the waveform index say what was kept.
+- **Dropped traces.** 16,585 flat, 514 IRIG and 25 empty traces are not written. Those of converted files (17,087) are listed in the waveform index (`dropped_trace_ids`); the 37 in the 5 empty files are counted in the file log.
+- **Accounting.** Of 21,475 DMX files, 21,458 were converted, 12 failed and 5 were empty (`indexes/10_file_log.csv`).
 
 **Reading them.** Any MiniSEED reader works, for example `obspy.read(path)`. SEISAN reads the tree directly. The CSS3.0 `wfdisc` in `SEISAN/WAV/PNTBO/` indexes every trace with byte offsets, for Antelope or any CSS3.0 reader.
 
@@ -161,7 +161,7 @@ None of these is the set of repicked, relocated hypocentres published in *Fire a
 
 ### Linked catalogue
 
-Waveforms (W), picks (P) and hypocentres (H) are linked into 21,923 events. `event_class` records which survive, for example `W_P_H`, `W_ONLY` or `H_ONLY`.
+Waveforms (W), picks (P) and hypocentres (H) are linked into 21,922 events. `event_class` records which survive, for example `W_P_H`, `W_ONLY` or `H_ONLY`.
 
 Each event carries all of the following:
 
@@ -174,11 +174,11 @@ The catalogue is provided in three forms:
 
 | Form | Location | Notes |
 |---|---|---|
-| QuakeML | `metadata/50_pin_catalog.xml` | the authoritative form; `50_pin_catalog_waveform.xml` is the subset of 21,459 events with a waveform |
+| QuakeML | `metadata/50_pin_catalog.xml` | the authoritative form; `50_pin_catalog_waveform.xml` is the subset of 21,458 events with a waveform |
 | SEISAN | `SEISAN/REA/PNTBO/` | one Nordic S-file per event |
 | CSS3.0 | `SEISAN/REA/PNTBO/PNTBO.*` | see `PNTBO_README.txt`. Unlocated events have `prefor = -1`; no origins are invented for them. `assoc` rows mark candidate membership (`timedef = n`), not location use |
 
-**Picks.** The phase files give 58,068 merged picks after 593 duplicates between the single-event and monthly files are removed (`22_suppressed_picks.csv`). Linking them to events removes a further 1,413 picks that repeat a station and phase already in the same event (`32_waveform_pick_event_map_suppressed_duplicates.csv`), leaving 56,655 picks in the catalogue (`32_waveform_pick_event_map.csv`).
+**Picks.** The phase files give 58,068 merged picks after 593 duplicates are removed (247 monthly picks that repeat a single-event pick, and 346 repeated within one source) (`22_suppressed_picks.csv`). Linking them to events removes a further 1,413 picks that repeat a station and phase already in the same event (`32_waveform_pick_event_map_suppressed_duplicates.csv`), leaving 56,655 picks in the catalogue (`32_waveform_pick_event_map.csv`).
 
 **Arrivals.** In the QuakeML each pick of an event that has a hypocentre is linked to its preferred origin by an arrival, 49,398 in all; the CSS3.0 `assoc` table holds the same links. Picks were promoted to arrivals by linking to the event, not by a location. PVO located the events with HYPO71PC from the same analysts' phase cards, so most arrivals are probably the picks behind the preferred origin, but this cannot be shown pick by pick: the preferred origin may come from another source, and residuals, weights, distances and azimuths did not survive. They are left empty. Step 76 compares the pick times with travel times predicted from each linked hypocentre.
 
@@ -190,11 +190,11 @@ Every index row carries source and line provenance, the raw time, the clock rule
 
 | File | Rows | Content |
 |---|---|---|
-| `10_waveform_index.csv` | 21,459 | one row per waveform file: UTC and raw start, rule, stations, traces, dropped traces, recovery |
+| `10_waveform_index.csv` | 21,458 | one row per waveform file: UTC and raw start, rule, stations, traces, dropped traces, recovery |
 | `10_file_log.csv` | 21,475 | every DMX file and what happened to it |
 | `22_merged_pick_index.csv` | 58,068 | merged picks from single-event and monthly phase files |
 | `22_suppressed_picks.csv` | 593 | duplicate picks removed, with the reason |
-| `32_waveform_pick_event_index.csv` | 21,691 | events linking waveforms and picks |
+| `32_waveform_pick_event_index.csv` | 21,690 | events linking waveforms and picks |
 | `32_waveform_pick_event_map.csv` | 56,655 | each pick and the event it belongs to |
 | `32_waveform_pick_event_map_suppressed_duplicates.csv` | 1,413 | picks repeating a station and phase within an event |
 | `40_*_index.csv`, `41_summary_file_index.csv` | — | each hypocentre source, as parsed |
@@ -276,7 +276,7 @@ Values are as recorded by the BOB system. Amplitudes are in the system's units, 
 
 ## 10. Validation
 
-- **Time.** 97.3% of the 8,233 HYPO71 origins fall inside a waveform record on the corrected times, against 12.9% on the recorded clocks, and above 89% in every week. The lag of best correlation between RSAM event counts (EVNT) and the waveform trigger rate is zero in every window tested from May to December, but in some windows the correlation is too weak to constrain the lag (r = 0.08 in one October window, and weak after about 7 November). There the RSAM rule rests mainly on the RSAM–SSAM comparison, which agrees within 0–3 minutes from 14 November. RSAM at PIEZ rises in the 10-minute sample containing 00:51 UTC on 12 June, the first large explosive eruption.
+- **Time.** 97.3% of the 8,233 HYPO71 origins fall inside a waveform record on the corrected times, against 12.9% on the recorded clocks, and above 89% in every week. The lag of best correlation between RSAM event counts (EVNT) and the waveform trigger rate is zero in all 18 of the 32 weekly windows where the correlation constrains it; in the other 14, including one in October and most after 7 November, the correlation is too weak to constrain the lag. There the RSAM rule rests mainly on the RSAM–SSAM comparison, which agrees within −1 to +4 minutes on the 36 reliable station-days from 14 November. RSAM at PIEZ rises in the 10-minute sample containing 00:51 UTC on 12 June, the first large explosive eruption.
 - **Completeness.** Every DMX file, dropped trace, pick and hypocentre line is accounted for. Every `wfdisc` row was verified by reading back the bytes it points to. The integer waveforms were checked sample by sample against the floating-point files they replaced.
 - **StationXML.** Schema-valid, with no overlapping epochs, and every archived trace inside an epoch of its channel. An epoch records when a channel is known or inferred to have existed; it does not establish that the channel worked throughout.
 - **Tests.** On 10 December 2026 the conversion and analysis code passed 200 tests (6 of them, which rebuild the network history from LEGACY, skip on a machine without LEGACY), and FloVoPy (commit adf4310; v0.2.0 adds only packaging metadata) passed 318, with 2 skipped for want of the EarthScope SDK and a sample MVO S-file. TODO: rerun both on the release commits and update.
