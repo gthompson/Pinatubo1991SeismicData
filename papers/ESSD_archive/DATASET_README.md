@@ -148,7 +148,7 @@ Relative timing within a waveform file is unaffected. The 16 channels were sampl
 | `Pinatubo_all.sum` | HYPO71 | 4,632 | operational solutions from the crisis |
 | `PINAALL.DAT` | HYPO71 | 3,601 | overlaps `Pinatubo_all.sum` with slightly different solutions |
 | `GOLD.SUM` | HYPOELLIPSE | 1,301 | 18 May – 14 June; processed July 1992 – April 1993; authors and velocity model unknown |
-| `b-run.sum` | HYPOELLIPSE | 6,005 | includes 107 origins 49–694 km from the volcano (see section 11) |
+| `b-run.sum` | HYPOELLIPSE | 6,005 | includes 107 origins more than 49 km (up to about 700 km) from the volcano (see section 11) |
 | `PinatuboRelocs.rtf` | Jones et al. (2001) | 153 | relocations provided by C. Thurber |
 
 None of these is the set of repicked, relocated hypocentres published in *Fire and Mud* (Harlow et al., 1996; Mori et al., 1996). Whether `GOLD.SUM` or `b-run.sum` corresponds to them is unknown.
@@ -182,7 +182,7 @@ The catalogue is provided in three forms:
 
 **Arrivals.** In the QuakeML each pick of an event that has a hypocentre is linked to its preferred origin by an arrival, 49,398 in all; the CSS3.0 `assoc` table holds the same links. Picks were promoted to arrivals by linking to the event, not by a location. PVO located the events with HYPO71PC from the same analysts' phase cards, so most arrivals are probably the picks behind the preferred origin, but this cannot be shown pick by pick: the preferred origin may come from another source, and residuals, weights, distances and azimuths did not survive. They are left empty. Step 76 compares the pick times with travel times predicted from each linked hypocentre.
 
-**Counting units differ.** Waveform files, pick groups, hypocentre groups and catalogue events are different units, and none is a count of earthquakes. Triggered recording missed much of the seismicity: of more than 400 deep long-period earthquakes seen on the analog records, 18 were recorded digitally.
+**Counting units differ.** Waveform files, pick groups, hypocentre groups and catalogue events are different units, and none is a count of earthquakes. Triggered recording missed much of the seismicity: of more than 400 deep long-period earthquakes seen on the analog records, 18 were recorded digitally (White et al., 1996).
 
 ### Indexes (`indexes/`)
 
@@ -287,7 +287,7 @@ Values are as recorded by the BOB system. Amplitudes are in the system's units, 
 - **Absolute time.** See section 5. Compare with external catalogues only within the stated uncertainty.
 - **Amplitudes.** Waveforms are in counts. The nominal response covers only the pre-eruption epochs and is nominal (section 8).
 - **Magnitudes.** Magnitudes from different sources are on different scales. Relative to `b-run.sum`, magnitudes are a median 0.79 lower in the HYPO71 summaries (2,044 origin pairs), 0.60 lower in `GOLD.SUM` (810) and 0.90 lower in Jones et al. (2001) (75). These statistics are over origin pairs, not earthquakes, so groups with repeated origins weigh more. The offsets have small scatter (standard deviations 0.10–0.23), but whether they vary with magnitude has not been tested, so check any correction over the magnitude range you use before mixing sources.
-- **Distant origins.** `b-run.sum` places 107 origins, and `GOLD.SUM` 10, at 49–694 km from the volcano. None matches a global-catalogue event; they may be regional earthquakes, mislocated local events, or artefacts. Select by distance for volcano studies.
+- **Distant origins.** `b-run.sum` places 107 origins, and `GOLD.SUM` 10, more than 49 km (up to about 700 km) from the volcano. None matches a global-catalogue event; they may be regional earthquakes, mislocated local events, or artefacts. Select by distance for volcano studies.
 - **Locations.** No hypocentres are recomputed. The preferred origin is a curation choice.
 - **Helicorders.** The scanned helicorder records are a separate USGS data release (Power, 2025, doi:10.5066/P13DUU3H) and keep their own clock.
 
