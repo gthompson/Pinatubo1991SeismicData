@@ -14,6 +14,13 @@ is the post-Y2K one shifted two columns left. The record marker "/" is at 0-base
 reason "no_location". Seconds are written without a decimal point (F4.2), latitude and
 longitude minutes likewise (F4.2), depth as F5.2 and magnitude as F2.1.
 
+Quality fields (post-Y2K 0-based slices; pre-Y2K two columns left): number of readings 38-41,
+azimuthal gap 41-44, RMS 47-51 (F4.2), largest error-ellipsoid semi-axis 74-78 (F4.2, km) and
+the HYPOELLIPSE quality letter A-D at 78. These positions were checked against the data: the
+reading count matches the HYPO71 count for the same earthquake (median difference 0), and the
+largest semi-axis grows with the quality letter (A at most 3.4 km, D up to 99.00 = undefined).
+An RMS or error of 99.99/99.00 means undefined and is returned as missing.
+
 Times are returned as written (raw); lib.clock.apply_relocation_clock converts them to UTC.
 Every input line is either returned or listed in the rejects with a reason.
 """
@@ -26,11 +33,13 @@ from pathlib import Path
 import pandas as pd
 
 COLUMNS = ["origin_time", "latitude", "longitude", "depth_km", "magnitude", "reported_magnitude",
-           "rms", "nass", "source_file", "source_line", "processing_date", "note", "raw_text"]
+           "rms", "nass", "gap", "max_error_km", "quality", "source_file", "source_line", "processing_date",
+           "note", "raw_text"]
 
 # Field slices of the post-Y2K summary record (0-based, end-exclusive); pre-Y2K is shifted by -2.
 _POST_Y2K = dict(hr=(8, 10), mn=(10, 12), sec=(12, 16), lat_d=(16, 18), ns=(18, 19), lat_m=(19, 23),
-                 lon_d=(23, 26), ew=(26, 27), lon_m=(27, 31), depth=(31, 36), mag=(36, 38))
+                 lon_d=(23, 26), ew=(26, 27), lon_m=(27, 31), depth=(31, 36), mag=(36, 38),
+                 nph=(38, 41), gap=(41, 44), rms=(47, 51), max_err=(74, 78), quality=(78, 79))
 _MARKER = {True: 82, False: 80}
 _PROC = {True: (87, 89, 89, 91), False: (85, 87, 87, 89)}  # processing month, then 2-digit year
 
@@ -42,6 +51,15 @@ def _field(line, span, shift):
 def _number(text, scale=1.0):
     text = text.strip()
     return float(text) / scale if text else None
+
+
+def _defined(text, scale, undefined=99.0):
+    """A quality number, or None if blank, unreadable or written as undefined (99.99 or 99.00)."""
+    try:
+        value = _number(text, scale)
+    except ValueError:
+        return None
+    return None if value is None or value >= undefined else value
 
 
 def _date(y, mo, d, hr, mn, sec):
@@ -81,9 +99,15 @@ def parse_hypoellipse(path, *, post_y2k: bool):
         mag = _number(f["mag"], 10) if f["mag"].strip().isdigit() else None
         m0, m1, y0, y1 = _PROC[post_y2k]
         pm, py = line[m0:m1].strip(), line[y0:y1].strip()
+        quality = f["quality"].strip().upper()
         rows.append(dict(origin_time=t.isoformat(), latitude=round(lat, 6), longitude=round(lon, 6),
                          depth_km=_number(f["depth"], 100), magnitude=mag, reported_magnitude=mag,
-                         rms=None, nass=None, source_file=path.name, source_line=lineno,
+                         rms=_defined(f["rms"], 100),
+                         nass=int(f["nph"]) if f["nph"].strip().isdigit() else None,
+                         gap=int(f["gap"]) if f["gap"].strip().isdigit() else None,
+                         max_error_km=_defined(f["max_err"], 100),
+                         quality=quality if quality in ("A", "B", "C", "D") else None,
+                         source_file=path.name, source_line=lineno,
                          processing_date=(f"{int(py) + (1900 if int(py) >= 50 else 2000)}-{int(pm):02d}"
                                          if pm.isdigit() and py.isdigit() else None),
                          note=None, raw_text=line))

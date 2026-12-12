@@ -156,7 +156,7 @@ None of these is the set of repicked, relocated hypocentres published in *Fire a
 ### Grouping and preferred origins
 
 - **Groups.** Origins within 5 s and 15 km are grouped into 7,167 hypocentre groups. A group is meant to be one earthquake, but that is not independently established: two nearby earthquakes can share a group, and one earthquake's origins can fall into two.
-- **Preferred origin.** Each group has one, chosen by a stated curation policy: Jones et al. (2001), then `b-run.sum`, `GOLD.SUM`, `Pinatubo_all.sum` and `PINAALL.DAT`, later processing first. The policy is not a quality ranking. Every origin is kept, so a user can choose another.
+- **Preferred origin.** Each group has one, chosen by a stated curation policy. HYPOELLIPSE grades each of its solutions A to D by the size of its error ellipsoid; 1,851 of the 6,005 solutions in `b-run.sum` are graded D. The policy ranks Jones et al. (2001) first, then `b-run.sum` and `GOLD.SUM` solutions graded A or B, then `Pinatubo_all.sum` and `PINAALL.DAT`, then `b-run.sum` and `GOLD.SUM` solutions graded C or D. The result: `b-run.sum` 4,547 groups, `GOLD.SUM` 672, Jones et al. (2001) 153, HYPO71 summaries 1,795. In `43_hypo71_origin_index.csv` each HYPOELLIPSE origin keeps its grade (`quality`), number of readings (`nass`), azimuthal gap (`gap`), RMS (`rms`) and largest error semi-axis (`max_error_km`); `43_hypo71_event_index.csv` records each group's `preferred_origin_quality`. Every origin is kept, so a user can choose another.
 - **Missing magnitudes.** A magnitude of 0.00 in the sources means none was computed. It is stored as missing, and the reported value is kept in `reported_magnitude`.
 
 ### Linked catalogue

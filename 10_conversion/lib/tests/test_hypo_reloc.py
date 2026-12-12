@@ -17,6 +17,7 @@ def test_pre_y2k_record(tmp_path):
     assert math.isclose(o.latitude, 15 + 9.40 / 60, abs_tol=1e-6) and math.isclose(o.longitude, 120 + 20.16 / 60, abs_tol=1e-6)
     assert (o.depth_km, o.magnitude, o.processing_date, o.source_line) == (3.0, 1.0, '1992-12', 1)
     assert list(rejects.reason) == ['not_a_summary_record']
+    assert (o.nass, o.gap, o.rms, o.max_error_km, o.quality) == (7, 288, 0.08, 0.74, 'A')
 
 
 def test_post_y2k_record_and_unlocated(tmp_path):
@@ -26,6 +27,7 @@ def test_post_y2k_record_and_unlocated(tmp_path):
     o = origins.iloc[0]
     assert o.origin_time == '1991-06-01T00:17:18.150000'
     assert (o.depth_km, o.magnitude, o.processing_date) == (5.02, 1.1, '2001-05')
+    assert (o.nass, o.gap, o.rms, o.max_error_km, o.quality) == (8, 92, 0.04, 1.56, 'A')
     assert list(rejects.reason) == ['no_location'] and list(rejects.source_line) == [2]
 
 

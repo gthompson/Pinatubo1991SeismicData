@@ -131,6 +131,25 @@ class PipelineMigrationTests(unittest.TestCase):
             self.assertEqual((event.preferred_magnitude_source,event.preferred_magnitude),('hypo40',1.0))
             self.assertEqual(event.sources,'hypo40+pinaall+brun')
 
+    def test_step43_quality_tiers(self):
+        # A HYPOELLIPSE solution of quality A beats HYPO71; one of quality D loses to it but beats nothing else.
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            tmp=Path(tmp)
+            row=dict(origin_time='1991-07-03T08:45:35.87Z',latitude=15.15,longitude=120.3,depth_km=3.,magnitude=1.0,source_file='f',source_line=1)
+            later=dict(row,origin_time='1991-07-10T00:00:00Z')
+            only=dict(row,origin_time='1991-07-20T00:00:00Z')
+            pd.DataFrame([row,later]).to_csv(tmp/'a.csv',index=False)
+            pd.DataFrame([dict(row,source_line=9)]).iloc[:0].to_csv(tmp/'b.csv',index=False)
+            pd.DataFrame([dict(row,depth_km=5.,quality='A'),dict(later,depth_km=7.,quality='D'),
+                          dict(only,depth_km=9.,quality='D')]).to_csv(tmp/'c.csv',index=False)
+            s43.run(hypo40=tmp/'a.csv',hypo41=tmp/'b.csv',extra_sources={'brun':tmp/'c.csv'},time_tol=5.,dist_tol=15.,
+                    origin_priority=('brun:AB','hypo40','pinaall','brun'),
+                    out_event_csv=tmp/'events.csv',out_origin_csv=tmp/'origins.csv')
+            ev=pd.read_csv(tmp/'events.csv')
+            self.assertEqual(list(ev.preferred_origin_source),['brun','hypo40','brun'])
+            self.assertEqual(list(ev.preferred_depth_km),[5.,3.,9.])
+            self.assertEqual(list(ev.preferred_origin_quality.fillna('')),['A','','D'])
+
     def test_rea_presence_flags_follow_step50(self):
         # Step 50 counts a step-32 pick container as picks even when no pick object survives;
         # step 80 must then agree with EVENT_CLASS and report the picks written separately.
