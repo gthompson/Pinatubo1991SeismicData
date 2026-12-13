@@ -188,3 +188,6 @@ papers/**/*.out
 references/
 feedback/
 *EMAIL_DRAFT*
+
+# latex-tools (compile_latex) working files
+.latex-tools-*

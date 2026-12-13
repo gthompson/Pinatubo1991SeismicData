@@ -15,10 +15,13 @@
 \newcommand{\file}[1]{\texttt{#1}}
 \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 
+\providecommand{\IfAuthors}[2]{#1}% compile_latex (latex-tools) redefines this to hide the authors
+
 \begin{document}
 
 \title{The 1991 Mount Pinatubo seismic and volcano-monitoring archive: the monitoring system, its clocks, and the recovered records on one time base}
 
+\IfAuthors{%
 \Author[1][thompsong@usf.edu]{Glenn}{Thompson}
 \Author[2]{John A.}{Power}
 \Author[3]{Randall A.}{White}
@@ -28,9 +31,12 @@
 \affil[2]{retired; formerly at U.S. Geological Survey, Alaska Volcano Observatory, Anchorage, Alaska, USA}
 \affil[3]{retired; formerly at U.S. Geological Survey, California Volcano Observatory, Menlo Park, California, USA}
 \affil[4]{U.S. Geological Survey, Volcano Disaster Assistance Program, Cascades Volcano Observatory, Vancouver, Washington, USA}
+}{%
+\Author[]{}{Authorship to be decided}
+}
 
 \runningtitle{The 1991 Mount Pinatubo seismic archive on one time base}
-\runningauthor{G. Thompson et al.}
+\runningauthor{\IfAuthors{G. Thompson et al.}{Authorship to be decided}}
 
 \received{}
 \pubdiscuss{}
@@ -536,7 +542,7 @@ Step & Purpose\\
 
 \noappendix
 
-\authorcontribution{\todo{To be agreed.}}
+\authorcontribution{\IfAuthors{\todo{To be agreed.}}{Authorship to be decided.}}
 
 \competinginterests{The authors declare no competing interests.}
 
