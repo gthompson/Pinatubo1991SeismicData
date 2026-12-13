@@ -20,7 +20,7 @@
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
 
-\graphicspath{{./figures/}}
+\graphicspath{{./figures/}{../figures/}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thesection}{S\arabic{section}}
@@ -130,7 +130,14 @@ The trace holds no time code. Its strongest component is a line near 40.5~Hz wit
 
 \section{Coverage of every channel and product}\label{sec:coverage}
 
-Figures~\ref{M-fig:bob} and~\ref{M-fig:stations} of the main article show network-wide coverage of the BOB products and of the stations. Figures~\ref{fig:wfch}--\ref{fig:bobother} break it down by channel and by source series, on UTC days. A marked day means at least one record (waveforms) or at least one usable value (BOB); it does not mean continuous operation.
+Figure~\ref{M-fig:bob} of the main article shows network-wide coverage of the BOB products, and Fig.~\ref{fig:stations} the daily presence of each station in the waveforms. Figures~\ref{fig:wfch}--\ref{fig:bobother} break it down by channel and by source series, on UTC days. A marked day means at least one record (waveforms) or at least one usable value (BOB); it does not mean continuous operation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_station_availability}
+\caption{Daily station presence in the converted triggered waveforms (black: at least one record), on UTC days. This is file availability, not continuous station operation. The dashed line marks 15 June.}
+\label{fig:stations}
+\end{figure}
 
 \begin{figure}[htbp]
 \centering
@@ -198,7 +205,14 @@ Table~\ref{tab:step71} summarizes the step 71 checks on the StationXML built fro
 
 \section{Picks, locations and catalogue}\label{sec:qc}
 
-Figures~\ref{fig:assoc} and~\ref{fig:origins} show the daily numbers of association containers and of origins in each HYPO71 summary on UTC days. The two summaries share most events but not all solutions; Fig.~\ref{M-fig:sources} of the main article shows how they differ for the same hypocentre group. Figures~\ref{fig:ps} and~\ref{fig:rea} are quality-control outputs of steps 23 and 53.
+Figures~\ref{fig:assoc} and~\ref{fig:origins} show the daily numbers of association containers and of origins in each HYPO71 summary on UTC days. The two summaries share most events but not all solutions; Fig.~\ref{fig:sources} shows how they differ for the same hypocentre group. Figures~\ref{fig:ps} and~\ref{fig:rea} are quality-control outputs of steps 23 and 53.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{hypo_sources}
+\caption{Differences between the two HYPO71 summaries for the same hypocentre group (\file{PINAALL.DAT} minus \file{Pinatubo\_all.sum}): origin time, epicentre shift, depth and magnitude. Values beyond the plotted range are placed in the end bins.}
+\label{fig:sources}
+\end{figure}
 
 \begin{figure}[htbp]
 \centering
