@@ -36,7 +36,7 @@ Each data stream was time-stamped by its own acquisition PC, and those clocks ch
 | 50 | `50_build_obspy_catalog` | Canonical ObsPy catalogue (pickle and QuakeML) with seven W/P/H composition classes | 22, 32, 43 |
 | 51 | `51_event_numbers_in_complete_windows` | Daily composition counts in reporting windows | 50 |
 | 60 | `60_prepare_bob_archives` | Unpack BOB ZIP archives (preview by default; the only notebook that changes LEGACY) | raw BOB |
-| 61–68 | `61_rsam_and_events` … `68_radio_maps` | One BOB product each: RSAM/EVNT, SSAM, tilt, rain, mudflow, COSPEC, counts, radio maps | 60 |
+| 61–68 | `61_rsam_and_events` … `68_radio_maps` | One BOB product each: RSAM/EVNT, SSAM, tilt, rain, mudflow, COSPEC, counts, radio maps. Step 61 flags RSAM/EVNT values before each station's installation (`lib/stations.py`; step 70 checks the dates agree) | 10, 60 |
 | 69 | `69_bob_coverage_and_review` | Network-wide BOB availability overview | 61–68 |
 | 70 | `70_network_history_and_stationxml` | Network history, channel epochs on UTC, StationXML and audits; run last, once every dataset is on UTC | 10 (and 60–69 done) |
 | 71 | `71_validate_network_history` | Checks on the step-70 products (every trace inside an epoch) | 70 |
@@ -77,6 +77,7 @@ Code that would serve any VDAP-era archive lives in FloVoPy. Anything that encod
 - `lib/config.py`: paths from `conversion_config.json`.
 - `lib/clock.py` and `clock_regimes.csv`: which stream used which PC clock, and when it changed. The rules are Pinatubo history; the engine is FloVoPy's.
 - `lib/pha_parser.py`: the Pinatubo policy for monthly PHA files (network XB, ±60 s median trimming, splitting blocks that lack a separator, logging every trimmed pick) on top of FloVoPy's readers.
+- `lib/stations.py`: documented installation dates of the pre-eruption stations, used by step 61 to flag RSAM/EVNT values recorded before a station existed; step 70 checks its epochs start on the same dates.
 - `lib/pha_comparison.py`: step 23's comparison of the single-event and monthly pick sources.
 - `lib/shared.py`: table and plot helpers, the XB fallback ID, the HYPO71 rule that magnitude 0.00 means none (`mark_missing_magnitudes`), and step 50's hypocentre linking (`associate_hypocenters`: through picks, then by record window).
 - In the notebooks: original and annotated PINAALL parsing, source priority, event classes, reporting windows, and the network-history reconstruction (step 70).

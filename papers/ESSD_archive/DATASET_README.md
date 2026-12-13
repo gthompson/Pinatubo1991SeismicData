@@ -30,7 +30,7 @@ This release converts all of them to standard formats on a single UTC time base,
 | Hypocentres | CSV indexes; origins in QuakeML, SEISAN and CSS3.0 | 15,692 origins from five sources, grouped into 7,167 hypocentre groups | 1 May – 19 Aug 1991 |
 | Linked catalogue | QuakeML, SEISAN REA (Nordic), CSS3.0 | 21,922 events | 30 Apr – 5 Dec 1991 |
 | Station metadata | StationXML (three versions) and CSV | 13 stations, 34 channel epochs | April – December 1991 |
-| BOB products | CSV with JSON metadata | RSAM, EVNT, SSAM, tilt, rain, mudflow, COSPEC, counts, radio maps | 19 Apr 1991 – 21 Mar 1992 |
+| BOB products | CSV with JSON metadata | RSAM, EVNT, SSAM, tilt, rain, mudflow, COSPEC, counts, radio maps | 29 Apr 1991 – 21 Mar 1992 |
 | Clock rules | CSV | 29 rules | — |
 
 ## 3. Quick start
@@ -55,9 +55,9 @@ june = groups[groups.preferred_origin_time.between("1991-06-01", "1991-06-15")]
 # The full catalogue (QuakeML, 21,922 events; slow to read)
 cat = read_events("metadata/50_pin_catalog.xml")
 
-# RSAM, 10-minute values on UTC; keep rows whose time correction is resolved
+# RSAM, 10-minute values on UTC; keep usable values whose time correction is resolved
 rsam = pd.read_csv("BOB/rsam/rsam_records.csv", parse_dates=["recorded_time"], low_memory=False)
-pie = rsam[(rsam.series == "PIEZ") & (rsam.clock_status == "resolved") & ~rsam.value_01_missing]
+pie = rsam[(rsam.series == "PIEZ") & (rsam.clock_status == "resolved") & rsam.qc_use_for_coverage]
 ```
 
 ## 4. Directory layout
@@ -273,6 +273,8 @@ Each stream folder contains:
 | `*.png` | availability and per-series plots |
 
 Values are as recorded by the BOB system. Amplitudes are in the system's units, not ground motion.
+
+**Use `qc_use_for_coverage` to select usable rows.** It excludes missing values, auxiliary test channels, dates outside the expected period and, for RSAM and EVNT, values recorded before the station existed. The RSAM and EVNT files hold values from 19 April 1991, before most stations were installed, and some of these channels are identical to one another. A value is flagged `qc_before_installation` when its 10-minute window ends before the station's installation by more than the clock uncertainty. The installation is the documented date, or the station's first waveform if that is earlier. This flags 4,917 RSAM and 2,612 EVNT values, all before 14 May; they stay in the records. Stations installed after the eruption (CRW, DON, FNG, PI2, QAD) have no documented installation date and are not checked.
 
 ## 10. Validation
 

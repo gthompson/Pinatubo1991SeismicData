@@ -95,3 +95,21 @@ def test_ssam_rsam_lag_finds_clock_offsets():
     # lag_min > 0: RSAM matches SSAM labelled later.
     assert out.loc[datetime(1991, 10, 1).date(), 'lag_min'] == 3
     assert out.loc[datetime(1991, 10, 2).date(), 'lag_min'] == 3 - 480
+
+
+def test_rsam_before_installation():
+    """RSAM/EVNT values whose window precedes the station's installation, beyond the clock uncertainty, are flagged."""
+    ns = load('61_rsam_and_events.ipynb', 'pipeline_definitions')
+    assert ns['INSTALLED_UTC']['GRN'] == pd.Timestamp('1991-05-13 16:00')   # 14 May local
+    ns['quality_frame'].__globals__['apply_bob_clock'] = lambda frame, config, product: frame
+    frame = pd.DataFrame(dict(
+        series=['GRNZ', 'GRNZ', 'GRNZ', 'QADZ'], value_01=[5.0, 6.0, 7.0, 8.0],
+        recorded_time=pd.to_datetime(['1991-05-13 12:50', '1991-05-13 13:10', '1991-05-14 00:00', '1991-06-26 06:20']),
+        clock_uncertainty_s=[10800.0, 10800.0, 10800.0, 10800.0]))
+    out, _ = ns['quality_frame'](FakeDataset(frame), 'rsam')
+    # 12:50 + 3 h = 15:50, before 16:00: flagged. 13:10 + 3 h is after: within the clock error, kept.
+    # QAD has no documented installation and is not checked.
+    assert out.qc_before_installation.tolist() == [True, False, False, False]
+    assert out.qc_use_for_coverage.tolist() == [False, True, True, True]
+    other, _ = ns['quality_frame'](FakeDataset(frame), 'tilt')
+    assert not other.qc_before_installation.any()
