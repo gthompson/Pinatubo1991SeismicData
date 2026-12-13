@@ -1,7 +1,7 @@
 # Mount Pinatubo 1991 seismic and volcano-monitoring archive: recovered, time-corrected waveforms, picks, hypocentres, station metadata and observatory products
 
 **Version:** 2.0 (draft README, 8 December 2026)
-**DOI:** TODO, the updated release of EarthScope Assembled Dataset 25-028 (or a USGS data release)
+**DOI:** 10.7914/seq1-hh72 (FDSN network XB, 1991). This release replaces the earlier EarthScope Assembled Dataset 25-028.
 **Supersedes:** EarthScope Assembled Dataset 25-028, PIN 1991 FAIR (network XB)
 **Described in:** Thompson et al., *A recovered and time-corrected seismic and volcano-monitoring archive of the 1991 eruption of Mount Pinatubo, Philippines* (Earth System Science Data, in preparation). The 1991 monitoring system and its clocks are described in Thompson et al., *The 1991 Mount Pinatubo Seismic Monitoring System: Instruments, Clocks, and the Timing of Its Records* (Seismological Research Letters, in preparation).
 **Contact:** Glenn Thompson, School of Geosciences, University of South Florida
@@ -312,7 +312,7 @@ Assembled Dataset 25-028 holds the records much as they were recovered, on the c
 
 ## 14. Citation and licence
 
-Please cite this dataset (TODO DOI), the data paper, and, for the clock reconstruction, the companion paper.
+Please cite this dataset (doi:10.7914/seq1-hh72) and the data paper.
 
 The original data were collected under the authority of PHIVOLCS, whose ownership and contribution to the monitoring effort are gratefully acknowledged.
 
