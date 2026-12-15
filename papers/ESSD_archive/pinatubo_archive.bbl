@@ -1,4 +1,4 @@
-\begin{thebibliography}{32}
+\begin{thebibliography}{33}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\urlprefix}{}
@@ -152,9 +152,15 @@ Rogers, J.~A. and Stephens, C.~D.: {SSAM}: Real-time seismic spectral amplitude
   measurement on a {PC} and its application to volcano monitoring, Bull.
   Seismol. Soc. Am., 85, 632--639, \doi{10.1785/BSSA0850020632}, 1995.
 
-\bibitem[{Thompson(2026)}]{Thompson_FLOVOpy_2026}
+\bibitem[{Thompson(2026{\natexlab{a}})}]{Thompson_FLOVOpy_2026}
 Thompson, G.: {FLOVOpy}: {Florida} {Virtual} {Volcano} {Observatory} tools for
-  {Python}, Zenodo [software], \doi{10.5281/zenodo.25073720}, 2026.
+  {Python}, Zenodo [software], \doi{10.5281/zenodo.25073720},
+  2026{\natexlab{a}}.
+
+\bibitem[{Thompson(2026{\natexlab{b}})}]{Thompson_Pinatubo_notebooks_2026}
+Thompson, G.: {Pinatubo1991SeismicData}: conversion notebooks for the 1991
+  {Mount} {Pinatubo} seismic archive, Zenodo [software],
+  \doi{10.5281/zenodo.25245542}, 2026{\natexlab{b}}.
 
 \bibitem[{Thompson et~al.(1991)Thompson, Power, Murray, and White}]{XB_1991}
 Thompson, G., Power, J.~A., Murray, T.~A., and White, R.~A.: Pinatubo 1991

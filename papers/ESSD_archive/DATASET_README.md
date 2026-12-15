@@ -1,10 +1,10 @@
 # Mount Pinatubo 1991 seismic and volcano-monitoring archive: recovered, time-corrected waveforms, picks, hypocentres, station metadata and observatory products
 
-**Version:** 2.0 (draft README, 8 December 2026)
-**DOI:** 10.7914/seq1-hh72 (FDSN network XB, 1991). This release replaces the earlier EarthScope Assembled Dataset 25-028.
-**Supersedes:** EarthScope Assembled Dataset 25-028, PIN 1991 FAIR (network XB)
-**Described in:** Thompson et al., *A recovered and time-corrected seismic and volcano-monitoring archive of the 1991 eruption of Mount Pinatubo, Philippines* (Earth System Science Data, in preparation). The 1991 monitoring system and its clocks are described in Thompson et al., *The 1991 Mount Pinatubo Seismic Monitoring System: Instruments, Clocks, and the Timing of Its Records* (Seismological Research Letters, in preparation).
-**Contact:** Glenn Thompson, School of Geosciences, University of South Florida
+- **Version:** 2.0, 15 December 2026, built with the Pinatubo1991SeismicData notebooks version 1.0.0 (https://doi.org/10.5281/zenodo.25245542) and FloVoPy v0.2.0 (https://doi.org/10.5281/zenodo.25073720).
+- **DOI:** 10.7914/seq1-hh72 (FDSN network XB, 1991).
+- **Supersedes:** EarthScope Assembled Dataset 25-028, PIN 1991 FAIR (network XB), which this release replaces.
+- **Described in:** Thompson et al., *A recovered and time-corrected seismic and volcano-monitoring archive of the 1991 eruption of Mount Pinatubo, Philippines* (Earth System Science Data, in preparation). The 1991 monitoring system and its clocks are described in Thompson et al., *The 1991 Mount Pinatubo Seismic Monitoring System: Instruments, Clocks, and the Timing of Its Records* (Seismological Research Letters, in preparation).
+- **Contact:** Glenn Thompson, School of Geosciences, University of South Florida.
 
 ---
 
@@ -64,14 +64,17 @@ pie = rsam[(rsam.series == "PIEZ") & (rsam.clock_status == "resolved") & rsam.qc
 
 ```
 README.md                      this file
+MANIFEST.sha256                SHA-256 checksum of every other file
 clock_regimes.csv              the clock rules (section 5)
 SEISAN/
   WAV/PNTBO/1991/MM/           waveform files, one per trigger
   WAV/PNTBO/PNTBO.*            CSS3.0 waveform index: wfdisc, site, sitechan,
-                               instrument, sensor, snetsta, schanloc
+                               instrument, sensor, snetsta, schanloc;
+                               PNTBO is its Datascope descriptor
   REA/PNTBO/1991/MM/           Nordic S-files, one per catalogue event
   REA/PNTBO/PNTBO.*            CSS3.0 catalogue: event, origin, arrival,
-                               assoc, netmag, remark
+                               assoc, netmag, remark; PNTBO is its
+                               Datascope descriptor
   REA/PNTBO/PNTBO_README.txt   notes on the CSS3.0 catalogue
   REA/PNTBO/PNTBO_membership.json event membership of unlocated events
 metadata/
@@ -199,6 +202,7 @@ Every index row carries source and line provenance, the raw time, the clock rule
 | `32_waveform_pick_event_map_suppressed_duplicates.csv` | 1,413 | picks repeating a station and phase within an event |
 | `40_*_index.csv`, `41_summary_file_index.csv` | — | each hypocentre source, as parsed |
 | `40_*_rejected_lines.csv`, `*_unparsed_lines.txt` | — | every line not indexed, with the reason |
+| `40_*_index_clock_unresolved.csv` | 3 | origins in the repeated hours of 26 May that match two clock rules, left without a UTC time |
 | `43_hypo71_origin_index.csv` | 15,692 | all origins, with group membership |
 | `43_hypo71_event_index.csv` | 7,167 | hypocentre groups and their preferred origins (all five sources, despite the name) |
 | `51_daily_event_counts.csv` | 89 | daily counts by event class |
@@ -281,7 +285,7 @@ Values are as recorded by the BOB system. Amplitudes are in the system's units, 
 - **Time.** 97.3% of the 8,233 HYPO71 origins fall inside a waveform record on the corrected times, against 12.9% on the recorded clocks, and above 89% in every week. The lag of best correlation between RSAM event counts (EVNT) and the waveform trigger rate is zero in all 18 of the 32 weekly windows where the correlation constrains it; in the other 14, including one in October and most after 7 November, the correlation is too weak to constrain the lag. There the RSAM rule rests mainly on the RSAM–SSAM comparison, which agrees within −1 to +4 minutes on the 36 reliable station-days from 14 November. RSAM at PIEZ rises in the 10-minute sample containing 00:51 UTC on 12 June, the first large explosive eruption.
 - **Completeness.** Every DMX file, dropped trace, pick and hypocentre line is accounted for. Every `wfdisc` row was verified by reading back the bytes it points to. The integer waveforms were checked sample by sample against the floating-point files they replaced.
 - **StationXML.** Schema-valid, with no overlapping epochs, and every archived trace inside an epoch of its channel. An epoch records when a channel is known or inferred to have existed; it does not establish that the channel worked throughout.
-- **Tests.** On 10 December 2026 the conversion and analysis code passed 200 tests (6 of them, which rebuild the network history from LEGACY, skip on a machine without LEGACY), and FloVoPy (commit adf4310; v0.2.0 adds only packaging metadata) passed 318, with 2 skipped for want of the EarthScope SDK and a sample MVO S-file. TODO: rerun both on the release commits and update.
+- **Tests.** On 15 December 2026, at release 1.0.0 on the machine that built the archive, the conversion code passed 121 tests (including those that rebuild the network history from LEGACY), the analysis code 52, and the 9 configuration checks all passed. FloVoPy v0.2.0 passed 318, with 2 skipped for want of the EarthScope SDK and a sample MVO S-file.
 
 ## 11. Known limitations
 
@@ -307,7 +311,7 @@ Assembled Dataset 25-028 holds the records much as they were recovered, on the c
 
 ## 13. Code and provenance
 
-- **Code.** The conversion notebooks are at https://github.com/gthompson/Pinatubo1991SeismicData and the FloVoPy library at https://github.com/gthompson/flovopy. FloVoPy v0.2.0, the version used for this release, is archived at https://doi.org/10.5281/zenodo.25073720. The archived version of the notebooks is TODO (Zenodo DOI).
+- **Code.** The conversion notebooks are at https://github.com/gthompson/Pinatubo1991SeismicData and the FloVoPy library at https://github.com/gthompson/flovopy. FloVoPy v0.2.0, the version used for this release, is archived at https://doi.org/10.5281/zenodo.25073720. The notebooks, version 1.0.0, are archived at https://doi.org/10.5281/zenodo.25245542.
 - **Provenance.** Each product records its inputs, configuration and code hashes, for example `step70_provenance.json` and the `export_status.json` files.
 
 ## 14. Citation and licence
