@@ -1,0 +1,18 @@
+{
+  "title": "Pinatubo1991SeismicData: conversion notebooks for the 1991 Mount Pinatubo seismic archive",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Thompson, Glenn",
+      "orcid": "0000-0002-9173-0097",
+      "affiliation": "University of South Florida, School of Geosciences, Tampa, FL, USA"
+    }
+  ],
+  "description": "Numbered Jupyter notebooks that convert the surviving 1991 Mount Pinatubo seismic records (DMX waveforms, phase picks, hypocentre summaries and BOB products) to a standardized archive on UTC, with the clock rules, validation and figures described in the accompanying ESSD data paper. The archive is a new version of EarthScope Assembled Dataset 25-028 for temporary network XB (1991). Requires FloVoPy v0.2.0.",
+  "keywords": ["seismology", "volcano seismology", "Pinatubo", "legacy data recovery", "SUDS", "DMX", "HYPO71", "SEISAN", "time correction", "FAIR data"],
+  "related_identifiers": [
+    {"relation": "isSupplementTo", "identifier": "10.7914/seq1-hh72", "scheme": "doi"},
+    {"relation": "requires", "identifier": "10.5281/zenodo.25073720", "scheme": "doi"}
+  ]
+}

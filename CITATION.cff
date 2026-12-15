@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software or pipeline, please cite it as follows:"
 title: "Pinatubo1991SeismicData: A Python Pipeline for Recovering, Converting, and Harmonizing the 1991 Mount Pinatubo Seismic Dataset"
-version: "0.1.0"
+version: "1.0.0"
+date-released: "2026-12-15"
 authors:
   - family-names: "Thompson"
     given-names: "Glenn"
