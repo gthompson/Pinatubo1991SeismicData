@@ -166,7 +166,7 @@ The aggregation computer kept RSAM, EVNT, SSAM, tilt, lahar, rain and hand-enter
 
 Before any correction, the main products disagreed. Waveform start times and hypocentre origins were offset by about 7~h, so that only 12.9\% of origins fell inside a waveform record. Picks from the monthly phase files agreed with the waveforms in May and early June but not later, and RSAM labels matched the waveforms neither in May nor in June. Offsets of hours are systematic and can be traced to how each system kept time.
 
-\subsection{The seismic PC}
+\subsection{The seismic PC}\label{sec:pc}
 
 We distinguish the DMX header time H, as read by ObsPy \citep{Beyreuther_2010,Krischer_2015}, from W, the wall clock of WILLIE. Five independent lines of evidence show that MDETECT converted W to an epoch as if the PC were in California, using the DOS default time zone \texttt{TZ=PST8PDT}, so that H $=$ W $+$ 7~h during U.S. Pacific daylight time and W $+$ 8~h after it ended at 02:00~PDT on 27 October 1991:
 \begin{itemize}
@@ -181,14 +181,14 @@ WILLIE's wall clock was itself on Philippine time until 26 May and on GMT afterw
 
 The phase picks changed clock in June. The single-event phase files (3--11 June) and the monthly picks up to 10 June are on H: at zero offset all 1,328 single-event picks and 12,851 of the 12,858 monthly picks (99.95\%) fall inside waveform records. From 27 June the monthly picks are on W, and 88--100\% fall inside waveform records once 7~h is added. The change lies in a gap with no monthly picks between 10 and 27 June that also holds the new HYPO71 control cards. Later relocations follow the clock of the times they were computed from: \file{GOLD.SUM} and the relocations of \citet{Jones_2001} repeat HYPO71 origin times and are on W, while \file{b-run.sum} follows the monthly picks.
 
-\subsection{The other computers}
+\subsection{The other computers}\label{sec:others}
 
-Each of the other products was tested against a product already on UTC.
+Each of the other products was tested against a product already on UTC (Table~\ref{tab:corrections}).
 \begin{itemize}
-\item \textbf{RSAM and EVNT} (Tandy). Cross-correlating EVNT counts with the waveform trigger rate shows that the labels were Philippine time from 9 May to about 09:00 on 13 September ($\pm$3~h) and GMT afterwards. Each 10-minute value is labelled at the end of its window. After an outage from 17 to 21 October the Tandy restarted with its date 3 days early: labels from 18 October 11:00 to 22 October 08:30 belong 72~h later, and the labels then jump forward 3 days with no gap in the data. On 10 November one block of labels is on Philippine time again. From 2 to 9 May the labels equal H, which we cannot explain, and this rule is given an uncertainty of 3~h. It is extended back to the first RSAM values on 19 April UTC (2,849 values), but there it is untested: 1,981 of those values precede the first waveforms on 30 April, and 2,394 precede the installation of their station and are flagged (Sect.~\ref{sec:proc_bob}).
-\item \textbf{SSAM} (WILLIE). Station by station, SSAM labels are 8~h behind RSAM until 13 September and match it afterwards ($r = 0.72$--0.99), so SSAM was on GMT from its first surviving data on 1 June, like WILLIE after the reset. The root-sum-square of the ten 1-Hz SSAM bands from 0.5 to 10.5~Hz, averaged over 10 minutes, reproduces RSAM closely (median daily $r = 0.92$), so the two computers can be compared directly (Fig.~\ref{fig:rsamssam}).
-\item \textbf{Mudflow and rain} (RICKY). Despite file headers saying ``converted from GMT to local,'' mudflow amplitudes match RSAM at $-$8~h until 12 September and at 0~h from 15 September; rain matches mudflow throughout. Files from 15 November have a new format and nothing to test against.
-\item \textbf{Hourly CAB counts}, entered by hand, match EVNT at $-$8~h until 13 September and at 0~h afterwards, despite a ``TIME IN GMT'' header.
+\item \textbf{RSAM and EVNT} (Tandy). Cross-correlating EVNT counts with the waveform trigger rate (Supplement, Fig.~\ref{S-fig:evnt}) dates the change from Philippine time to GMT to about 09:00 on 13 September ($\pm$3~h). Each 10-minute value is labelled at the end of its window. After an outage from 17 to 21 October the Tandy restarted with its date 3 days early: labels from 18 October 11:00 to 22 October 08:30 belong 72~h later, and then jump forward with no gap in the data. On 10 November one block of labels is on Philippine time again. The rule for 2--9 May, when the labels equal H, is unexplained; it is extended back to the first RSAM values on 19 April UTC (2,849 values) but is untested there, because 1,981 of those values precede the first waveforms on 30 April, and 2,394 precede the installation of their station and are flagged (Sect.~\ref{sec:proc_bob}).
+\item \textbf{SSAM} (WILLIE). Station by station, SSAM follows RSAM ($r = 0.72$--0.99), so SSAM was on GMT from its first surviving data on 1 June, like WILLIE after the reset. The root-sum-square of the ten 1-Hz SSAM bands from 0.5 to 10.5~Hz, averaged over 10 minutes, reproduces RSAM closely (median daily $r = 0.92$), so the two computers can be compared directly (Fig.~\ref{fig:rsamssam}).
+\item \textbf{Mudflow and rain} (RICKY). Mudflow amplitudes follow RSAM, and rain follows mudflow, despite file headers saying ``converted from GMT to local''; files from 15 November have a new format and nothing to test against.
+\item \textbf{Hourly CAB counts}, entered by hand, follow EVNT despite a ``TIME IN GMT'' header.
 \item \textbf{Tilt} (SLEEPY) labels are Philippine time: battery charging starts at the 07:00 label and peaks at 11:00--14:00 each day.
 \end{itemize}
 RSAM, mudflow and the CAB counts all change from Philippine time to GMT around 13 September. These were separate computers, so the change looks like an operational decision, not one shared clock.
@@ -214,19 +214,19 @@ We encode the history as a table of rules (\file{clock\_regimes.csv}), one row p
 \begin{table*}[t]
 \centering\small
 \caption{Corrections applied (raw time $+$ correction $=$ UTC) and nominal absolute uncertainties. The RSAM rule before 9 May (labels equal to H) is unexplained, has low confidence and is untested before 2 May.}\label{tab:corrections}
-\begin{tabular}{>{\raggedright}p{3.6cm}l>{\raggedright}p{2.1cm}>{\raggedright}p{2.7cm}>{\raggedright}p{2.2cm}>{\raggedright\arraybackslash}p{2.0cm}}
+\begin{tabular}{>{\raggedright}p{2.9cm}l>{\raggedright}p{1.9cm}>{\raggedright}p{2.5cm}>{\raggedright}p{1.9cm}>{\raggedright}p{1.8cm}>{\raggedright\arraybackslash}p{3.0cm}}
 \tophline
-Data & Clock & Before 26 May & 26 May--27 Oct & After 27 Oct & Uncertainty\\
+Data & Clock & Before 26 May & 26 May--27 Oct & After 27 Oct & Uncertainty & Evidence\\
 \middlehline
-Waveforms (DMX headers) & H & $-$15 h & $-$7 h & $-$8 h & 60 s; 25 s after reset\\
-Single-event picks; monthly picks and \file{b-run.sum} to 10 Jun & H & $-$15 h & $-$7 h & -- & as waveforms\\
-Monthly picks and \file{b-run.sum} from 27 Jun & W & -- & 0 & 0 & 25 s\\
-HYPO71 summaries; \file{GOLD.SUM}; \citet{Jones_2001} & W & $-$8 h & 0 & 0 & 60 s; 25 s after reset\\
-SSAM & W & (no data) & 0 & 0 & 60 s\\
-RSAM, EVNT & R & $-$15 h to 9 May; $-$8 h & $-$8 h to 13 Sep, then 0; $+$72 h for labels 18--22 Oct & 0 ($-$8 h on 10 Nov) & 300 s; 3 h to 9 May\\
-Hourly CAB counts & C & (no data) & $-$8 h to 13 Sep, then 0 & 0 & 1,800 s\\
-Rain, mudflow & L & (no data) & $-$8 h to 13 Sep, then 0 & 0 to 15 Nov; unverified after & 600 s\\
-Tilt & T & (no data) & $-$8 h & (no data) & 3,600 s\\
+Waveforms (DMX headers) & H & $-$15 h & $-$7 h & $-$8 h & 60 s; 25 s after reset & Filename dates, origin matches, EVNT lag, recollection and \citet{Murray_1996} (Sect.~\ref{sec:pc})\\
+Single-event picks; monthly picks and \file{b-run.sum} to 10 Jun & H & $-$15 h & $-$7 h & -- & as waveforms & 99.95\% of picks inside records at 0~h\\
+Monthly picks and \file{b-run.sum} from 27 Jun & W & -- & 0 & 0 & 25 s & 88--100\% inside records after $+$7~h\\
+HYPO71 summaries; \file{GOLD.SUM}; \citet{Jones_2001} & W & $-$8 h & 0 & 0 & 60 s; 25 s after reset & Origins match records at $+$7~h; reset in \file{PINAALL.DAT}\\
+SSAM & W & (no data) & 0 & 0 & 60 s & 8~h behind RSAM to 13 Sep, level after (Fig.~\ref{fig:rsamssam})\\
+RSAM, EVNT & R & $-$15 h to 9 May; $-$8 h & $-$8 h to 13 Sep, then 0; $+$72 h for labels 18--22 Oct & 0 ($-$8 h on 10 Nov) & 300 s; 3 h to 9 May & EVNT against trigger rate (Supplement, Fig.~\ref{S-fig:evnt}); RSAM against SSAM\\
+Hourly CAB counts & C & (no data) & $-$8 h to 13 Sep, then 0 & 0 & 1,800 s & Match EVNT\\
+Rain, mudflow & L & (no data) & $-$8 h to 13 Sep, then 0 & 0 to 15 Nov; unverified after & 600 s & Mudflow against RSAM, $-$8~h to 12 Sep, 0~h from 15 Sep; rain against mudflow\\
+Tilt & T & (no data) & $-$8 h & (no data) & 3,600 s & Daily battery charging\\
 \bottomhline
 \end{tabular}
 \end{table*}
@@ -447,11 +447,33 @@ Pick groups inside a waveform record, of 8,174 & 97.2\% & 12.2--13.3\%\\
 
 \subsection{Fit of picks to hypocentres}\label{sec:val_tt}
 
-Linking by time does not show that a pick physically belongs to its hypocentre, so we compared arrival times with those predicted from each linked hypocentre in PVO's own HYPO71 model (step 76): P velocities of 3.3, 5.0, 5.7, 6.7 and 8.0~km/s from 0, 1, 4, 15 and 25~km, $V_P/V_S$ of 1.78, and stations at 0~m as in the original solutions. Nothing is relocated. For the 32,630 P readings of weight 0--3 linked through picks, the residual from the preferred origin has a median of $-$0.05~s and a median absolute deviation of 0.17~s; 97.9\% are within 1~s and 0.8\% beyond 2~s. S$-$P residuals, which do not depend on origin time or clock, have a median of $-$0.05~s, with 93.5\% of 9,758 within 1~s. The observed ratio of S$-$P to P travel time gives $V_P/V_S = 1.77$ (9,220 pairs) without using the model. Of the 6,536 pick-linked events with residuals, 6,479 fit their hypocentre with a median residual within 1~s.
+Linking by time does not show that a pick physically belongs to its hypocentre, so we compared arrival times with those predicted from each linked hypocentre in PVO's own HYPO71 model (step 76; Supplement, Table~\ref{S-tab:model}), with stations at 0~m as in the original solutions. Nothing is relocated. Table~\ref{tab:residuals} summarizes the residuals. Of the P readings of weight 0--3 linked through picks, 97.9\% are within 1~s of the preferred origin and 0.8\% beyond 2~s, and S$-$P residuals, which do not depend on origin time or clock, are as small. The observed ratio of S$-$P to P travel time gives $V_P/V_S = 1.77$ (9,220 pairs) without using the model, against 1.78 in it. Of the 6,536 pick-linked events with residuals, 6,479 fit their hypocentre with a median residual within 1~s.
 
-The residuals also confirm the station metadata and show how the sources differ. Station medians range from $-$0.28~s at DON (100~m) to $+$0.05~s at GRN (1,560~m) and rise with elevation ($r = 0.88$, 0.23~s per km), as expected for stations above the model's datum; this confirms the station identities and coordinates. Each source fits the arrivals equally well, 97--99\% within 1~s, but with its own offset: medians of $-$0.07 to $-$0.15~s for \file{PINAALL.DAT}, \file{GOLD.SUM} and \file{b-run.sum}, $+$0.35~s for \file{Pinatubo\_all.sum} and $+$0.55~s for \citet{Jones_2001}. These differences match those between their origin times (Sect.~\ref{sec:unc_loc}). Of the 64 window-linked events that also have picks, 48 fit within 1~s and 8 are off by more than 3~s, consistent with the chance rate estimated above. P readings of weight 5, which HYPO71 did not use, are not first arrivals (median residual $+$13~s, 143 linked readings).
+\begin{table}[t]
+\centering\small
+\caption{Arrival-time residuals from the linked hypocentres in PVO's HYPO71 model (step 76). Readings are linked through picks except where stated, and residuals are from the preferred origin except in the lower block, where every P reading of weight 0--3 is compared with the origin from each source that located its event. MAD is the median absolute deviation.}\label{tab:residuals}
+\begin{tabular}{lrrrrr}
+\tophline
+Readings & $n$ & Median (s) & MAD (s) & $\le$0.5~s (\%) & $\le$1~s (\%)\\
+\middlehline
+P, weight 0--3 & 32,630 & $-$0.05 & 0.17 & 87.4 & 97.9\\
+S$-$P, weight 0--3 & 9,758 & $-$0.05 & 0.18 & 82.8 & 93.5\\
+P, weight 4 & 632 & $-$0.02 & 0.57 & 44.3 & 68.5\\
+P, weight 5 & 143 & $+$13.34 & 8.44 & 8.4 & 11.9\\
+P, window links & 299 & $-$0.35 & 0.26 & 57.2 & 70.6\\
+\middlehline
+\file{PINAALL.DAT} & 18,762 & $-$0.10 & 0.14 & 94.2 & 98.8\\
+\file{GOLD.SUM} & 4,682 & $-$0.07 & 0.14 & 94.1 & 97.6\\
+\file{b-run.sum} & 28,276 & $-$0.15 & 0.09 & 95.2 & 98.4\\
+\file{Pinatubo\_all.sum} & 24,277 & $+$0.35 & 0.13 & 78.4 & 98.1\\
+\citet{Jones_2001} & 807 & $+$0.55 & 0.05 & 23.9 & 98.6\\
+\bottomhline
+\end{tabular}
+\end{table}
 
-The residuals are small partly by construction. The picks are hand readings of unknown accuracy, and each hypocentre was computed from them, so a location absorbs much of their error. The check therefore shows that conversion, merging and linking preserved the fit the analysts obtained, and that picks are attached to the right events and stations; it does not measure the accuracy of the picks, the velocity model or the locations. Pick errors show in the tails: 6.5\% of S$-$P residuals exceed 1~s, and only 68.5\% of weight-4 P readings fall within 1~s.
+The residuals also confirm the station metadata and show how the sources differ. Station medians range from $-$0.28~s at DON (100~m) to $+$0.05~s at GRN (1,560~m) and rise with elevation ($r = 0.88$, 0.23~s per km), as expected for stations above the model's datum; this confirms the station identities and coordinates. Each source fits the arrivals equally well, but with its own offset (Table~\ref{tab:residuals}), and these offsets match those between their origin times (Sect.~\ref{sec:unc_loc}). Of the 64 window-linked events that also have picks, 48 fit within 1~s and 8 are off by more than 3~s, consistent with the chance rate estimated above. P readings of weight 5, which HYPO71 did not use, are not first arrivals.
+
+The residuals are small partly by construction. The picks are hand readings of unknown accuracy, and each hypocentre was computed from them, so a location absorbs much of their error. The check therefore shows that conversion, merging and linking preserved the fit the analysts obtained, and that picks are attached to the right events and stations; it does not measure the accuracy of the picks, the velocity model or the locations. Pick errors show in the tails, in the 6.5\% of S$-$P residuals beyond 1~s and in the weight-4 P readings.
 
 \subsection{Channels after their stations failed}\label{sec:val_after}
 
