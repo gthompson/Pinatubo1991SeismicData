@@ -1,4 +1,4 @@
-\begin{thebibliography}{33}
+\begin{thebibliography}{40}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\urlprefix}{}
@@ -24,6 +24,14 @@ Buurman, H. and West, M.~E.: Seismic precursors to volcanic explosions during
 Crotwell, H.~P., Owens, T.~J., and Ritsema, J.: The {TauP} toolkit: Flexible
   seismic travel-time and ray-path utilities, Seismol. Res. Lett., 70,
   154--160, \doi{10.1785/gssrl.70.2.154}, 1999.
+
+\bibitem[{Ewert et~al.(1996)Ewert, Lockhart, Marcial, and
+  Ambubuyog}]{Ewert_1996}
+Ewert, J.~W., Lockhart, A.~B., Marcial, S., and Ambubuyog, G.: Ground
+  deformation prior to the 1991 eruptions of {Mount Pinatubo}, in: Fire and
+  Mud: Eruptions and Lahars of {Mount Pinatubo}, {Philippines}, edited by
+  Newhall, C.~G. and Punongbayan, R.~S., pp. 329--338, Philippine Institute of
+  Volcanology and Seismology and University of Washington Press, 1996.
 
 \bibitem[{Harlow et~al.(1996)Harlow, Power, Laguerta, Ambubuyog, White, and
   Hoblitt}]{Harlow_1996}
@@ -66,6 +74,11 @@ Lahr, J.~C.: {HYPOELLIPSE}: a computer program for determining local earthquake
   hypocentral parameters, magnitude, and first-motion pattern ({Y2K} compliant
   version), Open-File Report 99-23, U.S. Geological Survey,
   \doi{10.3133/ofr9923}, 1999.
+
+\bibitem[{Lee(1989)}]{Lee_1989}
+Lee, W. H.~K., ed.: Toolkit for Seismic Data Acquisition, Processing and
+  Analysis, vol.~1 of \emph{IASPEI Software Library}, Seismological Society of
+  America, El Cerrito, California, 1989.
 
 \bibitem[{Lee and Valdes(1985)}]{Lee_1985}
 Lee, W. H.~K. and Valdes, C.~M.: {HYPO71PC}: A personal computer version of the
@@ -133,6 +146,11 @@ Newhall, C.~G. and Punongbayan, R.~S., eds.: Fire and Mud: Eruptions and Lahars
   Seismology, Quezon City, and University of Washington Press, Seattle,
   \url{https://pubs.usgs.gov/pinatubo/contents.html}, 1996.
 
+\bibitem[{Newhall and Self(1982)}]{Newhall_1982}
+Newhall, C.~G. and Self, S.: The volcanic explosivity index ({VEI}): An
+  estimate of explosive magnitude for historical volcanism, J. Geophys. Res.,
+  87, 1231--1238, \doi{10.1029/JC087iC02p01231}, 1982.
+
 \bibitem[{Power(2025)}]{Power_2025}
 Power, J.~A.: Seismic drum records from the 1991 eruption of {Mount Pinatubo},
   {Philippines}: {April} 30--{June} 17, 1991, U.S. Geological Survey data
@@ -147,10 +165,33 @@ Power, J.~A., Murray, T.~L., Marso, J.~N., and Laguerta, E.~P.: Preliminary
   of Volcanology and Seismology and University of Washington Press, vERIFY
   pages, 1996.
 
+\bibitem[{Punongbayan et~al.(1996)Punongbayan, Newhall, Bautista, Garcia,
+  Harlow, Hoblitt, Sabit, and Solidum}]{Punongbayan_1996}
+Punongbayan, R.~S., Newhall, C.~G., Bautista, M. L.~P., Garcia, D., Harlow,
+  D.~H., Hoblitt, R.~P., Sabit, J.~P., and Solidum, R.~U.: Eruption hazard
+  assessments and warnings, in: Fire and Mud: Eruptions and Lahars of {Mount
+  Pinatubo}, {Philippines}, edited by Newhall, C.~G. and Punongbayan, R.~S.,
+  pp. 67--86, Philippine Institute of Volcanology and Seismology, Quezon City,
+  and University of Washington Press, Seattle, 1996.
+
+\bibitem[{Ramos et~al.(1999)Ramos, Hamburger, Pavlis, and
+  Laguerta}]{Ramos_1999}
+Ramos, E.~G., Hamburger, M.~W., Pavlis, G.~L., and Laguerta, E.~P.: The
+  low-frequency earthquake swarms at {Mount Pinatubo}, {Philippines}:
+  Implications for magma dynamics, J. Volcanol. Geotherm. Res., 92, 295--320,
+  \doi{10.1016/S0377-0273(99)00091-8}, 1999.
+
 \bibitem[{Rogers and Stephens(1995)}]{Rogers_1995}
 Rogers, J.~A. and Stephens, C.~D.: {SSAM}: Real-time seismic spectral amplitude
   measurement on a {PC} and its application to volcano monitoring, Bull.
   Seismol. Soc. Am., 85, 632--639, \doi{10.1785/BSSA0850020632}, 1995.
+
+\bibitem[{Self et~al.(1996)Self, Zhao, Holasek, Torres, and King}]{Self_1996}
+Self, S., Zhao, J.-X., Holasek, R.~E., Torres, R.~C., and King, A.~J.: The
+  atmospheric impact of the 1991 {Mount Pinatubo} eruption, in: Fire and Mud:
+  Eruptions and Lahars of {Mount Pinatubo}, {Philippines}, edited by Newhall,
+  C.~G. and Punongbayan, R.~S., pp. 1089--1115, Philippine Institute of
+  Volcanology and Seismology and University of Washington Press, 1996.
 
 \bibitem[{Thompson(2026{\natexlab{a}})}]{Thompson_FLOVOpy_2026}
 Thompson, G.: {FLOVOpy}: {Florida} {Virtual} {Volcano} {Observatory} tools for
@@ -204,6 +245,11 @@ White, R.~A.: Precursory deep long-period earthquakes at {Mount Pinatubo}:
   Lahars of {Mount Pinatubo}, {Philippines}, edited by Newhall, C.~G. and
   Punongbayan, R.~S., pp. 307--328, Philippine Institute of Volcanology and
   Seismology and University of Washington Press, 1996.
+
+\bibitem[{Wilkinson et~al.(2016)}]{Wilkinson_2016}
+Wilkinson, M.~D. et~al.: The {FAIR} guiding principles for scientific data
+  management and stewardship, Sci. Data, 3, 160\,018,
+  \doi{10.1038/sdata.2016.18}, 2016.
 
 \bibitem[{Wolfe and Hoblitt(1996)}]{Wolfe_1996}
 Wolfe, E.~W. and Hoblitt, R.~P.: Overview of the eruptions, in: Fire and Mud:
