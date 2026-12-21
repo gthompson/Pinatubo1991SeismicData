@@ -14,6 +14,14 @@ Banfill, R. (2003).
 \newblock Banfill Software Engineering.
 \newblock \url{https://banfill.net/?page_id=16}.
 
+\bibitem[\protect\citeauthoryear{Endo and Murray}{Endo and
+  Murray}{1991}]{Endo_1991}
+Endo, E.~T. and T.~L. Murray (1991).
+\newblock Real-time seismic amplitude measurement ({RSAM}): a volcano
+  monitoring and prediction tool.
+\newblock {\em Bull. Volcanol.\/}~{\bf 53}, 533--545, doi:
+  \refdoi{10.1007/BF00298154}.
+
 \bibitem[\protect\citeauthoryear{Harlow, Power, Laguerta, Ambubuyog, White, and
   Hoblitt}{Harlow et~al.}{1996}]{Harlow_1996}
 Harlow, D.~H., J.~A. Power, E.~P. Laguerta, G.~Ambubuyog, R.~A. White, and

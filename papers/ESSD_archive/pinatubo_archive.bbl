@@ -1,4 +1,4 @@
-\begin{thebibliography}{40}
+\begin{thebibliography}{42}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\urlprefix}{}
@@ -24,6 +24,11 @@ Buurman, H. and West, M.~E.: Seismic precursors to volcanic explosions during
 Crotwell, H.~P., Owens, T.~J., and Ritsema, J.: The {TauP} toolkit: Flexible
   seismic travel-time and ray-path utilities, Seismol. Res. Lett., 70,
   154--160, \doi{10.1785/gssrl.70.2.154}, 1999.
+
+\bibitem[{Endo and Murray(1991)}]{Endo_1991}
+Endo, E.~T. and Murray, T.~L.: Real-time Seismic Amplitude Measurement
+  ({RSAM}): a volcano monitoring and prediction tool, Bull. Volcanol., 53,
+  533--545, \doi{10.1007/BF00298154}, 1991.
 
 \bibitem[{Ewert et~al.(1996)Ewert, Lockhart, Marcial, and
   Ambubuyog}]{Ewert_1996}
@@ -128,11 +133,6 @@ Murray, T.~L.: A user's guide to the {PC}-based time-series data-management and
   plotting program {BOB}, Open-File Report 90-56, U.S. Geological Survey,
   \doi{10.3133/ofr9056}, 1990.
 
-\bibitem[{Murray and Endo(1989)}]{Murray_1989}
-Murray, T.~L. and Endo, E.~T.: A real-time seismic amplitude measurement system
-  ({RSAM}), Open-File Report 89-684, U.S. Geological Survey,
-  \doi{10.3133/ofr89684}, 1989.
-
 \bibitem[{Murray et~al.(1996)Murray, Power, Davidson, and Marso}]{Murray_1996}
 Murray, T.~L., Power, J.~A., Davidson, G., and Marso, J.~N.: A {PC}-based
   real-time volcano-monitoring data-acquisition and analysis system, in: Fire
@@ -150,6 +150,10 @@ Newhall, C.~G. and Punongbayan, R.~S., eds.: Fire and Mud: Eruptions and Lahars
 Newhall, C.~G. and Self, S.: The volcanic explosivity index ({VEI}): An
   estimate of explosive magnitude for historical volcanism, J. Geophys. Res.,
   87, 1231--1238, \doi{10.1029/JC087iC02p01231}, 1982.
+
+\bibitem[{Newhall et~al.(2002)Newhall, Power, and Punongbayan}]{Newhall_2002}
+Newhall, C.~G., Power, J.~A., and Punongbayan, R.~S.: ``{To} make grow'',
+  Science, 295, 1241--1242, \doi{10.1126/science.1069838}, 2002.
 
 \bibitem[{Power(2025)}]{Power_2025}
 Power, J.~A.: Seismic drum records from the 1991 eruption of {Mount Pinatubo},
@@ -185,6 +189,12 @@ Ramos, E.~G., Hamburger, M.~W., Pavlis, G.~L., and Laguerta, E.~P.: The
 Rogers, J.~A. and Stephens, C.~D.: {SSAM}: Real-time seismic spectral amplitude
   measurement on a {PC} and its application to volcano monitoring, Bull.
   Seismol. Soc. Am., 85, 632--639, \doi{10.1785/BSSA0850020632}, 1995.
+
+\bibitem[{Sanchez et~al.(2004)Sanchez, McNutt, Power, and Wyss}]{Sanchez_2004}
+Sanchez, J.~J., McNutt, S.~R., Power, J.~A., and Wyss, M.: Spatial variations
+  in the frequency-magnitude distribution of earthquakes at {Mount Pinatubo}
+  volcano, Bull. Seismol. Soc. Am., 94, 430--438, \doi{10.1785/0120020244},
+  2004.
 
 \bibitem[{Self et~al.(1996)Self, Zhao, Holasek, Torres, and King}]{Self_1996}
 Self, S., Zhao, J.-X., Holasek, R.~E., Torres, R.~C., and King, A.~J.: The
