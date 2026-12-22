@@ -213,6 +213,10 @@ The metadata covers 13 stations, BUG, BUR, CAB, CRW, DON, FNG, GRN, LIL, PI2, PI
 
 **Dead channels:** BUR, PPO and UBO continue in the waveform headers after 11 June 1991, and BUG, GRN and PIE after 15 June, until 21–25 June. Their epochs have basis `label_after_documented_end` and a note that the channel was dead. Almost all of these traces sit at the 12-bit digitizer limits or are high-frequency noise, so do not use them as seismic data. CAB's traces from 3 June to 14:39 UTC on 11 June are noise from a battery outage.
 
+**Coordinates:** station positions are on WGS84. They were read from 1:50,000 maps on the Luzon 1911 datum, to about 25 m, and converted with EPSG:1161 (accuracy 17 m), which moves every station about 230 m to the southeast. `pinatubo_stations.csv` keeps the original values as `map_latitude` and `map_longitude`. **The hypocentres are still on the Luzon datum**, because the 1991 locations were computed from map coordinates. To compute distances between hypocentres and stations, use the map coordinates, or shift the hypocentres to WGS84 first. Elevations are heights read from the maps.
+
+**CAB:** its position is the one in the field notes, confirmed by A. Lockhart, who installed the station. The 1991 HYPO71 station cards and Jones et al. (2001) place it 1.25 km away. `source_metadata/stations.json` is an input kept as it was, with that earlier position.
+
 There are three StationXML versions.
 
 **Recommended default:** `pinatubo_nominal_count_models_selection_safe.xml`. It has the nominal response for the pre-eruption epochs, and the same coordinates and epochs as the others for the rest of the year. Use `pinatubo_provisional_selection_safe.xml` if you need only coordinates and channel epochs.
@@ -241,7 +245,7 @@ Other files in this folder:
 | File or folder | Content |
 |---|---|
 | `pinatubo_stations.csv`, `pinatubo_channel_epochs.csv`, `pinatubo_deployment_history.csv` | the same metadata as tables |
-| `alternative_coordinates.csv` | other published coordinates for each station |
+| `alternative_coordinates.csv` | other published coordinates for each station, on the Luzon 1911 map datum |
 | `sensor_conflict_register.csv` | conflicting sensor reports |
 | `telemetry_edges.csv`, `pvo_operations_edges.csv` | radio links and observatory data flow, with diagrams |
 | `chronology.md`, `timing_issues.md`, `timing_evidence.csv` | the dated evidence behind the epochs and clocks |
@@ -294,7 +298,7 @@ Values are as recorded by the BOB system. Amplitudes are in the system's units, 
 - **Amplitudes.** Waveforms are in counts. The nominal response covers only the pre-eruption epochs and is nominal (section 8).
 - **Magnitudes.** Magnitudes from different sources are on different scales. Relative to `b-run.sum`, magnitudes are a median 0.79 lower in the HYPO71 summaries (2,044 origin pairs), 0.60 lower in `GOLD.SUM` (810) and 0.90 lower in Jones et al. (2001) (75). These statistics are over origin pairs, not earthquakes, so groups with repeated origins weigh more. The offsets have small scatter (standard deviations 0.10–0.23), but whether they vary with magnitude has not been tested, so check any correction over the magnitude range you use before mixing sources.
 - **Distant origins.** `b-run.sum` places 107 origins, and `GOLD.SUM` 10, more than 49 km (up to about 700 km) from the volcano. None matches a global-catalogue event; they may be regional earthquakes, mislocated local events, or artefacts. Select by distance for volcano studies.
-- **Locations.** No hypocentres are recomputed. The preferred origin is a curation choice.
+- **Locations.** No hypocentres are recomputed, and they are on the Luzon 1911 datum, about 230 m from WGS84 (section 8). The preferred origin is a curation choice.
 - **Helicorders.** The scanned helicorder records are a separate USGS data release (Power, 2025, doi:10.5066/P13DUU3H) and keep their own clock.
 
 ## 12. Changes from EarthScope 25-028
