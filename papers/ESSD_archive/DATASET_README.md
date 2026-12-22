@@ -225,14 +225,14 @@ Each version also comes in a `_selection_safe` copy, whose epoch boundaries are 
 | `pinatubo_nominal_voltage_models.xml` | sensor and attenuator only, to volts |
 | `pinatubo_nominal_count_models.xml` | **nominal** full response to counts, for the pre-eruption epochs (to about 16 June) |
 
-The nominal response to counts is built from values documented for each equipment type, not from measurements of the 1991 units:
+The nominal response to counts is A. Lockhart's model of the standard 1991 system, built from standard component values, not from measurements of the units deployed (the stations were not calibrated individually):
 
-- sensor (L4-C or L-22D);
-- J502 amplifier, 90 dB less the field attenuator setting (±6 dB);
-- VCO and discriminator;
+- sensor: L-4 with 100 V/(m/s) and damping 0.80 at the VCO input after the matching resistors; L-22D at PPO with 50 V/(m/s) and damping 0.8;
+- VCO amplifier, 300 x 162 (93.7 dB) less the field attenuator setting, with 2 high-pass poles at 0.1 Hz and 2 low-pass poles at 44 Hz;
+- VCO (115 Hz per 4.05 V) and discriminator (2.0 V per 125 Hz, 4 low-pass poles at 20 Hz);
 - DT2821 digitizer at 819.2 counts/V.
 
-It agrees with the recorded background noise to within about a factor of two (`response_noise_check.csv`), and the relative P amplitudes of three distant earthquakes in May agree between stations to within about a factor of two. Use it for relative amplitudes and order-of-magnitude ground motion, not for calibrated magnitudes. `source_metadata/response_assumptions.json` and `response_completeness.json` list every assumed value and its source.
+It reproduces Lockhart's tabulated response to within 5% from 0.1 to 20 Hz, and his calibration signal injected at PIE on 3 June 1991 to within 9% (`response_pie_injection_check.json`). The relative P amplitudes of three distant earthquakes in May agree between stations to within about a factor of two. `10_conversion/response_model.json` in the code repository and `response_completeness.json` list every value and its source.
 
 In the CSS3.0 waveform index the calibration is held in the `instrument` and `sensor` relations, and the `wfdisc` `calib` values are copies. Better metadata can therefore replace the calibration without re-indexing the waveforms.
 

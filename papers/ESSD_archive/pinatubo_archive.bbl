@@ -1,4 +1,4 @@
-\begin{thebibliography}{42}
+\begin{thebibliography}{41}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\urlprefix}{}
@@ -103,10 +103,6 @@ Lockhart, A.~B., Marcial, S., Ambubuyog, G., Laguerta, E.~P., and Power, J.~A.:
   of {Mount Pinatubo}, {Philippines}, edited by Newhall, C.~G. and Punongbayan,
   R.~S., pp. 215--223, Philippine Institute of Volcanology and Seismology and
   University of Washington Press, 1996.
-
-\bibitem[{McChesney(1999)}]{McChesney_1999}
-McChesney, P.~J.: {McVCO} handbook 1999, Open-File Report 99-361, U.S.
-  Geological Survey, \doi{10.3133/ofr99361}, 1999.
 
 \bibitem[{Mori et~al.(1996{\natexlab{a}})Mori, Eberhart-Phillips, and
   Harlow}]{Mori_1996b}

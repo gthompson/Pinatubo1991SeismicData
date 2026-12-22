@@ -1,0 +1,53 @@
+{
+  "status": "Nominal response model of A. B. Lockhart (unpublished chapter on the frequency response of the Mount Pinatubo seismic network, about 1994; GWBASIC program and Table 1). Standard component values for the equipment types used, NOT calibrations of the 1991 units: the L-4 seismometers were not individually calibrated; standard motor constants were assumed and the L-pad resistors chosen for a standard response.",
+  "reference_frequency_hz": 5.0,
+  "sensors": {
+    "L4-C": {
+      "natural_frequency_hz": 1.0,
+      "motor_constant_v_per_mps": 280.0,
+      "coil_ohm": 5500.0,
+      "mass_kg": 1.0,
+      "mechanical_damping": 0.28,
+      "lpad_series_ohm": 2200.0,
+      "lpad_shunt_ohm": 7500.0,
+      "preamp_input_ohm": 10000.0,
+      "basis": "Mark Products L-4 standard values (G = 2.8 V/cm/s, 5500-ohm coil, 1 kg, open-circuit damping 0.28) with standard 5% L-pad resistors Rt = 2.2 kohm and Rs = 7.5 kohm into the 10 kohm VCO preamplifier (Lockhart, 1994). These give an effective motor constant of 100 V/(m/s) at the preamplifier input and damping 0.80. Lockhart's bounds: M, Rcoil and B0 +/-10%, G and f0 +/-5%, preamplifier input 9.5-11 kohm."
+    },
+    "L22-D": {
+      "natural_frequency_hz": 2.0,
+      "effective_motor_constant_v_per_mps": 50.0,
+      "damping": 0.8,
+      "basis": "The L-22D at PPO had been calibrated and matched with L-pad resistors to an effective motor constant of 0.5 V/cm/s and damping 0.8 into 10 kohm (Lockhart, 1994, citing E. Endo, oral commun., 1993)."
+    }
+  },
+  "electronics": {
+    "vco_preamp_gain": {"value": 300.0, "basis": "CVO 'simple VCO' (J502-type) preamplifier U1, before the attenuator (Lockhart, 1994)."},
+    "vco_amp_gain": {"value": 162.0, "basis": "VCO amplifier U2, after the attenuator (Lockhart, 1994). Preamplifier x attenuator x amplifier = 300 x 162 = 93.7 dB less the station attenuation."},
+    "vco_highpass": {"corner_hz": 0.1, "poles": 2, "basis": "J502 high-pass, two poles at 0.1 Hz (Lockhart, 1994)."},
+    "vco_lowpass": {"corner_hz": 44.0, "poles": 2, "basis": "J502 low-pass, two poles at 44 Hz (Lockhart, 1994)."},
+    "vco_hz_per_v": {"value": 28.4, "basis": "VCO deviation 115 Hz per 4.05 V, the J502 value (McChesney, 1999), rounded as by Lockhart (1994), whose text gives 4.04 V."},
+    "discriminator_v_per_hz": {"value": 0.016, "basis": "Discriminator 2.0 V per 125 Hz as used at Mount Pinatubo; the standard USGS discriminator is 2.2 V per 125 Hz (Lockhart, 1994). With the VCO this gives Lockhart's Atelem = 0.4544."},
+    "discriminator_lowpass": {"corner_hz": 20.0, "poles": 4, "basis": "J110-20, four poles at 20 Hz, the most common discriminator available in 1991. J110 and J101 units were used and not recorded by channel; the J110-30 (30 Hz) and J101 variants differ above about 10 Hz (Lockhart, 1994)."},
+    "adc_gain": {"value": 4.0, "basis": "DT2821 programmable gain; SUDS StationComp 'atod gain = 4'; Lockhart (1994) AOUT = 4."},
+    "adc_counts_per_v": {"value": 204.8, "basis": "12-bit DT2821 over +/-10 V: 4096 counts / 20 V (Lockhart, 1994; Murray et al., 1996, citing Ellis, 1989). With the gain of 4, 819.2 counts per volt at the discriminator output."}
+  },
+  "filter_form": "Each filter is a cascade of identical first-order sections, as in Lockhart's program (|H| = (1 + (f/fc)^2)^(-n/2) for a low-pass). Lockhart's 2023 guide to VDAP analog response uses Butterworth sections instead (and a 20 Hz VCO low-pass). Butterworth sections pass more signal: 2% more at 2 Hz, 14% at 5 Hz, 1.6 times at 10 Hz and 2.4-3.3 times at 20 Hz. The 1994 form is used because it reproduces Lockhart's Table 1; which form the 1991 filters had is to be confirmed.",
+  "checks": {
+    "lockhart_table_1": "The model reproduces Lockhart's Table 1 (A/D counts per micrometre at 0.1-20 Hz for 18, 24, 30 and 36 dB L-4 and 30 dB L-22 systems) to within his rounding.",
+    "pie_injection": {
+      "date_local": "1991-06-03",
+      "station": "PIE",
+      "attenuation_db": 18,
+      "frequency_hz": 4.0,
+      "injected_mv": [1.7, 0.17],
+      "recorded_counts": [2160, 220],
+      "lpad_gain_for_injection": "Injection at the seismometer terminals with the seismometer disconnected passes the L-pad divider Rs||Rin / (Rt + Rs||Rin) = 0.66 before the preamplifier.",
+      "basis": "Lockhart (1994): 4 Hz injected into the PIE seismometer inputs and recorded on the acquisition computer; 17 mV clipped. Lockhart's theoretical electronic gain was 16% above the measurement."
+    },
+    "ambient_noise": {
+      "pp_v": 0.1,
+      "point": "VCO amplifier output (modulator input)",
+      "basis": "Attenuators were set for about 100 mV peak to peak of background at the VCO amplifier output (Lockhart, 2023 guide; Lockhart et al., 1996). Expected counts = 0.1 V x VCO x discriminator x ADC."
+    }
+  }
+}
