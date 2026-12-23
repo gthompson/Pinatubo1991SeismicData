@@ -217,7 +217,7 @@ The metadata covers 13 stations, BUG, BUR, CAB, CRW, DON, FNG, GRN, LIL, PI2, PI
 
 **CAB:** its position is the one in the field notes, confirmed by A. Lockhart, who installed the station. The 1991 HYPO71 station cards and Jones et al. (2001) place it 1.25 km away. `source_metadata/stations.json` is an input kept as it was, with that earlier position.
 
-**BUR:** Lockhart's notes place it about 280 m east of the position used here, which is the one on the 1991 HYPO71 station cards. Which is right is not known.
+**BUR:** Lockhart's notes place it about 280 m east of the position used here, which is the one on the 1991 HYPO71 station cards. Which is right is not known. Its elevation is 235 m, from `PIN_STA_ALL.txt`; the 380 m printed by Jones et al. (2001) is 145 m above modern terrain at that point and is kept as an alternative. The elevations of BUG (600 m) and FNG (860 m) are also above modern terrain, by 56 and 105 m, on steep ground, and are left as recorded; Ramos et al. (1999) give 580 m for BUG and also 860 m for FNG.
 
 There are three StationXML versions.
 
