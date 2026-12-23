@@ -407,7 +407,7 @@ The rules remove offsets of hours, not drift. Comparing RSAM with SSAM day by da
 
 The response rests on standard component values, not on measurements of the units deployed. Lockhart's bounds on those values ($\pm$10\% on the seismometer's mass, coil resistance and open-circuit damping, $\pm$5\% on its motor constant and natural frequency, and the range of the VCO's input impedance) put the response of an L-4 station at 5~Hz between 20\% below and 25\% above the nominal value. Three checks are possible. On 3 June 1991 Lockhart injected a 4~Hz signal into PIE's seismometer input, with the seismometer disconnected, and recorded it on WILLIE: 1.7 and 0.17~mV gave 2,160 and 220 counts. The model predicts 18\% and 16\% more, so the gain of the electronics, from the matching resistors to the digitizer, is confirmed to within about 20\%. RC filters would fit better (9\% and 7\%), but one test at one station, through amplifiers whose own gains were not measured, cannot decide between the two forms. Gains were also set for about 100~mV of ambient noise at the oscillator input, which the model turns into 37~counts. The pre-trigger noise in the first days of each documented epoch has medians of 37 to 159 counts, 1.0 to 4.3 times the prediction (median 3.1), and shows no relation to attenuation settings that range over 18~dB (Table~\ref{tab:epochs}), as expected if each station's gain was set to give the same noise. The triggered records may sample a background raised by the unrest, or the settings may have been above the nominal 100~mV; the check tests the relative settings better than the absolute gain. The PPO L-22D epochs are low (37--59 counts), which may reflect the sensor, the site, or a setting that was not recorded.
 
-A second, independent check uses the three distant earthquakes of May with clear P arrivals (Table~\ref{tab:anchors}): the $M$~4.6 at 591~km and the $M$~6.6 and 7.0 at 2,602 and 7,863~km. Across a network about 20~km wide each station receives nearly the same incoming P wave, so amplitude ratios between stations test their relative gains, including the seismometer and amplifier. After removing the nominal response, we measured the root-mean-square P amplitude in the first 15~s in the 1--2 and 2--4~Hz bands wherever it exceeded three times the pre-event noise. Of 26 such station--band measurements, 23 lie within a factor of two of the event's network median and all within 0.3--3.0, and no station is consistently high or low: a station's ratio changes from event to event by about as much as stations differ from each other. PPO and UBO, whose arrivals are weak, record P at close to the median amplitude; their weakness is noise at 1--2~Hz, not low gain. Three events, P waves only and site effects that cannot be separated from gain limit the check.
+A second, independent check uses the three distant earthquakes of May with clear P arrivals (Table~\ref{tab:anchors}): the $M$~4.6 at 591~km and the $M$~6.6 and 7.0 at 2,602 and 7,863~km. Across a network about 20~km wide each station receives nearly the same incoming P wave, so amplitude ratios between stations test their relative gains, including the seismometer and amplifier. After removing the nominal response, we measured the root-mean-square P amplitude in the first 15~s in the 1--2 and 2--4~Hz bands wherever it exceeded three times the pre-event noise. Of 26 such station--band measurements, 23 lie within a factor of two of the event's network median and all within 0.3--2.9, and no station is consistently high or low: a station's ratio changes from event to event by about as much as stations differ from each other. PPO and UBO, whose arrivals are weak, record P at close to the median amplitude; their weakness is noise at 1--2~Hz, not low gain. Three events, P waves only and site effects that cannot be separated from gain limit the check.
 
 \subsection{Locations and magnitudes}\label{sec:unc_loc}
 
@@ -462,22 +462,22 @@ Linking by time does not show that a pick physically belongs to its hypocentre, 
 \tophline
 Readings & $n$ & Median (s) & MAD (s) & $\le$0.5~s (\%) & $\le$1~s (\%)\\
 \middlehline
-P, weight 0--3 & 32,630 & $-$0.05 & 0.17 & 87.4 & 97.9\\
-S$-$P, weight 0--3 & 9,758 & $-$0.05 & 0.18 & 82.8 & 93.5\\
-P, weight 4 & 632 & $-$0.02 & 0.57 & 44.3 & 68.5\\
-P, weight 5 & 143 & $+$13.34 & 8.44 & 8.4 & 11.9\\
-P, window links & 299 & $-$0.35 & 0.26 & 57.2 & 70.6\\
+P, weight 0--3 & 32,630 & $-$0.05 & 0.17 & 87.3 & 97.9\\
+S$-$P, weight 0--3 & 9,758 & $-$0.06 & 0.18 & 82.8 & 93.5\\
+P, weight 4 & 632 & $-$0.02 & 0.57 & 44.6 & 68.5\\
+P, weight 5 & 143 & $+$13.31 & 8.42 & 8.4 & 11.9\\
+P, window links & 299 & $-$0.36 & 0.27 & 57.9 & 70.6\\
 \middlehline
-\file{PINAALL.DAT} & 18,762 & $-$0.10 & 0.14 & 94.2 & 98.8\\
+\file{PINAALL.DAT} & 18,762 & $-$0.11 & 0.14 & 94.1 & 98.8\\
 \file{GOLD.SUM} & 4,682 & $-$0.07 & 0.14 & 94.1 & 97.6\\
-\file{b-run.sum} & 28,276 & $-$0.15 & 0.09 & 95.2 & 98.4\\
-\file{Pinatubo\_all.sum} & 24,277 & $+$0.35 & 0.13 & 78.4 & 98.1\\
+\file{b-run.sum} & 28,276 & $-$0.15 & 0.10 & 94.8 & 98.4\\
+\file{Pinatubo\_all.sum} & 24,277 & $+$0.34 & 0.14 & 78.6 & 98.1\\
 \citet{Jones_2001} & 807 & $+$0.55 & 0.05 & 23.9 & 98.6\\
 \bottomhline
 \end{tabular}
 \end{table}
 
-The residuals also confirm the station metadata and show how the sources differ. Station medians range from $-$0.28~s at DON (100~m) to $+$0.05~s at GRN (1,560~m) and rise with elevation ($r = 0.88$, 0.23~s per km), as expected for stations above the model's datum; this confirms the station identities and coordinates. Each source fits the arrivals equally well, but with its own offset (Table~\ref{tab:residuals}), and these offsets match those between their origin times (Sect.~\ref{sec:unc_loc}). Of the 64 window-linked events that also have picks, 48 fit within 1~s and 8 are off by more than 3~s, consistent with the chance rate estimated above. P readings of weight 5, which HYPO71 did not use, are not first arrivals.
+The residuals also test the station metadata and show how the sources differ. Station medians range from $-$0.28~s at DON (100~m) to $+$0.05~s at GRN (1,560~m) and rise with elevation ($r = 0.90$, 0.23~s per km), as expected for stations above the model's datum; this supports the station identities and elevations. CAB's P residuals scatter more at its corrected position than at the one on the station cards (MAD 0.18 against 0.14~s), as expected because PVO located the events with the cards. Each source fits the arrivals equally well, but with its own offset (Table~\ref{tab:residuals}), and these offsets match those between their origin times (Sect.~\ref{sec:unc_loc}). Of the 64 window-linked events that also have picks, 48 fit within 1~s and 8 are off by more than 3~s, consistent with the chance rate estimated above. P readings of weight 5, which HYPO71 did not use, are not first arrivals.
 
 The residuals are small partly by construction. The picks are hand readings of unknown accuracy, and each hypocentre was computed from them, so a location absorbs much of their error. The check therefore shows that conversion, merging and linking preserved the fit the analysts obtained, and that picks are attached to the right events and stations; it does not measure the accuracy of the picks, the velocity model or the locations. Pick errors show in the tails, in the 6.5\% of S$-$P residuals beyond 1~s and in the weight-4 P readings.
 
