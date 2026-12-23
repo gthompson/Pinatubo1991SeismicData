@@ -217,6 +217,8 @@ The metadata covers 13 stations, BUG, BUR, CAB, CRW, DON, FNG, GRN, LIL, PI2, PI
 
 **CAB:** its position is the one in the field notes, confirmed by A. Lockhart, who installed the station. The 1991 HYPO71 station cards and Jones et al. (2001) place it 1.25 km away. `source_metadata/stations.json` is an input kept as it was, with that earlier position.
 
+**BUR:** Lockhart's notes place it about 280 m east of the position used here, which is the one on the 1991 HYPO71 station cards. Which is right is not known.
+
 There are three StationXML versions.
 
 **Recommended default:** `pinatubo_nominal_count_models_selection_safe.xml`. It has the nominal response for the pre-eruption epochs, and the same coordinates and epochs as the others for the rest of the year. Use `pinatubo_provisional_selection_safe.xml` if you need only coordinates and channel epochs.
@@ -236,7 +238,7 @@ The nominal response to counts is A. Lockhart's model of the standard 1991 syste
 - VCO (115 Hz per 4.05 V) and discriminator (2.0 V per 125 Hz, 4 low-pass poles at 20 Hz);
 - DT2821 digitizer at 819.2 counts/V.
 
-It reproduces Lockhart's tabulated response to within 5% from 0.1 to 20 Hz, and his calibration signal injected at PIE on 3 June 1991 to within 9% (`response_pie_injection_check.json`). The relative P amplitudes of three distant earthquakes in May agree between stations to within about a factor of two. `10_conversion/response_model.json` in the code repository and `response_completeness.json` list every value and its source.
+The filters are Butterworth, which Lockhart now believes they were. His original calculation used simple RC sections; in that form the model reproduces his tabulated response to within 5% from 0.1 to 20 Hz. Butterworth filters pass 14% more signal at 5 Hz and 1.6 times more at 10 Hz. The model's electronic gain is 16–18% above the one measured with his calibration signal at PIE on 3 June 1991 (`response_pie_injection_check.json`). The relative P amplitudes of three distant earthquakes in May agree between stations to within about a factor of two. `10_conversion/response_model.json` in the code repository and `response_completeness.json` list every value and its source.
 
 In the CSS3.0 waveform index the calibration is held in the `instrument` and `sensor` relations, and the `wfdisc` `calib` values are copies. Better metadata can therefore replace the calibration without re-indexing the waveforms.
 

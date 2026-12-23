@@ -31,9 +31,10 @@
     "adc_gain": {"value": 4.0, "basis": "DT2821 programmable gain; SUDS StationComp 'atod gain = 4'; Lockhart (1994) AOUT = 4."},
     "adc_counts_per_v": {"value": 204.8, "basis": "12-bit DT2821 over +/-10 V: 4096 counts / 20 V (Lockhart, 1994; Murray et al., 1996, citing Ellis, 1989). With the gain of 4, 819.2 counts per volt at the discriminator output."}
   },
-  "filter_form": "Each filter is a cascade of identical first-order sections, as in Lockhart's program (|H| = (1 + (f/fc)^2)^(-n/2) for a low-pass). Lockhart's 2023 guide to VDAP analog response uses Butterworth sections instead (and a 20 Hz VCO low-pass). Butterworth sections pass more signal: 2% more at 2 Hz, 14% at 5 Hz, 1.6 times at 10 Hz and 2.4-3.3 times at 20 Hz. The 1994 form is used because it reproduces Lockhart's Table 1; which form the 1991 filters had is to be confirmed.",
+  "filter_form": "butterworth",
+  "filter_form_basis": "A. Lockhart (December 2026) believes the filters were Butterworth, not RC, and calls the RC form of his 1994 program an error; his 2023 guide also describes the filters of the VCOs used at Pinatubo as Butterworth. 'first_order' selects cascades of identical first-order sections, |H| = (1 + (f/fc)^2)^(-n/2) for a low-pass, the form in his 1994 program, which reproduces his Table 1. Butterworth sections pass 2% more signal at 1-2 Hz, 14% more at 5 Hz, 1.6 times more at 10 Hz and 3.3 times more at 20 Hz. The corner frequencies and numbers of poles are those of 1994, which Lockhart considers more appropriate for the 1991 instruments; the 2023 guide gives 20 Hz instead of 44 Hz for the VCO low-pass, which would change the response by 3% at 10 Hz and 30% at 20 Hz.",
   "checks": {
-    "lockhart_table_1": "The model reproduces Lockhart's Table 1 (A/D counts per micrometre at 0.1-20 Hz for 18, 24, 30 and 36 dB L-4 and 30 dB L-22 systems) to within his rounding.",
+    "lockhart_table_1": "With filter_form first_order the model reproduces Lockhart's Table 1 (A/D counts per micrometre at 0.1-20 Hz for 18, 24, 30 and 36 dB L-4 and 30 dB L-22 systems) to within his rounding.",
     "pie_injection": {
       "date_local": "1991-06-03",
       "station": "PIE",
