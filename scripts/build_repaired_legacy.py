@@ -12,7 +12,9 @@ are added in WAVEFORM_DATA/WVA (--no-wva leaves them out). Point `legacy_root` i
 
 The 1991 phase and location files and the later 1993 phase files listed in 10_conversion/pvo_1991_files.csv
 go into EVENT_METADATA (--no-pvo1991 leaves them out). --add-pvo1991-to FOLDER adds only these files to a
-folder built earlier; nothing already there is touched.
+folder built earlier; nothing already there is touched. The hourly SSAM files listed in
+10_conversion/ssam_fft_files.csv go into WAVEFORM_DATA/SSAM_FFT in the same way (--no-ssam-fft,
+--add-ssam-fft-to FOLDER).
 
 --changes-only writes just the repaired and added files and needs no --legacy.
 """
@@ -30,6 +32,7 @@ WVA = Path('WAVEFORM_DATA/WVA')
 TABLE = Path(__file__).resolve().parents[1] / '10_conversion' / 'waveform_repairs.csv'
 WVA_TABLE = TABLE.with_name('wva_files.csv')
 PVO_TABLE = TABLE.with_name('pvo_1991_files.csv')
+SSAM_TABLE = TABLE.with_name('ssam_fft_files.csv')
 
 
 def md5(data):
@@ -84,7 +87,7 @@ def add_listed(read, table, out, *, check_only=False):
     return problems, len(rows)
 
 
-def build(legacy, backup, out, *, table=TABLE, wva_table=None, pvo_table=None, changes_only=False, copy=False):
+def build(legacy, backup, out, *, table=TABLE, wva_table=None, pvo_table=None, ssam_table=None, changes_only=False, copy=False):
     out = Path(out).resolve()
     if out.exists():
         raise SystemExit(f'{out} exists; choose a new folder')
@@ -123,8 +126,9 @@ def build(legacy, backup, out, *, table=TABLE, wva_table=None, pvo_table=None, c
                 problems.append(f"{row['event']}: WVA not in backup ({exc})")
         if legacy and (legacy / WVA).exists():
             problems.append(f'{WVA} is already in LEGACY')
-    if pvo_table:
-        problems += add_listed(read, pvo_table, legacy or out, check_only=True)[0]
+    listed = {'pvo_1991': pvo_table, 'ssam_fft': ssam_table}
+    for listed_table in filter(None, listed.values()):
+        problems += add_listed(read, listed_table, legacy or out, check_only=True)[0]
     if problems:
         raise SystemExit('Nothing written:\n  ' + '\n  '.join(problems[:20]) + f'\n({len(problems)} problems)')
 
@@ -158,10 +162,11 @@ def build(legacy, backup, out, *, table=TABLE, wva_table=None, pvo_table=None, c
     if wva_table:
         shutil.copy2(wva_table, out / 'wva_files.csv')
         counts['wva'] = len(originals)
-    if pvo_table:
-        bad, counts['pvo_1991'] = add_listed(read, pvo_table, out)
-        if bad:
-            raise SystemExit(f'{len(bad)} problems: {bad[:5]}')
+    for name, listed_table in listed.items():
+        if listed_table:
+            bad, counts[name] = add_listed(read, listed_table, out)
+            if bad:
+                raise SystemExit(f'{len(bad)} problems: {bad[:5]}')
     print(out, counts)
     return counts
 
@@ -173,17 +178,23 @@ if __name__ == '__main__':
     parser.add_argument('--out')
     parser.add_argument('--no-pvo1991', action='store_true')
     parser.add_argument('--add-pvo1991-to', metavar='FOLDER')
+    parser.add_argument('--no-ssam-fft', action='store_true')
+    parser.add_argument('--add-ssam-fft-to', metavar='FOLDER')
     parser.add_argument('--changes-only', action='store_true')
     parser.add_argument('--copy', action='store_true', help='copy unchanged files instead of hard-linking them')
     parser.add_argument('--no-wva', action='store_true')
     args = parser.parse_args()
-    if args.add_pvo1991_to:
-        if not Path(args.add_pvo1991_to).is_dir():
-            parser.error('--add-pvo1991-to needs an existing folder')
-        found, number = add_listed(open_backup(args.backup), PVO_TABLE, args.add_pvo1991_to)
+    later = [(args.add_pvo1991_to, PVO_TABLE, 'pvo_1991'), (args.add_ssam_fft_to, SSAM_TABLE, 'ssam_fft')]
+    for folder, listed_table, label in later:
+        if not folder:
+            continue
+        if not Path(folder).is_dir():
+            parser.error(f'{folder} is not an existing folder')
+        found, number = add_listed(open_backup(args.backup), listed_table, folder)
         if found:
             raise SystemExit('\n  '.join([f'{len(found)} problems:'] + found[:20]))
-        print(args.add_pvo1991_to, {'pvo_1991': number})
+        print(folder, {label: number})
+    if args.add_pvo1991_to or args.add_ssam_fft_to:
         sys.exit(0)
     if not args.out:
         parser.error('--out is needed')
@@ -191,4 +202,5 @@ if __name__ == '__main__':
         parser.error('--legacy is needed unless --changes-only is given')
     sys.exit(0 if build(args.legacy, args.backup, args.out, wva_table=None if args.no_wva else WVA_TABLE,
                         pvo_table=None if args.no_pvo1991 else PVO_TABLE,
+                        ssam_table=None if args.no_ssam_fft else SSAM_TABLE,
                         changes_only=args.changes_only, copy=args.copy) else 1)

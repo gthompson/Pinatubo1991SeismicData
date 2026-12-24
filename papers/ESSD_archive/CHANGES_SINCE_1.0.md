@@ -40,6 +40,8 @@ The +175 files are 158 missing DMX files, 7 WVA-format triggers, and 10 files th
 | Damaged phase cards | 17 repaired | `10_conversion/monthly_card_repairs.csv` |
 | 1991 HYPO71PC catalogue, source `pvo1991`, 6 May-17 November | 12,979 origins: 12,440 from the merged list, 539 only in daily files. Preferred only where no other source locates the event (6,530 groups) | `10_conversion/pvo_1991_files.csv` |
 | Duplicate locations merged | 315 groups found only in the 1991 lists were second locations of an earthquake already in the list, too far away for the 5 s and 15 km rule. They are matched on predicted P arrivals (within 1 s) and marked `arrival_time` in the origin table | step 43 |
+| Hourly SSAM files (`.FFT`), product `ssam_fft` | 690 files: 303,070 records of 16 bands from 16 channels (`DONZ` is all zeros); 235,496 records are not all zero. 5-31 May and 12-14 June (UTC), with a few hours in July and August; 1.0 had no SSAM before 1 June. 7,118 records are also in the text files, with identical values. The files keep the seconds, show that records are about 61 s apart, and hold the band limits. One IceWeb-style spectrogram page per UTC day | `10_conversion/ssam_fft_files.csv`; `BOB/ssam_fft` |
+| Clock of the hourly SSAM files | Waveform header clock: UTC = stored time - 15 h before the reset of 26 May, - 7 h after. RSAM and triggers both confirm it. The stored time marks the end of each record. 90 records (10 times) made during the reset are placed by file order, low confidence | `10_conversion/clock_regimes.csv`, stream `ssam_fft`; step 74 |
 | Original WVA-format files | 12,284 files, 2.59 GB, added to LEGACY | `10_conversion/wva_files.csv` |
 
 Checks: all 163 replacement files that have a WVA original match it sample for sample. The other replacements are nearly all from July, which has no WVA files; they read cleanly where the old copies did not. Apart from the replaced picks and one time corrected by a repaired card (0.04 s), every monthly pick of 1.0 is unchanged and keeps its ID. No hypocentre group of 1.0 changes its preferred origin; 7,163 of 7,167 keep exactly the same members, and 4 are split. Every waveform difference from 1.0 is explained by one of these items. File-by-file and channel tables: `validation/changes_since_1.0/`.
@@ -49,7 +51,6 @@ Checks: all 163 replacement files that have a WVA original match it sample for s
 | Item | What it would add |
 |---|---|
 | 1993 HYPO71PC solutions | 1,948 origins, 66 not in 1.0; mainly useful for their per-reading residuals and errors |
-| SSAM hourly files (`.FFT`) | 690 files, from 5 May |
 
 ## Excluded
 
@@ -59,6 +60,7 @@ Checks: all 163 replacement files that have a WVA original match it sample for s
 | `PI2L`, 1 October to `9110300W` | Dead channel |
 | Recordings `91052000`, `91052001`, `91052100` (`L22`, `JBM` channels) | From another system; origin unknown |
 | SUDS files made in 1993 for 21-27 May | Same samples as the DMX files |
+| SSAM channels `IRIG`, `BOTZ`, `BORZ` | Time code; no ground signal (10,321 records). They remain in the source files |
 | Repeated copies, plot inputs, programs | Nothing new |
 
 ## Known problems that remain

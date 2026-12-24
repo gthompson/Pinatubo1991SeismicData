@@ -15,7 +15,8 @@ where it reads them and keeps the raw value next to the corrected one:
   the later solutions ``hypo_gold``, ``hypo_brun``, ``hypo_pepi``
   (``apply_relocation_clock``; unplaced records matched to HYPO71)
 - steps 61-62: RSAM and EVNT labels (stream ``tandy_rsam``, the Tandy Model 100
-  RSAM PC) and SSAM labels (stream ``ssam``, MDETECT on WILLIE)
+  RSAM PC) and SSAM labels (stream ``ssam``, MDETECT on WILLIE);
+  the hourly SSAM .FFT files have stream ``ssam_fft``, on the waveform header clock H
 - steps 63-67: tilt (stream ``sleepy_tilt``, SLEEPY), rain and mudflow
   (``ricky_lahar``, RICKY; rain assumed) and the hand-entered hourly CAB counts (``cab_hourly_counts``). COSPEC, the daily PIE counts and
   the radio maps carry dates only and keep them (``clock_status`` ``date_only``).
@@ -44,6 +45,7 @@ DATE_ONLY = "date_only"
 # rain) on RICKY. The hourly CAB counts were entered by hand and have their own rule.
 BOB_PRODUCT_STREAMS = {
     "rsam": "tandy_rsam", "rsam_events": "tandy_rsam", "ssam": "ssam", "ssam_data": "ssam",
+    "ssam_fft": "ssam_fft",  # MDETECT's own files: header clock H, with the file-name offset as marker
     "tilt": "sleepy_tilt", "rain": "ricky_lahar", "mudflow": "ricky_lahar",
     "counts": {"CAB_CNT.DAT": "cab_hourly_counts", "CAB_HR.DAT": "cab_hourly_counts", "PIE_CNT.DAT": DATE_ONLY},
     "cospec": DATE_ONLY, "radio": DATE_ONLY,
@@ -235,7 +237,7 @@ def apply_bob_clock(frame: pd.DataFrame, config, product: str) -> pd.DataFrame:
 
     Labels that no rule covers keep their recorded value (``clock_status`` ``unverified``);
     date-only labels are kept as written (``date_only``). The raw label is always kept in
-    ``raw_recorded_time``.
+    ``raw_recorded_time``. A ``name_offset_s`` column (SSAM .FFT files) is passed on as the rule marker.
     """
     if not utc_enabled(config):
         return frame
@@ -243,9 +245,13 @@ def apply_bob_clock(frame: pd.DataFrame, config, product: str) -> pd.DataFrame:
     times = pd.to_datetime(out["recorded_time"], errors="coerce")
     series = out["series"] if "series" in out else pd.Series(None, index=out.index)
     streams = series.map(lambda s: bob_stream(product, s))
+    if "name_offset_s" in out:
+        markers = out["name_offset_s"].map(lambda v: None if pd.isna(v) else str(int(v)))
+    else:
+        markers = pd.Series([None] * len(out), index=out.index, dtype=object)
     table = _regimes(config)
     lookup = {}
-    for stream, t in set(zip(streams, times)):
+    for stream, t, marker in set(zip(streams, times, markers)):
         if pd.isna(t):
             info = dict(regime="no_time", offset_s=None, uncertainty_s=None, confidence=None, status="no_time")
         elif stream == DATE_ONLY:
@@ -255,11 +261,11 @@ def apply_bob_clock(frame: pd.DataFrame, config, product: str) -> pd.DataFrame:
             info = dict(regime="unverified_label_retained", offset_s=None, uncertainty_s=None, confidence=None,
                         status="unverified")
         else:
-            info = table.lookup(stream, pd.Timestamp(t).isoformat())
+            info = table.lookup(stream, pd.Timestamp(t).isoformat(), marker=marker)
             if info["offset_s"] is None:  # outside every rule for this stream
                 info = dict(info, regime="unverified_label_retained", status="unverified")
-        lookup[(stream, t)] = info
-    infos = [lookup[(s, t)] for s, t in zip(streams, times)]
+        lookup[(stream, t, marker)] = info
+    infos = [lookup[key] for key in zip(streams, times, markers)]
     offsets = pd.Series([i["offset_s"] for i in infos], index=out.index, dtype=float)
     out["raw_recorded_time"] = out["recorded_time"]
     out["recorded_time"] = times + pd.to_timedelta(offsets.fillna(0), unit="s")

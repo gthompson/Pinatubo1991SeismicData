@@ -112,7 +112,7 @@ class PinatuboClockTests(unittest.TestCase):
 
     def test_every_stream_has_rules(self):
         self.assertEqual(regimes().streams, {'waveform', 'pick_individual', 'pick_monthly', 'pick_pvo1991', 'hypo_pvo1991', 'hypo_pinaall',
-                                             'hypo_allsum', 'tandy_rsam', 'ssam', 'sleepy_tilt', 'ricky_lahar',
+                                             'hypo_allsum', 'tandy_rsam', 'ssam', 'ssam_fft', 'sleepy_tilt', 'ricky_lahar',
                                              'cab_hourly_counts', 'hypo_gold', 'hypo_brun', 'hypo_pepi'})
 
 
@@ -145,3 +145,23 @@ class RelocationClockTests(unittest.TestCase):
         self.assertEqual(out.origin_time.iloc[0], '1991-05-20T04:00:00')  # W on PHT: -8 h
         self.assertTrue(pd.isna(out.origin_time.iloc[1]))               # no HYPO71 match: left unplaced
         self.assertEqual(out.clock_status.iloc[1], 'ambiguous_no_match')
+
+
+class SsamFftClockTests(unittest.TestCase):
+    """Hourly SSAM files: header clock H, with the file-name offset telling the two MDETECT versions apart."""
+
+    def test_offset_marker_places_every_record_around_the_reset(self):
+        import pandas as pd
+        from lib.clock import apply_bob_clock
+        rows = [('1991-05-05T18:08:29', 0, '1991-05-05T03:08:29'),        # old version, PC on Philippine time
+                ('1991-05-26T14:04:46', 0, '1991-05-25T23:04:46'),
+                ('1991-05-25T17:17:53', 28800, '1991-05-26T01:17:53'),    # installation tests, placed by file order
+                ('1991-05-26T01:29:37', 0, '1991-05-26T01:29:37'),
+                ('1991-05-26T08:36:46', -25200, '1991-05-26T01:36:46'),   # new version
+                ('1991-05-26T14:04:46', -25200, '1991-05-26T07:04:46'),   # same stored time as row 2
+                ('1991-08-23T06:56:37', -25200, '1991-08-22T23:56:37')]
+        frame = pd.DataFrame(rows, columns=['recorded_time', 'name_offset_s', 'utc']).assign(series='CABZ')
+        frame['recorded_time'] = pd.to_datetime(frame.recorded_time)
+        out = apply_bob_clock(frame, {"time_basis": "utc"}, 'ssam_fft')
+        self.assertEqual(list(pd.to_datetime(out.recorded_time)), list(pd.to_datetime(out.utc)))
+        self.assertEqual(list(out.clock_confidence[2:4]), ['low', 'low'])

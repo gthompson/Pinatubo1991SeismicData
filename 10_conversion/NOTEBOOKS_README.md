@@ -36,13 +36,13 @@ Each data stream was time-stamped by its own acquisition PC, and those clocks ch
 | 50 | `50_build_obspy_catalog` | Canonical ObsPy catalogue (pickle and QuakeML) with seven W/P/H composition classes | 22, 32, 43 |
 | 51 | `51_event_numbers_in_complete_windows` | Daily composition counts in reporting windows | 50 |
 | 60 | `60_prepare_bob_archives` | Unpack BOB ZIP archives (preview by default; the only notebook that changes LEGACY) | raw BOB |
-| 61–68 | `61_rsam_and_events` … `68_radio_maps` | One BOB product each: RSAM/EVNT, SSAM, tilt, rain, mudflow, COSPEC, counts, radio maps. Step 61 flags RSAM/EVNT values before each station's installation (`lib/stations.py`; step 70 checks the dates agree) | 10, 60 |
+| 61–68 | `61_rsam_and_events` … `68_radio_maps` | One BOB product each: RSAM/EVNT, SSAM, tilt, rain, mudflow, COSPEC, counts, radio maps. Step 62 also reads MDETECT's hourly binary SSAM files (`WAVEFORM_DATA/SSAM_FFT`, product `ssam_fft`). Step 61 flags RSAM/EVNT values before each station's installation (`lib/stations.py`; step 70 checks the dates agree) | 10, 60 |
 | 69 | `69_bob_coverage_and_review` | Network-wide BOB availability overview | 61–68 |
 | 70 | `70_network_history_and_stationxml` | Network history, channel epochs on UTC, StationXML and audits; run last, once every dataset is on UTC | 10 (and 60–69 done) |
 | 71 | `71_validate_network_history` | Checks on the step-70 products (every trace inside an epoch) | 70 |
 | 72 | `72_external_clock_anchors` | Absolute clock check: ISC/USGS events against HYPO71, long S−P pick groups, SSAM and triggered records; analyst review of candidate records, with the 8 Dec 2026 recheck | 10, 22, 43, 62; network for the first download |
 | 73 | `73_evnt_trigger_lags` | Rule-free relative clock check: EVNT counts (RSAM PC labels) against the waveform trigger rate (MDETECT headers), weekly and daily, compared with the rules; dates each clock change | 10, 61 |
-| 74 | `74_ssam_rsam_clock` | SSAM against RSAM: best band combination, SSAM label convention from isolated triggers, rule-free ±10-day jump scan (RSAM vs SSAM, EVNT vs triggers), 6-hour drift, the October 3-day block, and the as-recorded vs UTC figure used in both papers | 10, 61, 62, 69 |
+| 74 | `74_ssam_rsam_clock` | SSAM against RSAM: best band combination, SSAM label convention from isolated triggers (settled by the hourly files, which keep the seconds), rule-free ±10-day jump scan (RSAM vs SSAM, EVNT vs triggers), 6-hour drift, the October 3-day block, and the as-recorded vs UTC figure used in both papers | 10, 61, 62, 69 |
 | 80 | `80_build_seisan_rea_catalog` | SEISAN REA S-files (exports run last) | 50 |
 | 81 | `81_seisan_rea_diagnostics` | Audit of the written REA database | 80 |
 | 82 | `82_export_antelope_css3` | Antelope CSS3.0 catalogue and wfdisc, with site, sitechan and calib from the step-70 StationXML | 50, 70, 80 |
@@ -76,6 +76,7 @@ Code that would serve any VDAP-era archive lives in FloVoPy. Anything that encod
 
 - `lib/config.py`: paths from `conversion_config.json`.
 - `lib/pvo1991.py`: PVO's 1991 picks and locations and the repairs to the monthly phase files. Its tables are `pvo_1991_files.csv` (source files and checksums), `monthly_card_repairs.csv` and `pick_revisions.csv`.
+- `ssam_fft_files.csv`: the 690 hourly SSAM files added to LEGACY by `scripts/build_repaired_legacy.py`, with their source names and checksums. Their clock stream, `ssam_fft`, is the waveform header clock; the hour in the file name minus the stored hour (`name_offset_s`) selects the rule around the reset of 26 May.
 - `lib/travel_time.py`: P travel times in PVO's HYPO71 model, used by steps 43 and 76.
 - `lib/clock.py` and `clock_regimes.csv`: which stream used which PC clock, and when it changed. The rules are Pinatubo history; the engine is FloVoPy's.
 - `lib/pha_parser.py`: the Pinatubo policy for monthly PHA files (network XB, ±60 s median trimming, splitting blocks that lack a separator, logging every trimmed pick) on top of FloVoPy's readers.

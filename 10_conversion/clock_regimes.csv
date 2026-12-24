@@ -23,6 +23,7 @@
 # seq_min/seq_max: inclusive bounds on a sortable sequence key. Waveform rows require it to agree with the marker;
 #   elsewhere it is used only where raw times repeat after a clock was set back. A record that supplies no
 #   sequence matches both such rows and is reported "ambiguous".
+#   ssam_fft (hourly SSAM files): marker = file-name hour minus stored hour, in seconds; 0 = old MDETECT, -25200 = new.
 #   waveform, pick_individual: DMX/PHA event ID (YYMMDD + base-36 sequence, digits before letters);
 #   pick_monthly: "<file>:<line, 6 digits>"; hypo_pinaall/hypo_allsum: PINAALL.DAT line number (6 digits).
 # Later solutions (step 40) follow the clock of the times they were computed from; they carry no sequence key, so in
@@ -70,8 +71,13 @@ tandy_rsam,R_GMT_date_3d_early,R,1991-10-18T11:00:00,1991-10-22T08:40:00,,,,72,3
 tandy_rsam,R_GMT,R,1991-10-22T08:40:00,1991-11-10T00:00:00,,,,0,300,medium,"R = UTC after the date was corrected (25 Oct 08:40 R); R = H - 8 h after 28 Oct; RSAM = summed SSAM within 0-3 min"
 tandy_rsam,R_PHT_10Nov,R,1991-11-10T00:00:00,1991-11-11T00:00:00,,,,-8,300,high,"RSAM PC (Tandy) on local time: the RSAM block of 10 Nov (labels 01:20-22:20 R) matches summed SSAM 8 h earlier on all 5 stations (r 0.92-0.94; 0 h: r < 0) and EVNT matches waveform triggers at -8 h (r 0.59); SSAM and RSAM both resume about 9 Nov 17:10 UTC"
 tandy_rsam,R_GMT_after_10Nov,R,1991-11-11T00:00:00,,,,,0,300,medium,"RSAM = summed SSAM within 0-3 min from 14 Nov; weak EVNT correlation after ~7 Nov"
-ssam,W_PHT,W,,1991-05-26T09:45:00,,,,-8,60,medium,"MDETECT/SSAM PC on PHT before the reset; no SSAM data before 1 June, row kept for completeness"
+ssam,W_PHT,W,,1991-05-26T09:45:00,,,,-8,60,medium,"MDETECT/SSAM PC on PHT before the reset; no text SSAM before 1 June, row kept for completeness"
 ssam,W_UTC,W,1991-05-26T09:45:00,,,,,0,60,high,"SSAM and SSAM DATA labels = RSAM label - 8 h until 13 Sep and = RSAM label after (station-matched cross-correlation, r = 0.72-0.99), i.e. GMT throughout like the MDETECT PC after the reset; 1-min labels"
+ssam_fft,H_PHT,H,,1991-05-26T01:20:00,,,0,-15,60,high,"Old MDETECT (file name = stored time). Same clock as the waveform headers: SSAM peaks in the row ending 0-1 min after triggers at 0 h in every period 5-25 May (z 12-18; nothing at +-7 h); so UTC = H - 15 h"
+ssam_fft,H_GMT_install_test,H,1991-05-25T17:00:00,1991-05-25T17:30:00,,,28800,8,60,low,"6 records in 91052601 (stored 17:17-17:26, file name 01 h) before those at 01:29 and 08:36 in the same file: PC clock already on GMT, program tried with another zone; UTC 01:17-01:26 from file order"
+ssam_fft,H_GMT_install_test,H,1991-05-26T01:20:00,1991-05-26T01:35:00,,,0,0,60,low,"4 records in 91052601 (stored 01:29-01:32) after the test records at 01:17-01:26 UTC and before the first of the new version (01:36 UTC): old version on a PC clock already on GMT"
+ssam_fft,H_PHT,H,1991-05-26T01:35:00,1991-05-26T16:45:00,,,0,-15,60,high,"Last records of the old version, stored 14:04-16:01 (23:04-01:01 UTC), just before the reset; no SSAM in the 13 h before them"
+ssam_fft,H_UTC_PDT,H,1991-05-26T07:40:00,1991-10-27T13:30:00,,,-25200,-7,25,high,"New MDETECT (file name = stored time - 7 h), as the waveform headers; at H - 7 h cut to the minute, all 7,118 records shared with the SSAM text files (12-14 June, 18 July) have an identical text record"
 sleepy_tilt,T_PHT,T,,,,,,-8,3600,medium,"SLEEPY (tilt acquisition PC). Labels are PHT: PBAT battery charging starts at the 07:00 label and peaks at 11-14 on every day (solar day in PHT, not GMT); TIME.TXT and BOB_UBO_.TXT: files phased by 48 samples (8 h) from GMT to local on 18 Nov 91 (Murray); values only 1-13 June"
 ricky_lahar,L_PHT,L,,1991-09-13T09:00:00,,,,-8,600,high,"Mudflow vs RSAM (UTC): best lag -8 h for USAC, GUMA, MARL (r 0.4-0.7, Jul-12 Sep); rain increments match RSAM at -7/-8 h and mudflow at 0 h; hours 00-07 carry the correct date; switch found independently at 12-15 Sep"
 ricky_lahar,L_GMT,L,1991-09-13T09:00:00,1991-11-15T00:00:00,,,,0,600,medium,"Mudflow vs RSAM best lag 0 from 15 Sep (r 0.4-0.7 to October) although the files still say converted from GMT to local; rain vs RSAM and mudflow lag 0; 1-14 Nov untested (no lahar signal)"
