@@ -128,7 +128,7 @@ The comment lines at the top of the file explain each clock: H (DMX header), W (
 - RSAM from 2 to 9 May: 3 h, because that rule is unexplained.
 - Rain and mudflow after 15 November: unverified.
 
-Relative timing within a waveform file is unaffected. The 16 channels were sampled in sequence, about 0.62 ms apart, and this offset is not corrected.
+Relative timing within a waveform file is unaffected. The 16 channels were sampled in sequence, about 0.62 ms apart (at most 9.3 ms, less than one sample), and this offset is not corrected.
 
 ## 6. Waveforms
 
