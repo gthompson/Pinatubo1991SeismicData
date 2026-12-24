@@ -25,15 +25,17 @@
 \IfAuthors{%
 \Author[1][thompsong@usf.edu]{Glenn}{Thompson} % ORCID 0000-0002-9173-0097
 \Author[2]{John A.}{Power} % ORCID 0000-0002-7233-4398
-\Author[3]{Randall A.}{White} % ORCID: to be requested
-\Author[4]{Wendy}{McCausland} % ORCID 0000-0002-8683-1440
-\Author[5]{Andrew B.}{Lockhart} % ORCID: to be requested
+\Author[3]{Thomas L.}{Murray} % ORCID: to be requested
+\Author[4]{Andrew B.}{Lockhart} % ORCID: to be requested
+\Author[5]{Randall A.}{White} % ORCID: to be requested
+\Author[6]{Wendy}{McCausland} % ORCID 0000-0002-8683-1440
 
 \affil[1]{School of Geosciences, University of South Florida, Tampa, Florida, USA}
 \affil[2]{retired; formerly at U.S. Geological Survey, Alaska Volcano Observatory, Anchorage, Alaska, USA}
-\affil[3]{retired; formerly at U.S. Geological Survey, California Volcano Observatory, Menlo Park, California, USA}
-\affil[4]{U.S. Geological Survey, Volcano Disaster Assistance Program, Cascades Volcano Observatory, Vancouver, Washington, USA}
-\affil[5]{retired; formerly at U.S. Geological Survey, Volcano Disaster Assistance Program, Cascades Volcano Observatory, Vancouver, Washington, USA}
+\affil[3]{retired; formerly at U.S. Geological Survey, USA} % office and city to be confirmed by T. Murray
+\affil[4]{retired; formerly at U.S. Geological Survey, Volcano Disaster Assistance Program, Cascades Volcano Observatory, Vancouver, Washington, USA}
+\affil[5]{retired; formerly at U.S. Geological Survey, California Volcano Observatory, Menlo Park, California, USA}
+\affil[6]{U.S. Geological Survey, Volcano Disaster Assistance Program, Cascades Volcano Observatory, Vancouver, Washington, USA}
 }{%
 \Author[]{}{Authorship to be decided}
 }
@@ -106,7 +108,7 @@ The MMS computers arrived with the first USGS response team and were set up in a
 \end{figure*}
 
 \begin{itemize}
-\item \textbf{WILLIE} (IBM-AT) ran MDETECT \citep{Lee_1988,Tottingham_1989} with a 12-bit DT2821 digitizer, sampling 15 seismic channels and a time channel in sequence at a nominal 100 samples/s (3125/31~Hz in the file headers). On a short-term/long-term average (STA/LTA) trigger it wrote a window, typically 50--76~s and at most 244~s, as a multiplexed (WVA) file. A batch process periodically converted these to PC-SUDS demultiplexed (DMX) files \citep{Ward_1989} as it transferred them to the analysts' PC, SQUAB (T.~Murray, written communication, 2026). The trigger tended to miss emergent signals such as long-period events and teleseisms \citep{Lockhart_1996}. The time channel was meant for an IRIG time code from a GOES satellite clock but holds none, because GOES time could not be received in the Philippines (Supplement, Sect.~\ref{S-sec:irig}).
+\item \textbf{WILLIE} (IBM-AT) ran MDETECT \citep{Lee_1988,Tottingham_1989} with a 12-bit DT2821 digitizer, sampling 15 seismic channels and a time channel in sequence at a nominal 100 samples/s (3125/31~Hz in the file headers). On a short-term/long-term average (STA/LTA) trigger it wrote a window, typically 50--76~s and at most 244~s, as a multiplexed (WVA) file. A batch process periodically converted these to PC-SUDS demultiplexed (DMX) files \citep{Ward_1989} as it transferred them to the analysts' PC, SQUAB, as T.~Murray recalls. The trigger tended to miss emergent signals such as long-period events and teleseisms \citep{Lockhart_1996}. The time channel was meant for an IRIG time code from a GOES satellite clock but holds none, because GOES time could not be received in the Philippines (Supplement, Sect.~\ref{S-sec:irig}).
 \item \textbf{SSAM}, the Seismic Spectral Amplitude Measurement \citep{Rogers_1995}, ran on WILLIE under MDETECT, averaging spectral amplitudes in 16 bands about once a minute; BN01--BN10 are 1-Hz bands from 0.5 to 10.5~Hz \citep{Power_1996}.
 \item \textbf{A Tandy Model 100} ran RSAM, the Real-time Seismic Amplitude Measurement \citep{Endo_1991}, reporting 10-minute averages of rectified amplitude and counts of ``RSAM events'' (EVNT) on three channels.
 \item \textbf{SLEEPY} (IBM-XT) logged tilt at PPO and UBO every 10 minutes, and \textbf{RICKY} (IBM-XT) logged acoustic flow monitors on lahar channels and, we infer, rainfall.
@@ -581,7 +583,7 @@ Step & Purpose\\
 \competinginterests{The authors declare no competing interests.}
 
 \begin{acknowledgements}
-We thank the PHIVOLCS and VDAP personnel who installed, operated and interpreted the monitoring systems during the crisis and those who preserved the records afterwards. The original seismic data were collected under the authority of PHIVOLCS, whose ownership and contribution to the monitoring effort are gratefully acknowledged. PHIVOLCS was consulted throughout this work and approved the release of the assembled dataset. Thomas Murray helped to preserve the raw data over three decades, recovered the BOB archive, explained its acquisition system, provided multiplexed event files copied from WILLIE, and reviewed our description of the monitoring system. Clifford Thurber found and provided the final hypocentre files of the \citet{Jones_2001} relocations, computed by Joshua Jones. OpenAI Codex and Anthropic Claude assisted with source inspection, code, product accounting, figure preparation and drafting; the authors are responsible for verifying the manuscript, calculations and figures.
+We thank the PHIVOLCS and VDAP personnel who installed, operated and interpreted the monitoring systems during the crisis and those who preserved the records afterwards. The original seismic data were collected under the authority of PHIVOLCS, whose ownership and contribution to the monitoring effort are gratefully acknowledged. PHIVOLCS was consulted throughout this work and approved the release of the assembled dataset. Clifford Thurber found and provided the final hypocentre files of the \citet{Jones_2001} relocations, computed by Joshua Jones. OpenAI Codex and Anthropic Claude assisted with source inspection, code, product accounting, figure preparation and drafting; the authors are responsible for verifying the manuscript, calculations and figures.
 \end{acknowledgements}
 
 \bibliographystyle{copernicus}
