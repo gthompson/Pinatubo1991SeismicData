@@ -1,0 +1,42 @@
+{
+  "files_old": 21458,
+  "files_new": 21633,
+  "traces_old": 152899,
+  "traces_new": 160129,
+  "samples_old": 1010185728,
+  "samples_new": 1058844160,
+  "new_files": 175,
+  "lost_files": 0,
+  "files_changed": 6374,
+  "files_unchanged": 15259,
+  "traces_added": 7247,
+  "traces_removed": 17,
+  "traces_with_new_samples": 288,
+  "traces_with_new_time": 0,
+  "by_reason": {
+    "DMX missing from release 1.0": {
+      "files": 158,
+      "traces_added": 1108,
+      "traces_removed": 0,
+      "traces_with_new_samples": 0
+    },
+    "WVA-format file with no DMX": {
+      "files": 7,
+      "traces_added": 59,
+      "traces_removed": 0,
+      "traces_with_new_samples": 0
+    },
+    "channel only in the WVA file": {
+      "files": 5868,
+      "traces_added": 5868,
+      "traces_removed": 0,
+      "traces_with_new_samples": 0
+    },
+    "damaged DMX replaced": {
+      "files": 341,
+      "traces_added": 212,
+      "traces_removed": 17,
+      "traces_with_new_samples": 288
+    }
+  }
+}

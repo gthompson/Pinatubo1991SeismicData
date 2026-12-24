@@ -41,8 +41,8 @@ CLOCK_RULES = REPO / "10_conversion" / "clock_regimes.csv"
 
 # indexes/ (README section 7, "Indexes"): file names or glob patterns in <build>/utc/pipeline_tmp
 INDEXES = [
-    "10_waveform_index.csv", "10_file_log.csv",
-    "22_merged_pick_index.csv", "22_suppressed_picks.csv",
+    "10_waveform_index.csv", "10_file_log.csv", "10_wva_channels.csv",
+    "21_superseded_monthly_picks.csv", "22_merged_pick_index.csv", "22_suppressed_picks.csv",
     "32_waveform_pick_event_index.csv", "32_waveform_pick_event_map.csv",
     "32_waveform_pick_event_map_suppressed_duplicates.csv",
     "40_*_index.csv", "40_*_index_clock_unresolved.csv", "41_summary_file_index.csv",

@@ -129,6 +129,11 @@ def associate_hypocenters(df_evt, df_map, df_hypo, *, max_first_arrival_s=10.0, 
     after the start (Pinatubo median 9.5 s).
 
     Both stages are greedy one-to-one, best score first, ties broken by IDs.
+
+    Hypocentres still unlinked, whose group joins origins by arrival time (step 43, ``other_origin_times``),
+    are tried once more, on the events still free, with each of those origin times. Offsets are always
+    reported from the preferred origin.
+
     Returns (matches, inside) where ``matches`` has event_id_w, event_id_h,
     method, origin_time, event_time, origin_minus_start_s,
     first_arrival_minus_origin_s and abs_dt_s (|origin - start|), and
@@ -163,6 +168,7 @@ def associate_hypocenters(df_evt, df_map, df_hypo, *, max_first_arrival_s=10.0, 
     start_by_id = dict(zip(evt['event_id'], evt['_start']))
 
     candidates = []  # (stage, score, hid, eid, first_arrival_s)
+    firsts = {}      # event_id -> first arrival, ns
     if df_map is not None and len(df_map) and 'pick_time' in df_map:
         mp = df_map[['event_id', 'pick_time'] + (['phase'] if 'phase' in df_map else [])].copy()
         mp['_t'] = to_dt(mp['pick_time'])
@@ -171,6 +177,7 @@ def associate_hypocenters(df_evt, df_map, df_hypo, *, max_first_arrival_s=10.0, 
         first = mp[is_p].groupby('event_id')['_t'].min().combine_first(mp.groupby('event_id')['_t'].min())
         first = first[first.index.isin(set(evt['event_id']))].sort_values()
         fv, fid = _ns(first), first.index.to_numpy()
+        firsts = dict(zip(fid, fv))
         lo = np.searchsorted(fv, th + int(min_first_arrival_s * S), side='left')
         hi = np.searchsorted(fv, th + int(max_first_arrival_s * S), side='right')
         for k in range(len(hyp)):
@@ -205,6 +212,26 @@ def associate_hypocenters(df_evt, df_map, df_hypo, *, max_first_arrival_s=10.0, 
         rows.append(dict(event_id_w=eid, event_id_h=hid, method='picks' if stage == 0 else 'window',
                          origin_time=t0, event_time=ts, origin_minus_start_s=off,
                          first_arrival_minus_origin_s=fa, abs_dt_s=abs(off)))
+    if 'other_origin_times' in df_hypo:
+        left = df_hypo[~df_hypo['event_id'].isin(used_h) & df_hypo['other_origin_times'].notna()]
+        others = [dict(event_id=f'{h}|{n}', preferred_origin_time=t)
+                  for h, v in zip(left['event_id'], left['other_origin_times']) for n, t in enumerate(str(v).split(';')) if t]
+        if others:
+            again, _ = associate_hypocenters(
+                df_evt[~df_evt['event_id'].isin(used_w)], df_map, pd.DataFrame(others),
+                max_first_arrival_s=max_first_arrival_s, min_first_arrival_s=min_first_arrival_s,
+                expected_first_arrival_s=expected_first_arrival_s, origin_lead_s=origin_lead_s,
+                expected_origin_offset_s=expected_origin_offset_s)
+            for m in again.itertuples():
+                hid = left['event_id'].iloc[0].__class__(m.event_id_h.rsplit('|', 1)[0])
+                if hid in used_h or hid not in origin_by_id:
+                    continue
+                used_h.add(hid); used_w.add(m.event_id_w)
+                t0, ts = origin_by_id[hid], start_by_id[m.event_id_w]
+                off = (t0 - ts).total_seconds()
+                fa = (firsts[m.event_id_w] - _ns(pd.Series([t0]))[0]) / S if m.method == 'picks' else None
+                rows.append(dict(event_id_w=m.event_id_w, event_id_h=hid, method=m.method, origin_time=t0, event_time=ts,
+                                 origin_minus_start_s=off, first_arrival_minus_origin_s=fa, abs_dt_s=abs(off)))
     matches = pd.DataFrame(rows, columns=columns)
     inside = {hid: min(c)[1] for hid, c in inside_any.items() if hid not in used_h}
     return matches, inside

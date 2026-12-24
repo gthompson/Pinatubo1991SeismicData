@@ -36,6 +36,7 @@ def pipeline_paths(data_top=None, *, output_root=None, config_file=None):
 
     p['LEGACY_TOP'] = str(legacy)
     p['SUDS_TOP'] = f"{p['LEGACY_TOP']}/WAVEFORM_DATA/SUDS"
+    p['WVA_TOP'] = f"{p['LEGACY_TOP']}/WAVEFORM_DATA/WVA"
     p['DMX_GLOB'] = config.get('waveform', {}).get('pattern', '**/*.DMX')
     p['LEGACY_EVENTMETA_DIR'] = f"{p['LEGACY_TOP']}/EVENT_METADATA"
     p['LEGACY_PHA_MONTHLY_DIR'] = f"{p['LEGACY_EVENTMETA_DIR']}/MONTHLY_PHA"
@@ -63,6 +64,12 @@ def pipeline_paths(data_top=None, *, output_root=None, config_file=None):
     p['INDIV_LOGFILE'] = f"{p['TMP_DIR']}/20_individual_pick_parse_errors.log"
     p['MONTHLY_PICK_INDEX'] = f"{p['TMP_DIR']}/21_monthly_pick_index.csv"
     p['MONTHLY_PICK_ERR'] = f"{p['TMP_DIR']}/21_monthly_pick_parse_errors.log"
+    # PVO's 1991 picks and locations (lib.pvo1991).
+    p['PVO1991_PICK_INDEX'] = f"{p['TMP_DIR']}/21_pvo1991_pick_index.csv"
+    p['SUPERSEDED_PICKS'] = f"{p['TMP_DIR']}/21_superseded_monthly_picks.csv"
+    p['PVO1991_PICKS'] = f"{p['FAIR_META_DIR']}/22_picks_1991.csv"
+    p['PVO1991_INDEX'] = f"{p['TMP_DIR']}/40_pvo1991_index.csv"
+    p['PVO1991_ERR'] = f"{p['TMP_DIR']}/40_pvo1991_rejected_lines.csv"
     p['MERGED_PICK_INDEX'] = f"{p['TMP_DIR']}/22_merged_pick_index.csv"
     p['MERGED_PICKS_SUPPRESSED'] = f"{p['TMP_DIR']}/22_suppressed_picks.csv"
     p['PICK_TIME_TOL'] = '0.5'

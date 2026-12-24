@@ -29,6 +29,8 @@
 #   the repeated 26 May window, and where no rule applies, each is placed by matching a HYPO71 origin (lib.clock):
 #   hypo_gold (GOLD.SUM, HYPOELLIPSE 1992-93) and hypo_pepi (PinatuboRelocs.rtf, Jones et al. 2001 PEPI locations) are on W:
 #     raw times equal the HYPO71 raw times (GOLD 855 of 890 within 2 s at 0 h; PEPI 153 of 153).
+# hypo_pvo1991 and pick_pvo1991 (PVO's 1991 HYPO71PC lists and phase inputs, from T. Murray's backup) are on W throughout:
+#   94-99.9% of the origins fall inside a waveform record in every month, against 4-19% with times shifted by 0.5-2 h.
 #   hypo_brun (b-run.sum, HYPOELLIPSE 2001) is on the monthly-pick clock: raw = HYPO71 raw + 7 h to 10 June
 #     (766 matches) and = HYPO71 raw from late June (1,799 matches), as the monthly PHA files it was located from.
 # marker (waveform only): SUDS trace-descriptor field "localtime" as written by MDETECT: 0 in every file up to
@@ -53,10 +55,14 @@ pick_monthly;hypo_brun,H_PHT_seq,H,1991-05-26T07:40:00,1991-05-26T16:45:00,,pinm
 pick_monthly;hypo_brun,H_UTC_seq,H,1991-05-26T07:40:00,1991-05-26T16:45:00,pinmay91.pha:005542,,,-7,25,high,"pinmay91.pha line 5542 onward matches post-reset files 9105261H..."
 pick_monthly;hypo_brun,H_UTC_PDT_until_switch,H,1991-05-26T16:45:00,1991-06-10T12:00:00,,,,-7,25,high,"Monthly picks on H up to 10 June 00:06 (100% inside waveform windows)"
 pick_monthly;hypo_brun,W_UTC,W,1991-06-20T00:00:00,,,,,0,25,medium,"From 27 June monthly picks are on W (88-100% inside waveforms at +7 h); new HYPO71 control cards in pinjun91.pha lines ~5632-5666; no picks between 10 and 27 June"
-hypo_pinaall;hypo_allsum;hypo_gold;hypo_pepi,W_PHT,W,,1991-05-26T00:40:00,,,,-8,60,high,"Hypocenters = H - 7 h = W; W was PHT before the reset"
+hypo_pinaall;hypo_allsum;hypo_gold;hypo_pepi;hypo_pvo1991;pick_pvo1991,W_PHT,W,,1991-05-26T00:40:00,,,,-8,60,high,"Hypocenters = H - 7 h = W; W was PHT before the reset"
 hypo_pinaall;hypo_allsum;hypo_gold;hypo_pepi,W_PHT_seq,W,1991-05-26T00:40:00,1991-05-26T09:45:00,,000217,,-8,60,high,"PINAALL.DAT line 217 (08:31:25) is the last pre-reset record"
 hypo_pinaall;hypo_allsum;hypo_gold;hypo_pepi,W_UTC_seq,W,1991-05-26T00:40:00,1991-05-26T09:45:00,000218,,,0,25,high,"PINAALL.DAT line 218 (01:40:38) is the first post-reset record (= 9105261G - 7 h)"
-hypo_pinaall;hypo_allsum;hypo_gold;hypo_pepi,W_UTC,W,1991-05-26T09:45:00,,,,,0,25,high,"Wall clock on GMT after the reset"
+hypo_pvo1991,W_PHT_seq,W,1991-05-26T00:40:00,1991-05-26T09:45:00,,BEFORE.PUN:000658,,-8,60,high,"BEFORE.PUN line 658 (08:41:43) is the last pre-reset record"
+hypo_pvo1991,W_UTC_seq,W,1991-05-26T00:40:00,1991-05-26T09:45:00,BEFORE.PUN:000659,,,0,25,high,"BEFORE.PUN line 659 (01:40:38) is the first post-reset record (= PINAALL.DAT line 218)"
+pick_pvo1991,W_PHT_seq,W,1991-05-26T00:40:00,1991-05-26T09:45:00,,MAY16-31.PHA:002266,,-8,60,high,"MAY16-31.PHA line 2266 (08:41:45) is the last pre-reset card"
+pick_pvo1991,W_UTC_seq,W,1991-05-26T00:40:00,1991-05-26T09:45:00,MAY16-31.PHA:002267,,,0,25,high,"MAY16-31.PHA line 2268 (01:40:41) is the first post-reset card"
+hypo_pinaall;hypo_allsum;hypo_gold;hypo_pepi;hypo_pvo1991;pick_pvo1991,W_UTC,W,1991-05-26T09:45:00,,,,,0,25,high,"Wall clock on GMT after the reset"
 tandy_rsam,R_ahead,R,,1991-05-09T06:00:00,,,,-15,10800,low,"2-9 May EVNT/RSAM cross-correlation: R = H (unexplained); switch between 9 May 00-06 and 06-12 R"
 tandy_rsam,R_PHT,R,1991-05-09T06:00:00,1991-09-13T09:00:00,,,,-8,300,high,"R = H - 7 h (10-26 May) and H + 1 h (26 May-13 Sep) = PHT; eruption onsets; switch times +-3 h"
 tandy_rsam,R_GMT,R,1991-09-13T09:00:00,1991-10-18T11:00:00,,,,0,300,medium,"R = H - 7 h from 13 Sep (06-12 R) = UTC; RSAM = summed SSAM within 0-3 min on every day"

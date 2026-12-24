@@ -111,7 +111,7 @@ class PinatuboClockTests(unittest.TestCase):
             self.assertEqual(set(out.clock_status), {'date_only'})
 
     def test_every_stream_has_rules(self):
-        self.assertEqual(regimes().streams, {'waveform', 'pick_individual', 'pick_monthly', 'hypo_pinaall',
+        self.assertEqual(regimes().streams, {'waveform', 'pick_individual', 'pick_monthly', 'pick_pvo1991', 'hypo_pvo1991', 'hypo_pinaall',
                                              'hypo_allsum', 'tandy_rsam', 'ssam', 'sleepy_tilt', 'ricky_lahar',
                                              'cab_hourly_counts', 'hypo_gold', 'hypo_brun', 'hypo_pepi'})
 

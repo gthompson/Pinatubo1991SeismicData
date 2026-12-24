@@ -1,0 +1,10 @@
+# Channels that are in the multiplexed WVA files but not in the DMX files (step 10, lib/wva_channels.py).
+# The DMX files were made from the WVA files with a list of stations to keep; these four names were not on it.
+# first_event/last_event: inclusive file IDs (YYMMDD + base-36 counter). action: add or omit. Any other extra name stops step 10.
+legacy_name,first_event,last_event,action,evidence
+PI2L,91062700,9109ZZZZ,add,"Low-gain PI2: follows PI2Z at 0.25-0.29 of its amplitude (median correlation 0.95) in the June and August files"
+PI2L,91100100,9110300W,omit,"Dead line: median range 15 counts, uncorrelated with PI2Z; only spikes and bursts that coincide with interference or overload on other channels"
+PI2L,9110300X,9111100G,add,"Live again from 9110300X: 0.36 of PI2Z, median correlation 0.75; name absent from the files after 9111100G"
+QVPZ,9111270O,9112050Z,add,"Working but noisy: earthquakes clear above the noise in a few files (91112804, 9112011F, 9111290D), below it in most. Station location not documented; probably Quezon City, where the system moved in November 1991"
+BOTZ,9105060S,9105070I,omit,"No ground motion: 84% of the power is above 25 Hz (peak 41 Hz), with steps and glitches"
+BORZ,9105070J,9105070N,omit,"No ground motion in its five files: flat, railed, or noise and spikes shared by all channels"

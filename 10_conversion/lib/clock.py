@@ -107,7 +107,7 @@ def apply_pick_clock(df: pd.DataFrame, config, stream: str) -> pd.DataFrame:
     out = df.copy()
     if stream == "pick_individual":
         out["_seq"] = out["event_id"].astype(str)
-    elif stream == "pick_monthly":
+    elif stream in ("pick_monthly", "pick_pvo1991"):
         out["_seq"] = (out["pha_file"].astype(str) + ":" +
                        out["raw_lineno"].astype(int).map("{:06d}".format))
     else:

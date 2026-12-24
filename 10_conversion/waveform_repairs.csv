@@ -1,0 +1,500 @@
+event,month,action,legacy_md5,new_md5,new_bytes,source,evidence
+91050608,199105,replace,460ba3dba0381caa9693d0329432d7ff,8664902b3f9c404aae388db8f1c3c8cc,46936,May91/wv/Stripped/91050608.DMX,new copy matches the WVA original; LEGACY copy does not
+9105070V,199105,replace,afe7ee920aa5636491ea234b414e03f5,07aa483b6aab43e29a3f00a7445f6516,74748,May91/wv/Stripped/9105070V.DMX,new copy matches the WVA original; LEGACY copy does not
+9105130L,199105,replace,84baf91e3fd012c9120aa9a62611d51d,1d929911a5b1f157717c33823512f661,108704,May91/wv/Stripped/9105130L.DMX,new copy matches the WVA original; LEGACY copy does not
+9105140B,199105,replace,fdf7bd2228b38fcb4274c19d4b925d03,b9345bfbca5ecabaa1a05292eea72e3e,65696,May91/wv/Stripped/9105140B.DMX,new copy matches the WVA original; LEGACY copy does not
+9105150W,199105,replace,8ad75bde6a41c29b7fb81fc8fe0c5a6b,4cc70fdbd3efc8e65d6f7b05043c7ef1,108704,May91/wv/Stripped/9105150W.DMX,new copy matches the WVA original; LEGACY copy does not
+91051520,199105,replace,02ef021a2f3edac08534d7ab0f11edc6,73d4b48e85a8d8efea5649a3f35f1608,108704,May91/wv/Stripped/91051520.DMX,new copy matches the WVA original; LEGACY copy does not
+9105160H,199105,replace,ff8fdd7256d93584633fe02fe9ee23cb,240ce60ac07dd4cf95a09040247ee80a,108704,May91/wv/Stripped/9105160H.DMX,new copy matches the WVA original; LEGACY copy does not
+9105200E,199105,replace,1290a53752b631b9d7327a8ee91439cb,39c254ab8e99d7b204df3aa59699744e,84456,May91/wv/Stripped/9105200E.DMX,new copy matches the WVA original; LEGACY copy has no readable traces
+91052101,199105,replace,717d0304a8e4b7b0a557a0391885e426,69d4fc8f6099b2d97537868268ff450a,139752,May91/wv/Stripped/91052101.DMX,new copy matches the WVA original; LEGACY copy does not
+91052106,199105,replace,ba2056c2219802879ed12cb774cfb789,ce184029ef94ef61607cecd7a314122f,112104,May91/wv/Stripped/91052106.DMX,new copy matches the WVA original; LEGACY copy does not
+9105210Z,199105,replace,f495872cb85432b894f4753d0aa99cb3,0143a8fc0c2c02f52514d9547e91051a,139752,May91/wv/Stripped/9105210Z.DMX,new copy matches the WVA original; LEGACY copy does not
+9105230C,199105,replace,359ea575b9e68436ae57a2224f7ea2a3,4f579217b2aa06c35ec550fd3a74a2f2,130536,May91/wv/Stripped/9105230C.DMX,new copy matches the WVA original; LEGACY copy does not
+91052310,199105,replace,ca4c579b0db76b3ca39bd1e58ef28b5b,04dc206ffcf59cd7762606b12b22d6ee,139752,May91/wv/Stripped/91052310.DMX,new copy matches the WVA original; LEGACY copy does not
+9105232V,199105,replace,8503f7c804501ee26f96f21f7d33c7d4,f7b106d23d23a094a5504349255904f4,121320,May91/wv/Stripped/9105232V.DMX,new copy matches the WVA original; LEGACY copy does not
+91052402,199105,replace,6240af488a9c6725645f1b7ad67ec079,708d0b462dcea3f09f6d75221e0847cc,139752,May91/wv/Stripped/91052402.DMX,new copy matches the WVA original; LEGACY copy does not
+9105240V,199105,replace,a0656d3d1f8f54e10aadb9b8fc96879e,a0b8acebb4ee2781e6c0bdb22e1fb103,130536,May91/wv/Stripped/9105240V.DMX,new copy matches the WVA original; LEGACY copy does not
+9105250I,199105,replace,9e58437956315718c691a358791bb1ef,89f1e005bd8efe19bd1dcc010b3ab82f,139752,May91/wv/Stripped/9105250I.DMX,new copy matches the WVA original; LEGACY copy does not
+91052613,199105,replace,9e0c3f93161f3c8667d7c60f1bb58e1e,91a6978ef6039fa292c6ac56462ec0a2,139752,May91/wv/Stripped/91052613.DMX,new copy matches the WVA original; LEGACY copy does not
+91052614,199105,replace,3c8a2712e813b7b82985ed2ade2c5578,ab4f988dac307ee08381dfff1c56f926,75240,May91/wv/Stripped/91052614.DMX,new copy matches the WVA original; LEGACY copy does not
+91052701,199105,replace,07dd3a788204be5b1239b94ed9e83d04,b39dc776ac655d88944452938be2c92f,139752,May91/wv/Stripped/91052701.DMX,new copy matches the WVA original; LEGACY copy does not
+91052809,199105,replace,b5d3ac78de8100f66b18e5843d98f39b,86580ba95cefe9d7eef2eb7b09ddb35c,139752,May91/wv/Stripped/91052809.DMX,new copy matches the WVA original; LEGACY copy does not
+9105300S,199105,replace,c945e73d26d84a5a38df92e32dee39fd,f79bf3fa4c734c932ed6e9b51d36d053,84456,May91/wv/Stripped/9105300S.DMX,new copy matches the WVA original; LEGACY copy does not
+9105300T,199105,replace,7cf4bf710f566ad2f2cdf02ed38b2db5,b87b8c22b9d5e666540439ac3731fdd7,139752,May91/wv/Stripped/9105300T.DMX,new copy matches the WVA original; LEGACY copy does not
+91060101,199106,replace,de74bf45e08cab546481e4776b49bdc3,89263da9da7bac62877dfe8d87d02f33,84456,June91/wv/Stripped/91060101.DMX,new copy matches the WVA original; LEGACY copy has no readable traces
+9106010B,199106,replace,585251a4bec2db1a18ab438d2d773d8e,b48e6ce148e5c5efd3a7f7d17542d293,121320,June91/wv/Stripped/9106010B.DMX,new copy matches the WVA original; LEGACY copy does not
+9106020D,199106,replace,96bff2571dbc82d94dfce5fd9927bf49,af3094a479db5a9ad303eaac4da60056,84456,June91/wv/Stripped/9106020D.DMX,new copy matches the WVA original; LEGACY copy does not
+9106020K,199106,replace,fb85900c3ebdd9ec0aa57686af5d0a6f,837e68d655b11622f5b68a93061b4a1a,84456,June91/wv/Stripped/9106020K.DMX,new copy matches the WVA original; LEGACY copy does not
+9106021S,199106,replace,fa613fa1643c5a814ee963126a20e773,330db594355d56c1e8c401dd7979966e,84456,June91/wv/Stripped/9106021S.DMX,new copy matches the WVA original; LEGACY copy does not
+9106040D,199106,replace,8359d9afaca1cf33af48180c5cc989ac,8f60ad9b7d073b594ea3dd86c175761d,84456,June91/wv/Stripped/9106040D.DMX,new copy matches the WVA original; LEGACY copy does not
+91060505,199106,replace,1a9da64bace5526deaa1ca8f7a35bcbf,dcc5e11be84a72a32ac369d9da77632b,139752,June91/wv/Stripped/91060505.DMX,new copy matches the WVA original; LEGACY copy does not
+9106050J,199106,replace,5cd92022d95a2a683ddb191b69abd12b,1d5f6aa48e4c9319f40fb85413fe1f32,84456,June91/wv/Stripped/9106050J.DMX,new copy matches the WVA original; LEGACY copy does not
+9106051A,199106,replace,aff996b85afb2697cc619e9181a5825f,bf427e10a5d0a98364e1752e6f7ac367,84456,June91/wv/Stripped/9106051A.DMX,new copy matches the WVA original; LEGACY copy does not
+9106051M,199106,replace,519b47100538da411d9e4ccb07129c62,f58657565d60e0db9e4d614306b0c4e5,84456,June91/wv/Stripped/9106051M.DMX,new copy matches the WVA original; LEGACY copy does not
+9106051W,199106,replace,b35991c9a149e2a6f1a29efa662753e7,85470872f0304967da48266aafc77ed1,139752,June91/wv/Stripped/9106051W.DMX,new copy matches the WVA original; LEGACY copy does not
+9106060E,199106,replace,36e8b0c85aca6166c22069450ffcf6de,426bf13731ae9fe0ec1292642ec45079,84456,June91/wv/Stripped/9106060E.DMX,new copy matches the WVA original; LEGACY copy does not
+9106060P,199106,replace,5e088ae18daddba1dee25ba12334ce28,566a41ebd3b63655ddc2f6c712ca3056,84456,June91/wv/Stripped/9106060P.DMX,new copy matches the WVA original; LEGACY copy does not
+9106063L,199106,replace,72e034fd447ba624c33ba897f5b94847,a537e7b30301d0e990c9c5e60c687ad3,84456,June91/wv/Stripped/9106063L.DMX,new copy matches the WVA original; LEGACY copy does not
+9106063Y,199106,replace,308ea60620a33d5b249080d6b911a4c4,47dab8db2644579a4ba0dc468a9c3474,139752,June91/wv/Stripped/9106063Y.DMX,new copy matches the WVA original; LEGACY copy does not
+91060647,199106,replace,c8fb652188e8e0d8b6495a267a8a374a,3e460fa8c68c498979c78c18c1a56766,139752,June91/wv/Stripped/91060647.DMX,new copy matches the WVA original; LEGACY copy does not
+9106064C,199106,replace,0621929355241e0331a1209d48af4b35,a9f3180e3d10f277b861bb923945e846,130536,June91/wv/Stripped/9106064C.DMX,new copy matches the WVA original; LEGACY copy does not
+9106064Q,199106,replace,ed710b7533d9f49c3ce2ad34b1017b08,44cfdc1a6acb7383c08db5b149a2da88,139752,June91/wv/Stripped/9106064Q.DMX,new copy matches the WVA original; LEGACY copy does not
+9106065L,199106,replace,221c54cababbaeeb37558f5e4e173e04,69d1714d249b31772ffc05fd8d50342f,139752,June91/wv/Stripped/9106065L.DMX,new copy matches the WVA original; LEGACY copy does not
+9106070Y,199106,replace,e71151a1882ed199ecaa01cb66402303,06fb6830a714b39847f931edec30e773,139752,June91/wv/Stripped/9106070Y.DMX,new copy matches the WVA original; LEGACY copy does not
+9106073J,199106,replace,04a0ada683e956ab902020f044c08336,99a0c1e9933377cf155091a34bce02aa,139752,June91/wv/Stripped/9106073J.DMX,new copy matches the WVA original; LEGACY copy does not
+9106080L,199106,replace,16a58e3183f75098ed894b5e96c0242a,0edec914aeaa8a7fe1719aacab325ec3,130536,June91/wv/Stripped/9106080L.DMX,new copy matches the WVA original; LEGACY copy does not
+9106090S,199106,replace,93ffe2c8e2a7cb2f5f60b7d2e3f3de07,2c3e82aff64871eaaafc08f39d1c3105,139752,June91/wv/Stripped/9106090S.DMX,new copy matches the WVA original; LEGACY copy does not
+9106090Y,199106,replace,a7b8c5381510f132fe556b9f09d868ba,681477014f1b5d0d6b7f702350393805,139752,June91/wv/Stripped/9106090Y.DMX,new copy matches the WVA original; LEGACY copy does not
+9106091H,199106,replace,f4f52ec58e7f3429162dac3c22060f38,b965e1f1bdd939599392d8993f62f81f,139752,June91/wv/Stripped/9106091H.DMX,new copy matches the WVA original; LEGACY copy does not
+91061104,199106,replace,134652a19e1fb763eaa94c2240ac9ea7,8d300cca9b330e76a70458f9241bd060,139752,June91/wv/Stripped/91061104.DMX,new copy matches the WVA original; LEGACY copy does not
+91061201,199106,replace,25de8288585a9ef597662ebaa40de85c,3e74dba94c3db37d4879e604fcdc65d2,139752,June91/wv/Stripped/91061201.DMX,new copy matches the WVA original; LEGACY copy does not
+9106120E,199106,replace,7fa9ae08b675c20ea715084aefd5ca58,692e0144d4c815467421a576e3dc1ced,139752,June91/wv/Stripped/9106120E.DMX,new copy matches the WVA original; LEGACY copy does not
+9106123T,199106,replace,338c2ace30e669862649e4e8b49c5f6c,3e499fbe808e111e01ed7d81fee0004c,93672,June91/wv/Stripped/9106123T.DMX,new copy matches the WVA original; LEGACY copy does not
+9106130O,199106,replace,a96dd9656e061e50094639c779c42b0d,877ccd7eeb724e7bb25b836b9de48550,93672,June91/wv/Stripped/9106130O.DMX,new copy matches the WVA original; LEGACY copy does not
+9106130Q,199106,replace,35c1d0bb9ebd9f45b71ef8ad669ec23b,a9e83b17f565d3d0d4ffdba3e49d417f,139752,June91/wv/Stripped/9106130Q.DMX,new copy matches the WVA original; LEGACY copy does not
+9106130U,199106,replace,c186879a66f9b6c7658018198879e2e8,2a4ffe8215d31d718e6a00b7938daa85,102888,June91/wv/Stripped/9106130U.DMX,new copy matches the WVA original; LEGACY copy does not
+9106131F,199106,replace,30b149fc59671373bf091a35ed6d688f,f4967e91912c664e1bbe2d7f893c4b21,130536,June91/wv/Stripped/9106131F.DMX,new copy matches the WVA original; LEGACY copy does not
+91061342,199106,replace,c0ca6d13b05056500e07dbc238af591d,ede9aa38471ffed3e134599791122dee,130536,June91/wv/Stripped/91061342.DMX,new copy matches the WVA original; LEGACY copy does not
+9106135S,199106,replace,5476bcce12bef657e2cf5d485e274afd,d9d24fb3a21f2a43e9c2cc4ac2db42f7,84456,June91/wv/Stripped/9106135S.DMX,new copy matches the WVA original; LEGACY copy does not
+9106136B,199106,replace,392b19f1a4259b93ae946481fa6bfc80,9dd9a8e4c8e7127b6e33247901f64ed3,139752,June91/wv/Stripped/9106136B.DMX,new copy matches the WVA original; LEGACY copy lacks channels
+9106137Z,199106,replace,a582c50e8bc0f88c5c19d1f12a2f1c01,76da6c6104eb36964abf7b3c89d3d9a2,139752,June91/wv/Stripped/9106137Z.DMX,new copy matches the WVA original; LEGACY copy does not
+9106138L,199106,replace,01e3867e3409c34f01700ee2dc3b2379,95209c40594c0898c9ef2f48b45e9d4c,139752,June91/wv/Stripped/9106138L.DMX,new copy matches the WVA original; LEGACY copy does not
+9106139C,199106,replace,a9386128873fab14419d08e48f271e07,b81f3f800c68d0ff0af53fb9392d2bfd,139752,June91/wv/Stripped/9106139C.DMX,new copy matches the WVA original; LEGACY copy does not
+910613C3,199106,replace,034bc6b50df97395d8d9f79d5050cd16,ab2add5e6336c0b6514d152017c27bf8,130536,June91/wv/Stripped/910613C3.DMX,new copy matches the WVA original; LEGACY copy does not
+910613C4,199106,replace,f30d364c6a703d6c05bfd755d5978cf0,ea53cc85714d9928c7baa9b0aa6aa86f,139752,June91/wv/Stripped/910613C4.DMX,new copy matches the WVA original; LEGACY copy does not
+9106200O,199106,replace,133cea3c85ad60f750b061ed9925bd0d,6779022e9f4517994192011117a694ec,268776,June91/wv/Stripped/9106200O.DMX,new copy matches the WVA original; LEGACY copy does not
+91062110,199106,replace,b3ad227d1b77a990dffd18caea617534,262a552d6ecf72970ab04ea2190d9350,84456,June91/wv/Stripped/91062110.DMX,new copy matches the WVA original; LEGACY copy does not
+9106270Z,199106,replace,be4299736a7c8ab1758dc167596760fc,0e2ac1507d97f1a9d7b2559398187419,72536,June91/wv/Stripped/9106270Z.DMX,new copy matches the WVA original; LEGACY copy does not
+91062712,199106,replace,679ca2829915a3ed15eded8844d3b9dd,95a2aa1395fbadb342d802c9cbb97ed2,46936,June91/wv/Stripped/91062712.DMX,new copy matches the WVA original; LEGACY copy has no readable traces
+9106273I,199106,replace,c7dfb1a5af0c8c69fc5005e3ebaee000,8f65af40a61b6682db5aaace139c7019,52056,June91/wv/Stripped/9106273I.DMX,new copy matches the WVA original; LEGACY copy does not
+9106273J,199106,replace,847c6a75472f4d2670f2c14afcae4b84,ade45b141ecba0b1041792cfcf6ed0a8,77656,June91/wv/Stripped/9106273J.DMX,new copy matches the WVA original; LEGACY copy does not
+9106274D,199106,replace,97ffaea97f1af7ccdc4d3e29fdc7a0e6,ea8333dbfbf5ae6a2f69144c8136c9a8,41816,June91/wv/Stripped/9106274D.DMX,new copy matches the WVA original; LEGACY copy does not
+9106281R,199106,replace,9cec6717b28ffb4175d7319de80a3ffc,3573aff340587a88078ac9a3dd19642e,72536,June91/wv/Stripped/9106281R.DMX,new copy matches the WVA original; LEGACY copy does not
+9106293N,199106,replace,3fdc7c090702bb82ec58175c7830512f,db1ec930c3fcbc1a5b1b4828ab3a50ea,56316,June91/wv/Stripped/9106293N.DMX,new copy matches the WVA original; LEGACY copy does not
+91062944,199106,replace,877b4894c34cfd6da3d59fd0d43f5b0f,f2d8614cb303fd633e3a0dc47b128778,93180,June91/wv/Stripped/91062944.DMX,new copy matches the WVA original; LEGACY copy does not
+91063004,199106,replace,f1e2e6a71a4a3b5d5bea2c898d95ce36,e143917d6530f46a766953d4ce865a4e,93180,June91/wv/Stripped/91063004.DMX,new copy matches the WVA original; LEGACY copy does not
+9106300B,199106,replace,a914279c09fc939e3b7a4cb6776af238,31ba43eb15a221470ae3ffb471393d98,93180,June91/wv/Stripped/9106300B.DMX,new copy matches the WVA original; LEGACY copy does not
+9106300V,199106,replace,e8fe31e0362cd5264f2b39a77604a5ee,2d56452382bdeae2b9de7e2a15570966,87036,June91/wv/Stripped/9106300V.DMX,new copy matches the WVA original; LEGACY copy does not
+9106300Y,199106,replace,c4ed01d90a0e6b62f0748c94fcb20282,bf127a117443701c4c1d238eecc4cd41,74748,June91/wv/Stripped/9106300Y.DMX,new copy matches the WVA original; LEGACY copy does not
+91063036,199106,replace,9e13cda45ce7304322d40d77ff447984,ecd12775871bfa9f138941c6bcd9ae07,93180,June91/wv/Stripped/91063036.DMX,new copy matches the WVA original; LEGACY copy does not
+9106303Q,199106,replace,4106f81eef940845643753bfc4571372,47707feefcd0731e969cb13aa1255f4e,93180,June91/wv/Stripped/9106303Q.DMX,new copy matches the WVA original; LEGACY copy does not
+91070100,199107,replace,6652fbfb7103d1dd36ec55104af48263,eef009fe415ec53873d5bbee1a7ad17f,87036,July91/wv/Stripped/91070100.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107012N,199107,replace,8d47ce14846e3a7d62a43fd693f2e1b0,cf1afcd427d2b082d51a37771b7e27a0,93180,July91/wv/Stripped/9107012N.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070132,199107,replace,e35d3f0ceb38d385f5c4fbc0345e8553,b1cbe714fd31dc4b06abb3c1aabe7b1b,62460,July91/wv/Stripped/91070132.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107014T,199107,replace,954482a448ee0dc94ba4f90e2add6162,f577a51c6a407cf571ed255708965b01,80892,July91/wv/Stripped/9107014T.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070154,199107,replace,de96ce7d15630fa976277a12336516a6,1935c36f27886a0ac951190448c22976,87036,July91/wv/Stripped/91070154.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107015C,199107,replace,ad69a98b56b4b34e1cf5d68552625055,128670f78ac0b67750502aad31e99252,93180,July91/wv/Stripped/9107015C.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070238,199107,replace,e7bc0373c5599f9d84ddd44e08064159,fc08713b13c1e7d9b35ae34e1c5972e8,101536,July91/wv/Stripped/91070238.DMX,no WVA to compare; LEGACY copy has no readable traces
+9107023J,199107,replace,8de2dbc9f23a39ccf40ca2331531c3c3,034f7e14273d62577cb62a9fab1f4b8c,101536,July91/wv/Stripped/9107023J.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107023P,199107,replace,8d08c1f92bccc9beccf7545c4b3c7902,11cb9e3fcd60e8ef5454805fe6244a12,108704,July91/wv/Stripped/9107023P.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070258,199107,replace,082f170442188325293a72618d903c2e,8ab24391c6159a9e24339a215c1417e0,108704,July91/wv/Stripped/91070258.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107025I,199107,replace,bb9d64c2ded0322a6f3537bc0a8976ce,0b51a7a51ad252becf49e451ac263b48,108704,July91/wv/Stripped/9107025I.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107025O,199107,replace,d1226528d784f492100a26953d9824e8,5b0011a114d5a31f9302a9b484212750,65696,July91/wv/Stripped/9107025O.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107033C,199107,replace,465d7a10cc736c866e9ea23c08d6ed22,6d59eecd0949a854f9f90d02761a4094,124228,July91/wv/Stripped/9107033C.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107033J,199107,replace,d3b621e20d372efa638aa9ddb56b10f5,df16081c50e293fe604f28c37b4f2286,99652,July91/wv/Stripped/9107033J.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107033L,199107,replace,97e88e4ac2b7cbcb22565df587de09fe,20d5206bb42c6a25af0cb09f83ffb707,124228,July91/wv/Stripped/9107033L.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107034K,199107,replace,772fa9b5bacd3e5dbdd892a0cfc76537,1cfbc994327e8c602c99a7e760dd048f,116036,July91/wv/Stripped/9107034K.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070360,199107,replace,21a9ff76338abbcd2b99f514f01fd963,1ee2397df0fc4c9b788731fe65b23a15,124228,July91/wv/Stripped/91070360.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107036D,199107,replace,8c87442c8cc8871412258048f9c2bcd0,2fdf49d6225578bf3e4b69a6d08fbbd0,124228,July91/wv/Stripped/9107036D.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107037H,199107,replace,cde3f889732d4dad4f0ec56d6642b2b4,e2e55f548a9260552a85826ac7a71a8e,116036,July91/wv/Stripped/9107037H.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107038F,199107,replace,bed02ff61124e4596f00fe541a71295d,2020089a094430b4eede79938da304ed,124228,July91/wv/Stripped/9107038F.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107038J,199107,replace,ee8ba7ffd775cc2c26b517b8c2df8673,06a6286af0cf0cb390e48b07f1e73890,124228,July91/wv/Stripped/9107038J.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107040B,199107,replace,46a10eaa71ba2f12599cc3e770b00e8a,6aef7b1b68c5d087988c23574907bb7d,124228,July91/wv/Stripped/9107040B.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107040F,199107,replace,0762ab7a2575652059b3994d61e78a03,bd4abdef95af9630672624ad1a00790d,124228,July91/wv/Stripped/9107040F.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070420,199107,replace,64abfa97d4e6828740b202bbfa00bc2e,7be71b1891287ff31f3c1e2073f227f7,124228,July91/wv/Stripped/91070420.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107042A,199107,replace,fd10197cbf945350b34df6a30d68c016,675bb1fde13132cbfdf3a78d2bb4d233,124228,July91/wv/Stripped/9107042A.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107042F,199107,replace,d4b5078540c414ea5e64773cd02a7da3,daeaff935dda8c7deb314048f735f4e2,124228,July91/wv/Stripped/9107042F.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107043F,199107,replace,979a1beb4d0e612d995eb28d60451453,e7f2e672f20507d3df6faa5da3e95e05,124228,July91/wv/Stripped/9107043F.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107043I,199107,replace,9b41cee7de9d3140742ab9b4385661df,211d4ddb71c6fd2cbc4a8544ab59281d,116036,July91/wv/Stripped/9107043I.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107043N,199107,replace,f6f5336b4cdd42e20686ddc50cd05dd8,3f8df64944346c2def6b473374c4733e,124228,July91/wv/Stripped/9107043N.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070445,199107,replace,ba946e248914a67ba397646e33b8a7e7,800b542a261513d024559584b15cfcce,124228,July91/wv/Stripped/91070445.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070450,199107,replace,39327b52d4932640beab7e7730eafa41,71926b82f98b6591e59f548750fccd4a,124228,July91/wv/Stripped/91070450.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070501,199107,replace,94489103cda71c9dad6056d769c336d6,053a4fc7d2613d7f4986c9d4d4640900,124228,July91/wv/Stripped/91070501.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107050H,199107,replace,1092e9b0309be21b1d287d9d7f467f2b,f11fc6cdcfd88a4197a5e5306383bbda,116036,July91/wv/Stripped/9107050H.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107051J,199107,replace,57fa0794135c5c1c7a9009979ac1881d,503c870a11bf52800c37794c9cb9a299,124228,July91/wv/Stripped/9107051J.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107051T,199107,replace,f59ada507e9e9742c1cfe56f8b2766dd,d2264bafffebe85a4a9768016ff5f801,124228,July91/wv/Stripped/9107051T.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070530,199107,replace,2e8d0c1b736ab5b8d9d65ede8a9f5869,3a7a23f063cbd63f91d288629f76ba9b,116036,July91/wv/Stripped/91070530.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070532,199107,replace,57fb476c8b77d134255baef50d4abceb,4a3e2f75da8925a4f54b53dab599ff5f,116036,July91/wv/Stripped/91070532.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070533,199107,replace,1adacaddba07f815ef954528cdcaaa26,e60fdaa25f55429ec28c790babfe8517,83268,July91/wv/Stripped/91070533.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107055P,199107,replace,cf6611fa93734ab18a67fb6121014cc1,4e774e85c11644173fa3c08c8b6782da,124228,July91/wv/Stripped/9107055P.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107055X,199107,replace,3588183c08bce3d3190c894c1df0b9bf,1cb5e00280865c392ba79da2dfe43cd5,116036,July91/wv/Stripped/9107055X.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107056B,199107,replace,954bede95ee870af6292b5301b8672bf,8afdb980b63128fcef8fab6093754601,124228,July91/wv/Stripped/9107056B.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107056W,199107,replace,a94d4343c53f749d64c1a51b9fbbe7ef,4ce44444f0ad746fe4919875164d1b7a,124228,July91/wv/Stripped/9107056W.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070605,199107,replace,1972dcb77b5b3886dce82dbb92218f66,72dbe9fb6b7fcf901b2237f0bffcdb32,124228,July91/wv/Stripped/91070605.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070606,199107,replace,2fca6a073e1293c8cd5f2ef3195133f7,712550fa102b366f4847fccaa5db6ccc,124228,July91/wv/Stripped/91070606.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107061E,199107,replace,a1ad644fbc7cf98cf0a588d49c87499b,526a76b1c261403d24923e5d9beba65b,75076,July91/wv/Stripped/9107061E.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070627,199107,replace,4bb654c7c0127c9d6586f947e13ee9d5,cd5417bf1e2f232e7e888a76748280b6,83268,July91/wv/Stripped/91070627.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107062U,199107,replace,317dca365c006774e6c9ac78e6b0278c,fee64db0b620ebddde30405905e5ab77,124228,July91/wv/Stripped/9107062U.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107062W,199107,replace,1a11509e7f17a3b701b4bf216d72a0fe,6b34364db0333b53b7157a18e4d14997,124228,July91/wv/Stripped/9107062W.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070636,199107,replace,5b84b28301bf494ff874338a780223d8,f6c7c7fbb12a6986d15ad4f01731dcb9,124228,July91/wv/Stripped/91070636.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107064W,199107,replace,ba18a46a1cefd849350facff76ce74fd,13308c57ed74509ce85a31c6411ff532,124228,July91/wv/Stripped/9107064W.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070657,199107,replace,a4610a1c4d9c15af2a626d41995fb976,bef5fc418cbaf413176f3eda703db20f,124228,July91/wv/Stripped/91070657.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070658,199107,replace,feceef3889196c2e652b418aabcf22e5,26ffde3408c0af15844832a70ca17095,124228,July91/wv/Stripped/91070658.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107065E,199107,replace,3f1374f3db756c6d847f5291a04d11a9,500f57ef875b7a716b3ee911bc7d6ed5,124228,July91/wv/Stripped/9107065E.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107065Q,199107,replace,7719e35fd7d3b21d871eba6b0c7bfa96,596efaf13de75f54b599dbad35f51148,124228,July91/wv/Stripped/9107065Q.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107066M,199107,replace,7aee107f0e675287382e6b1e57d6ea6a,5840f5a5515c1dace7a8ed680f0e4e3a,124228,July91/wv/Stripped/9107066M.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107066Q,199107,replace,1033030e96d7f19feb55c42121173a0c,2751c844a909342afbbdfc356bda46fc,116036,July91/wv/Stripped/9107066Q.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070703,199107,replace,bea27165b7a04ce4b9c603ef170b2a05,9e2d90223b959a62eca6a6b19cf85e4d,116036,July91/wv/Stripped/91070703.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070710,199107,replace,67e8d1f9a3b6ad01aab91a6e9f7e8aea,a0792902e5b5b11bfd20b8714d82d0f0,124228,July91/wv/Stripped/91070710.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107072Z,199107,replace,3484fbc1f03e84b14e62eb4298b37644,31350c30fd55fae2f68405a314ca3218,107844,July91/wv/Stripped/9107072Z.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107075K,199107,replace,992a8569dc71855a508a30b2ea58ab9b,d72069cddf1ccca719a208297491d90e,124228,July91/wv/Stripped/9107075K.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107076A,199107,replace,c810de81f5fb5f2aa61f423d461ac37a,953e33ab5402dbb32de81d214880c360,124228,July91/wv/Stripped/9107076A.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107076C,199107,replace,17b2fed50d6f2c48424e32495e662181,fea9305b2e3e5633cc7aba297dc83a39,124228,July91/wv/Stripped/9107076C.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107080K,199107,replace,10246c80dde4e7f64a16f71aaea78e54,19034c6ece62c19f9683f25642c815ad,116036,July91/wv/Stripped/9107080K.DMX,no WVA to compare; LEGACY copy lacks channels
+91070823,199107,replace,4134bbfa5759340bd67a6c7c97ba6f7c,40c6dbf2dc9bbc75ba450754697e4594,116036,July91/wv/Stripped/91070823.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107091M,199107,replace,eb256c5086ca79c019eb25522dd33de8,cd552f010d01c5f8a5c228c0ee51afc5,124228,July91/wv/Stripped/9107091M.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107092B,199107,replace,39016b8912d70cc1d6beb869ff00563b,3f233e6e35d1be7f5ac9d3bf7314504c,124228,July91/wv/Stripped/9107092B.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107092Q,199107,replace,1c6a9b18d9ddc4e456a30ce2021f5eb6,40b1c166367b451a345939e39f6df858,124228,July91/wv/Stripped/9107092Q.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91070935,199107,replace,00fead5c651e86617fa3b40dcedf9b73,793db4a28aad229b5f6527f163523ec5,116036,July91/wv/Stripped/91070935.DMX,no WVA to compare; LEGACY copy lacks channels
+9107094E,199107,replace,0828297d8240fb2f48d91c4164ca7134,55d9998b9beb9cc25e50558a2da8e4d7,116036,July91/wv/Stripped/9107094E.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071003,199107,replace,54918b4301d180ff6ffbf4231070dc8c,91df48671e56960c13da4cecc290e247,116036,July91/wv/Stripped/91071003.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107101U,199107,replace,dea2ad83a8fcf62ec426b1ee98dee7ea,7226764b70f23f358adf7411094a7544,124228,July91/wv/Stripped/9107101U.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071105,199107,replace,8686928241c1829d896ec547be2a780e,53aae5e5f2882fcaa9deeb065ea4c86d,124228,July91/wv/Stripped/91071105.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107111J,199107,replace,ee9a9f404ef2a1c49029a3fe721ee022,557269e6ffce33516ac58880e0f79c2e,75076,July91/wv/Stripped/9107111J.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107111O,199107,replace,c32ea90a09fd0bf00549c49c253e62e0,d1bb88e082f9a753142dc8c6819a472e,124228,July91/wv/Stripped/9107111O.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071129,199107,replace,4b26ec86649540757c06833ff9831fbe,104a63653eaf57227626f9969c87af9d,124228,July91/wv/Stripped/91071129.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071159,199107,replace,49788ba4686dd1a76ec5abe8e9c1fc3e,eb6938c4535b24703de8debd35b62c62,116036,July91/wv/Stripped/91071159.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071168,199107,replace,e112145d013f6289eaf8714657513142,bb20308bade7b4e787546ed1361976c7,83268,July91/wv/Stripped/91071168.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107116U,199107,replace,4c429263dc393588db3ff7bde69511f6,93436b945abce8647b5535b5b3661e40,116036,July91/wv/Stripped/9107116U.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107116X,199107,replace,7415e879c78164411fc87b578a8cbd65,f0073c6f8a5ca1fd29b59d0749abdfdd,91460,July91/wv/Stripped/9107116X.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107120S,199107,replace,915f883de71cddd6ea6783660c24455d,4b3bc06506385359ecf66bb8b620c4d3,124228,July91/wv/Stripped/9107120S.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071211,199107,replace,dc12b4af8f407a3f1453d9d771416333,8b090b25a564a6c8f8527fa4ff79c3c2,124228,July91/wv/Stripped/91071211.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107121I,199107,replace,9b555a9f0094a4549fd322319ff681fd,46f967eed496e0ddfefcc07ffdec86b3,124228,July91/wv/Stripped/9107121I.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107121R,199107,replace,decd8c04753f8c2e75cddc4c6af07a42,cc4ac3214c9345bb815eb1124eeee818,124228,July91/wv/Stripped/9107121R.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107125M,199107,replace,efcb208638b7cba1e20496824a16bd9a,5f2b8203387fd107e8e1e83f4d3c879b,124228,July91/wv/Stripped/9107125M.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071307,199107,replace,5ea6d2d0bb892aae9eb8d93ad207e84d,aa8e13fbd2343c003e795140347a3311,124228,July91/wv/Stripped/91071307.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071312,199107,replace,9d2f11387f723e64ca41609bbf87921b,626ba8637d80704b14d46cfb268095e5,116036,July91/wv/Stripped/91071312.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107133V,199107,replace,a782cbae89c5b1aa650e768a43ce8cce,6851d2a86b0477e1aa69dac431e1d126,124228,July91/wv/Stripped/9107133V.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107133X,199107,replace,829c5fff737cd2ea6c6f0c48765e9c6b,096ea58af726c17be194a4cbf5721fbf,124228,July91/wv/Stripped/9107133X.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071340,199107,replace,d8a176038fff3e2f0e20c55c52c7fde2,86f049d08f72d1e95138d60b2548c2c7,124228,July91/wv/Stripped/91071340.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071411,199107,replace,f2883c0ab4d565fe6db03684118d53a8,65012cded0718b64915385b1bfffb9e0,124228,July91/wv/Stripped/91071411.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107144L,199107,replace,7bc014cd9daab34f6ef0d4f3e122cb18,2748897e0b84b4381a11a3bbba6708ea,75076,July91/wv/Stripped/9107144L.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107144M,199107,replace,0adad7fc9231edac2485ae23c7ffcc7a,8380d9c55bd7554ee145d0c8a97e73b2,124228,July91/wv/Stripped/9107144M.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107145H,199107,replace,d7ca9f1fd564d34ce99268b6f3fa94ed,e9798d70de3caf4978507f58772b7e55,116036,July91/wv/Stripped/9107145H.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107146E,199107,replace,3555f6f16c6386e64372911f464dff69,52280049ea56e03e5cf0906c94dd44e9,75076,July91/wv/Stripped/9107146E.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107146Y,199107,replace,2e37827226438e02a4b50da77330c6c6,d6da06e216a99bf906be88aca832edff,124228,July91/wv/Stripped/9107146Y.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107151I,199107,replace,9149502fea02275c69750b71530f81f9,c7868a792c3e9a2530217aa0fe0c6347,124228,July91/wv/Stripped/9107151I.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071542,199107,replace,b2d4b486ba0a2a2dfa49ca612abdcfb9,76ecc12cd4f3054bab3e873174a31331,124228,July91/wv/Stripped/91071542.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107154V,199107,replace,76864fc6035746367592bf80a1344c2d,04d844af899e6c275d275de9a69b5b12,124228,July91/wv/Stripped/9107154V.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071554,199107,replace,708234bdaaef28a2ebbcc09701df79f9,a83e6ed70d4cad38275381783000f9e1,124228,July91/wv/Stripped/91071554.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071555,199107,replace,d966c8a75f520418bea9104c7cbdf01c,cd40b04ead2806b048033fdc9beaa7ed,124228,July91/wv/Stripped/91071555.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071556,199107,replace,63c70eda4018eccfa3fd53ddf1aec012,323da123f09967e5f5b8cdf49f73bad4,124228,July91/wv/Stripped/91071556.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107156B,199107,replace,2429535b39dbb92b633654c35bdf0a67,af69741696f899ccd4bd0a63679057ad,116036,July91/wv/Stripped/9107156B.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071614,199107,replace,9142f197d51cba496a728262ac0072e7,3ada575d9b07ce729f26628ff449b352,116036,July91/wv/Stripped/91071614.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107161E,199107,replace,513c2b37c0146bcb2312ac0ef61035e7,c1468d36cff75606c31abc8256f8ebd2,124228,July91/wv/Stripped/9107161E.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071626,199107,replace,5747f052ecac882a78976eaba6e0696f,43493dad2b016f25ef1833f661a22e41,124228,July91/wv/Stripped/91071626.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107163R,199107,replace,84344b2d4b0b1e0c766cff737de676dc,eedb62c4905477aeeb93165f40a94e30,75076,July91/wv/Stripped/9107163R.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107164G,199107,replace,16f6239c26f22a47e7c76119825c12f9,f0e10714340505567262e228a739fe8e,116036,July91/wv/Stripped/9107164G.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107171V,199107,replace,efaec4a2687ef7194cb5160d6be3efe6,4d1cb758a146994f2473dc153007f8f7,75076,July91/wv/Stripped/9107171V.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107172T,199107,replace,1db94dcbd65dd99f2f83030e47eacc5d,bd7c7e388e24c52cfdd2a5ce5282520c,124228,July91/wv/Stripped/9107172T.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071801,199107,replace,2f13d0e9a2be8a80532da92ed794019c,caf347baa24bbd8974fba88fcda8357a,116036,July91/wv/Stripped/91071801.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071817,199107,replace,03d8a927f5743fe298898429af614cc0,88b27e309336bc99f2c0e7afe2950ee7,124228,July91/wv/Stripped/91071817.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107181J,199107,replace,eab8c87480701438a89d35eff42690b1,e50d8c56ac0cf2d781cc92610d36ea41,124228,July91/wv/Stripped/9107181J.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107181W,199107,replace,0b4634c4c6c78bffb1f83c5b0edb577f,35c7f42c327316f737083e8ec37acae9,75076,July91/wv/Stripped/9107181W.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071831,199107,replace,c78dff21c0414c0d30b5818e0dcf83af,9a0494681d243cb8cc64a086f517a622,116036,July91/wv/Stripped/91071831.DMX,no WVA to compare; LEGACY copy lacks channels
+9107183I,199107,replace,c1cb42a5f3a7b404c3e9d83eb8cc644d,f09943ffe702c1ae24c2a0744f992e23,124228,July91/wv/Stripped/9107183I.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91071918,199107,replace,867ebff7575d88e2f83b04f6a79477c7,9d9d8825d891e0a0dcde60082b8fec88,83268,July91/wv/Stripped/91071918.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107201L,199107,replace,5327f7f2e794fcf724cc5b56a5cf3ed4,e620d4061791caf50117103163d4f190,116036,July91/wv/Stripped/9107201L.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107203I,199107,replace,cf4c570b2839248a1c3b6dfaac832a34,0389989e78d944933be554c9ea39f965,124228,July91/wv/Stripped/9107203I.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107203J,199107,replace,ecc8353e63827fb7a873c1d7d692673d,44db9965d9c57387135755d7459147dc,116036,July91/wv/Stripped/9107203J.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91072100,199107,replace,1961fb87ebe69d510932cde4f562e0f8,51843e77b3aa475b37e0dcbadafac06f,124228,July91/wv/Stripped/91072100.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107211K,199107,replace,27c9049671460df40d9d51c0ce4e1238,70cf1b20f52b283363d7a26d8e1cfd24,116036,July91/wv/Stripped/9107211K.DMX,no WVA to compare; LEGACY copy lacks channels
+9107211L,199107,replace,ac98bc63ef0857b2d9213ed8fb99dd4a,aae49755e9edaec7dfb817936f578940,116036,July91/wv/Stripped/9107211L.DMX,no WVA to compare; LEGACY copy lacks channels
+9107211P,199107,replace,e38b22c930bab1e718f947f56d3ef1b9,276d2a89b4b6e512c6e4a4719ccc4b24,124228,July91/wv/Stripped/9107211P.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107212G,199107,replace,988114f93f9b0307e07bca8e225c16ad,de7c95c91b939522efa64f5f8b68a15f,124228,July91/wv/Stripped/9107212G.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107212U,199107,replace,68af5535a5fa19b93b5d0c0c85a69658,753dc2d8fb64eb78eb570867728dada0,124228,July91/wv/Stripped/9107212U.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107212V,199107,replace,19290f7eba95426969662319a2534d63,4d8902d8e7528ef1561224b5195716fa,124228,July91/wv/Stripped/9107212V.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91072133,199107,replace,29cd65c0b5b531a7584c4d849e11ff72,80fe91ab646b66361192cb56c8a1d27d,116036,July91/wv/Stripped/91072133.DMX,no WVA to compare; LEGACY copy lacks channels
+91072134,199107,replace,e2e12a5cfa8c095af11572de951140a2,9213ee071a5f80347fc808d6d51c9dcd,116036,July91/wv/Stripped/91072134.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91072135,199107,replace,e04e7ec541a43875ab2f7c43580e4436,c4598a2f0d88110e9509021141b7fb9c,116036,July91/wv/Stripped/91072135.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91072200,199107,replace,f706bff405ec3eb5dfa0fabfa46fd548,187fe546ffdf7153f9a1551f1a039479,75076,July91/wv/Stripped/91072200.DMX,no WVA to compare; LEGACY copy has no readable traces
+91072304,199107,replace,0e6769ba6cb629a8c56e11dcce2e7144,bede25bff6470a87eb57a5220d0bd756,99652,July91/wv/Stripped/91072304.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91072305,199107,replace,e50982e89f0e4eb336415bf41af03ec5,24ab74f20b8e4cd4a1e2b81f8252b793,75076,July91/wv/Stripped/91072305.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107230Q,199107,replace,7789634de5301306216f7f1c98432954,795745eba6cfb2188619f9d9c0068b2b,124228,July91/wv/Stripped/9107230Q.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107232D,199107,replace,323a436b76d65c6c3b94e4dca39d9c9b,9c3b799d7ae592b4cb740a06bc508717,91460,July91/wv/Stripped/9107232D.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91072335,199107,replace,45fa96963ea00123a4c15882e3a694cf,cc550e628bd8fb0536dd6c6b7337b1c8,116036,July91/wv/Stripped/91072335.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91072428,199107,replace,a96a4a2584cbec2490cd049503731d1c,c232a753bae052c5358ff77fb9458f14,124228,July91/wv/Stripped/91072428.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107250D,199107,replace,92ac026dad654deab4f593164d7a1634,97c9aad09b31b958e67933fd6f204cdf,206148,July91/wv/Stripped/9107250D.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91072619,199107,replace,a3b9564681db714dd591253aab020080,00d68cc63eb52af5f5ad2b22d0efacda,124228,July91/wv/Stripped/91072619.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107261F,199107,replace,8f724b2087f3a7026c433f6584c003b1,06e2ead7b8357af327ad11d54351e812,124228,July91/wv/Stripped/9107261F.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107262I,199107,replace,8b61cc1aa787b680ec621cbc63eddcdb,8b9a92efb8315989e6e282191529ddc9,124228,July91/wv/Stripped/9107262I.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91072649,199107,replace,6c3513fb513b01209ece90bf58a1e6e3,20bd060d6b3e347c806f53431e4e8139,124228,July91/wv/Stripped/91072649.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107271D,199107,replace,f1c8c20f163d0f8375d5fe2006c436c9,76328bdf633b9898aafd5e3e63b2833a,124228,July91/wv/Stripped/9107271D.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107271U,199107,replace,512a034fe787f3e3b36b31aa3f1d4526,4ead71d169e64e63a86f7b64066eef0b,124228,July91/wv/Stripped/9107271U.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107274R,199107,replace,a274c1f564b29dbbe46b353e8415a885,dabf2175d93c9797b221ac985e399383,116036,July91/wv/Stripped/9107274R.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91072821,199107,replace,74b3f30dce5164ccdb7464e1b0a05ffb,4692d529339533b25901048791339b42,99652,July91/wv/Stripped/91072821.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91072825,199107,replace,3368b863af6070758238d523d680e65f,86b7a6f667c7665929c56f0890ed8c68,75076,July91/wv/Stripped/91072825.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107282C,199107,replace,006b1c55907edfbf77b2ebe7fc987982,3db31353406882b5e336a47faf2720fd,116036,July91/wv/Stripped/9107282C.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107282D,199107,replace,281ae4e1bd308fc8a3109a2242d7a0a7,26c4377c440159f769c4f8993c6e9f31,116036,July91/wv/Stripped/9107282D.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91072847,199107,replace,19c387af9191d3e71ab43eaec792fb6c,0526f69aa764c8a3719fbe01d52980fc,116036,July91/wv/Stripped/91072847.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107284T,199107,replace,5f7d5acd45f12b4dc490d984e4d6c672,fe15148ed349629ff2b664c1bae3d056,116036,July91/wv/Stripped/9107284T.DMX,no WVA to compare; LEGACY copy lacks channels
+91072853,199107,replace,48c71bfcf598f174e651aaf36db21a67,e92b35115b4c4969a18399ebb4d6edff,116036,July91/wv/Stripped/91072853.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107285B,199107,replace,7f7c17093ad7fb07be33953922dc71be,d1da03a6068d911e38155325bd828896,75076,July91/wv/Stripped/9107285B.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107285C,199107,replace,32d619cec60e6445e926a421a77ade8e,4162d3c3496d251e6784f7297663db99,124228,July91/wv/Stripped/9107285C.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107285I,199107,replace,124d52837db45c4d30604215b09d7374,ba38320d877e57c9d0d13642bff0f68f,124228,July91/wv/Stripped/9107285I.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107285K,199107,replace,e667da3e3a6d6aac9e9e4b982efbc83e,9b32b1840a1e7ebdfb4c5831c268bb1d,91460,July91/wv/Stripped/9107285K.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107290N,199107,replace,6d2e738e5cd4358e661df3d755aa5e22,c2f9a799986529df088e00ed48ba572d,75076,July91/wv/Stripped/9107290N.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91072916,199107,replace,4bab952b0628e75be8acf47252449dc2,7598bcdd4a09a00cebd86ee4cf33a7e9,124228,July91/wv/Stripped/91072916.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107291X,199107,replace,d446c6117c01c4ab1da64f1159c38d04,1b53d676635f6c36593aa8033434b9dd,116036,July91/wv/Stripped/9107291X.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107293T,199107,replace,88685356e32f33d77eba2c6f6330e7d4,9f7729eee11fd9705aa25f49d4b909a6,116036,July91/wv/Stripped/9107293T.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107294T,199107,replace,0daec933b95bb42b92bd100a625cd293,9fdb1e75027c3b0120963ab8fffd89ab,124228,July91/wv/Stripped/9107294T.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91072965,199107,replace,d351ae2cd0b758ac9f67ae5e5dddaa4e,1a65873c6bc312ff381f7a4d8980ecbd,83268,July91/wv/Stripped/91072965.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107297L,199107,replace,1da308e4ec6cd9438072b5978236df4f,5b45e3d0cee8838feac28767551f4809,75076,July91/wv/Stripped/9107297L.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91073017,199107,replace,3ee77d04099ea8a023dd0318ecc5a36a,669fec6bb52c1a16571eaad9c7cbced3,124228,July91/wv/Stripped/91073017.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107301E,199107,replace,8c6239d120ba5c2dd096ad396ca5be8f,3deaf20a2e2687738d770593deb5d2fa,116036,July91/wv/Stripped/9107301E.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107301Z,199107,replace,cedf4c935ba44d91e58df2fa45147e0d,180921b100ffdc2c858ea62a73028358,124228,July91/wv/Stripped/9107301Z.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107302U,199107,replace,be346d8e5b52529a2247204e87506b97,c0f43f827586864b8fb8444025378a00,124228,July91/wv/Stripped/9107302U.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107303Z,199107,replace,adc8e14a3585aa2777be45707ef80214,92542f568f226a475f3d8847cd44697d,116036,July91/wv/Stripped/9107303Z.DMX,no WVA to compare; LEGACY copy lacks channels
+91073040,199107,replace,0f2699a703bc009c3fd86a60147b210b,2dd5b1a4b52f084eae146bf701883ec8,124228,July91/wv/Stripped/91073040.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91073041,199107,replace,85b24a8d8fcfc6fa55cc1cc5fb3b15fa,630210495f93c536a865736d10f314de,116036,July91/wv/Stripped/91073041.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91073048,199107,replace,4aabc0083abf034874877256ec16ba2a,ea0dd458472abd7d5da998533c72aaac,124228,July91/wv/Stripped/91073048.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107304Q,199107,replace,a454af2f183697c1c0dd88f6bd31419a,dac326d3703df446838bb360e0f2bd03,124228,July91/wv/Stripped/9107304Q.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107304W,199107,replace,7311614bd4cf96b45fe2bd8d6f15f5e3,80d6b3c3d7fc64ad576ca492b442de61,124228,July91/wv/Stripped/9107304W.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91073056,199107,replace,b8a98697df93090ca1ddb392e0f88a36,bf33f406e011251c5db2c814d68920fd,75076,July91/wv/Stripped/91073056.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107305Q,199107,replace,7a3b9f21bf617843638feb7365c4a464,9951c148c80b97cc71e6d339f09fd4e3,75076,July91/wv/Stripped/9107305Q.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107305Z,199107,replace,39328e7c54d9afe6178356fa739a8067,e4b587c8fed70719b1a39042dbeaf357,116036,July91/wv/Stripped/9107305Z.DMX,no WVA to compare; LEGACY copy lacks channels
+91073061,199107,replace,403d813858a53460335b75c5a54fe071,df0ba047a217978f7f13122933c7efad,116036,July91/wv/Stripped/91073061.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+91073104,199107,replace,2c9351a70decdc480e1f2c5f00cc65f3,e745f8e6e102b49e84ece213050d5a17,124228,July91/wv/Stripped/91073104.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107310A,199107,replace,3abd83170b4d3dfcb9e4dde17e2e1d8b,008bb50e004466359371313f5e45626c,124228,July91/wv/Stripped/9107310A.DMX,no WVA to compare; LEGACY copy has the inserted-word fault or other sample damage; new copy reads cleanly
+9107310C,199107,add,,88411735cd76c400269624cf1c64995e,124228,July91/wv/Stripped/9107310C.DMX,missing from LEGACY
+9107310D,199107,add,,a967f142b8dccfe3df3d86f88dda03ae,124228,July91/wv/Stripped/9107310D.DMX,missing from LEGACY
+9107310E,199107,add,,49336a6feb2efb0dfaa77d27e39bf2b5,124228,July91/wv/Stripped/9107310E.DMX,missing from LEGACY
+9107310F,199107,add,,8876b2d86f8584557bca720550c9318c,99652,July91/wv/Stripped/9107310F.DMX,missing from LEGACY
+9107310G,199107,add,,c1128eb1c62c89f40780bee15f900255,75076,July91/wv/Stripped/9107310G.DMX,missing from LEGACY
+9107310H,199107,add,,ab97213a027ae8816556aaa4ffaab98c,116036,July91/wv/Stripped/9107310H.DMX,missing from LEGACY
+9107310I,199107,add,,b45804f5e02d670397b0f33b84f751b5,75076,July91/wv/Stripped/9107310I.DMX,missing from LEGACY
+9107310J,199107,add,,ada45031de7811a9d011598c8c286e7a,83268,July91/wv/Stripped/9107310J.DMX,missing from LEGACY
+9107310K,199107,add,,a10ed29d771c45b8fa9036db6ad77037,124228,July91/wv/Stripped/9107310K.DMX,missing from LEGACY
+9107310L,199107,add,,f8e1ce4feafdbd2b4f520e7e5156c408,66884,July91/wv/Stripped/9107310L.DMX,missing from LEGACY
+9107310M,199107,add,,44ab42cbba797d0ea8628833b8df00c6,124228,July91/wv/Stripped/9107310M.DMX,missing from LEGACY
+9107310N,199107,add,,d51888b3aadd9cdaad891f7d19270bf9,75076,July91/wv/Stripped/9107310N.DMX,missing from LEGACY
+9107310O,199107,add,,067ff99fd4c05ff49e7218e7346f38f4,124228,July91/wv/Stripped/9107310O.DMX,missing from LEGACY
+9107310P,199107,add,,54ad5bfe127d3b8e34f070b939f8e15f,75076,July91/wv/Stripped/9107310P.DMX,missing from LEGACY
+9107310Q,199107,add,,52d5a1816dbdfbaa8c6b159f69df671d,124228,July91/wv/Stripped/9107310Q.DMX,missing from LEGACY
+9107310R,199107,add,,9bca7c176bb93e024838e183f3123dd6,116036,July91/wv/Stripped/9107310R.DMX,missing from LEGACY
+9107310S,199107,add,,b6e810804e4316d699ec455df7b66c2d,75076,July91/wv/Stripped/9107310S.DMX,missing from LEGACY
+9107310T,199107,add,,e2d8431ea273c7c1e94f89b884210df8,124228,July91/wv/Stripped/9107310T.DMX,missing from LEGACY
+9107310U,199107,add,,4f51775a6e23c1bc5a2b72fbdce3c7d6,75076,July91/wv/Stripped/9107310U.DMX,missing from LEGACY
+9107310V,199107,add,,9fe6833a3ad9d15e0f0ab44d5732b6d4,99652,July91/wv/Stripped/9107310V.DMX,missing from LEGACY
+9107310W,199107,add,,d8d95d22283002a009eb87a7eb6fdb53,124228,July91/wv/Stripped/9107310W.DMX,missing from LEGACY
+9107310X,199107,add,,14c76ea4506be54a373a17ed1d7e7634,124228,July91/wv/Stripped/9107310X.DMX,missing from LEGACY
+9107310Y,199107,add,,e17b7e753c37da1a6cf6584b5b31f3ca,124228,July91/wv/Stripped/9107310Y.DMX,missing from LEGACY
+9107310Z,199107,add,,fdd1f33737ede6e37d5fb286ad7a3867,124228,July91/wv/Stripped/9107310Z.DMX,missing from LEGACY
+91073115,199107,add,,138b6d14aab0fb06c80f79a2e9d82bfa,116036,July91/wv/Stripped/91073115.DMX,missing from LEGACY
+91073116,199107,add,,8379aad0d8dc68f29e7f2a4ea870a0ad,124228,July91/wv/Stripped/91073116.DMX,missing from LEGACY
+91073117,199107,add,,b84c8de63b5f145503acad51dd4fcac5,116036,July91/wv/Stripped/91073117.DMX,missing from LEGACY
+91073118,199107,add,,9c50cce629a194a0bb74f3d9afddabbe,124228,July91/wv/Stripped/91073118.DMX,missing from LEGACY
+91073119,199107,add,,8a1c0b7b4a6243488a0ef8abcec00752,124228,July91/wv/Stripped/91073119.DMX,missing from LEGACY
+9107311A,199107,add,,134bc640ca6a49701608f4cedac5ed7a,124228,July91/wv/Stripped/9107311A.DMX,missing from LEGACY
+9107311B,199107,add,,16595751b480733603901f7bfdb1b380,124228,July91/wv/Stripped/9107311B.DMX,missing from LEGACY
+9107311C,199107,add,,8f61585d81c938781491f043949f127d,124228,July91/wv/Stripped/9107311C.DMX,missing from LEGACY
+9107311D,199107,add,,ad49f85c0acb31883d6a3e0a44fa60ea,66884,July91/wv/Stripped/9107311D.DMX,missing from LEGACY
+9107311E,199107,add,,25d0c35d2f1b5fe66ab1420cac16a098,124228,July91/wv/Stripped/9107311E.DMX,missing from LEGACY
+9107311F,199107,add,,d2e88906e822c039767c6889fbd836f8,116036,July91/wv/Stripped/9107311F.DMX,missing from LEGACY
+9107311G,199107,add,,8267716428f083f3c4b78de2b9088669,116036,July91/wv/Stripped/9107311G.DMX,missing from LEGACY
+9107311H,199107,add,,6e7cd523974f70903878d5d20705a52d,124228,July91/wv/Stripped/9107311H.DMX,missing from LEGACY
+9107311I,199107,add,,45b8979f08909b11060991b810a23916,124228,July91/wv/Stripped/9107311I.DMX,missing from LEGACY
+9107311J,199107,add,,007d13dc558abc2a61ce5e46dd37c0bc,75076,July91/wv/Stripped/9107311J.DMX,missing from LEGACY
+9107311K,199107,add,,d108144acefe1ca076697d35a1c9645c,116036,July91/wv/Stripped/9107311K.DMX,missing from LEGACY
+9107311L,199107,add,,abb184387b64012a8b22fafdfc8de467,124228,July91/wv/Stripped/9107311L.DMX,missing from LEGACY
+9107311M,199107,add,,6614af1ca7d80d645c2fd52a111b60f5,124228,July91/wv/Stripped/9107311M.DMX,missing from LEGACY
+9107311N,199107,add,,383d9f293ac9b7ecc3fe12be0bfa04cf,116036,July91/wv/Stripped/9107311N.DMX,missing from LEGACY
+9107311O,199107,add,,680482dd869b12337553b367d9b1d08b,75076,July91/wv/Stripped/9107311O.DMX,missing from LEGACY
+9107311P,199107,add,,72e86560e7a6631700b0bb95f55cca16,124228,July91/wv/Stripped/9107311P.DMX,missing from LEGACY
+9107311Q,199107,add,,4b9180dc4e9c4b9b78540ec0482f9f41,124228,July91/wv/Stripped/9107311Q.DMX,missing from LEGACY
+9107311R,199107,add,,962e28b40cad785a25ea54f52133d99f,99652,July91/wv/Stripped/9107311R.DMX,missing from LEGACY
+9107311S,199107,add,,7bf0bb056251727941e360efd89052ff,116036,July91/wv/Stripped/9107311S.DMX,missing from LEGACY
+9107311T,199107,add,,1319816ea8b46eecdcdbb6d493f0760e,116036,July91/wv/Stripped/9107311T.DMX,missing from LEGACY
+9107311U,199107,add,,7ba6f95b69193f4bf7d6aaf9f238645b,116036,July91/wv/Stripped/9107311U.DMX,missing from LEGACY
+9107311V,199107,add,,5620eba726fcac3abe59f75251fb1e57,124228,July91/wv/Stripped/9107311V.DMX,missing from LEGACY
+9107311W,199107,add,,ef774e125b902adfb56b3ba0310b413d,107844,July91/wv/Stripped/9107311W.DMX,missing from LEGACY
+9107311X,199107,add,,7a8c30780b8be6198005be7ec8d7f87a,124228,July91/wv/Stripped/9107311X.DMX,missing from LEGACY
+9107311Y,199107,add,,05cca7048b6648c839c987161c56990a,75076,July91/wv/Stripped/9107311Y.DMX,missing from LEGACY
+9107311Z,199107,add,,5fefd341c98fb95c2a870674b27bb6a7,124228,July91/wv/Stripped/9107311Z.DMX,missing from LEGACY
+91073120,199107,add,,32a79695e5022c3c264854a5f853d037,99652,July91/wv/Stripped/91073120.DMX,missing from LEGACY
+91073121,199107,add,,181e307b4453ba052ec725313bdc63c5,124228,July91/wv/Stripped/91073121.DMX,missing from LEGACY
+91073122,199107,add,,d6c3e51b1fe3c010e08dadf68e345276,116036,July91/wv/Stripped/91073122.DMX,missing from LEGACY
+91073123,199107,add,,70f7aac97dc8ee64842d1350e0cee2cb,75076,July91/wv/Stripped/91073123.DMX,missing from LEGACY
+91073124,199107,add,,ec8269c9d306efd131bec2839ce27f71,124228,July91/wv/Stripped/91073124.DMX,missing from LEGACY
+91073125,199107,add,,eccdc673d80e08552143500e2a0d4ef2,75076,July91/wv/Stripped/91073125.DMX,missing from LEGACY
+91073126,199107,add,,1a2aad1908b5cd8f702b2751fd226695,124228,July91/wv/Stripped/91073126.DMX,missing from LEGACY
+91073127,199107,add,,861800a4cc610dd6bb21319f18d9123f,124228,July91/wv/Stripped/91073127.DMX,missing from LEGACY
+91073128,199107,add,,4de6b88b23cebef678f2273f18479599,116036,July91/wv/Stripped/91073128.DMX,missing from LEGACY
+91073129,199107,add,,5b1227f955787f2443a816f4c81b778d,116036,July91/wv/Stripped/91073129.DMX,missing from LEGACY
+9107312A,199107,add,,c4c495a59ae13b4e6d36b9d0ad96676b,75076,July91/wv/Stripped/9107312A.DMX,missing from LEGACY
+9107312B,199107,add,,a6c9fe57ef1a13efe5cdb8d6c44c0949,116036,July91/wv/Stripped/9107312B.DMX,missing from LEGACY
+9107312C,199107,add,,1986401836c497026642602f5e5e80b1,116036,July91/wv/Stripped/9107312C.DMX,missing from LEGACY
+9107312D,199107,add,,5d44c37bd9771d858b9893fec5e713e7,124228,July91/wv/Stripped/9107312D.DMX,missing from LEGACY
+9107312E,199107,add,,a7988fe4a5b787f66d6f7cefb7f5e767,124228,July91/wv/Stripped/9107312E.DMX,missing from LEGACY
+9107312F,199107,add,,3adebed39079eb67d8cbd32bdca594a1,124228,July91/wv/Stripped/9107312F.DMX,missing from LEGACY
+9107312G,199107,add,,e008eb99a7d6e050d3f51ba74fc80389,83268,July91/wv/Stripped/9107312G.DMX,missing from LEGACY
+9107312H,199107,add,,354180b2f623ec416335470e4613263f,124228,July91/wv/Stripped/9107312H.DMX,missing from LEGACY
+9107312I,199107,add,,50bd178cab5b2ed0000c19de304e4472,116036,July91/wv/Stripped/9107312I.DMX,missing from LEGACY
+9107312J,199107,add,,0513fd577591123b1727b9955f5fb93c,75076,July91/wv/Stripped/9107312J.DMX,missing from LEGACY
+9107312K,199107,add,,d8d71018ed75e27c92992f70f6a8d4c6,124228,July91/wv/Stripped/9107312K.DMX,missing from LEGACY
+9107312L,199107,add,,da286797d4bc725edf423bcf661900f2,66884,July91/wv/Stripped/9107312L.DMX,missing from LEGACY
+9107312M,199107,add,,7b2ae73033062147fd01c8d655b0e656,75076,July91/wv/Stripped/9107312M.DMX,missing from LEGACY
+9107312N,199107,add,,03865dd1880774a49e67732f62478af5,91460,July91/wv/Stripped/9107312N.DMX,missing from LEGACY
+9107312O,199107,add,,c0e28473ee2cdbe932ed8f21f3f55b2d,99652,July91/wv/Stripped/9107312O.DMX,missing from LEGACY
+9107312P,199107,add,,191bbb71ef164aa587088b761c94f580,124228,July91/wv/Stripped/9107312P.DMX,missing from LEGACY
+9107312Q,199107,add,,879c94ddc40f74faa28ca6d052e39b8c,124228,July91/wv/Stripped/9107312Q.DMX,missing from LEGACY
+9107312R,199107,add,,b7f86534760d6280d70194c2210683be,124228,July91/wv/Stripped/9107312R.DMX,missing from LEGACY
+9107312S,199107,add,,411b756dee8b362d987ed996d9550327,124228,July91/wv/Stripped/9107312S.DMX,missing from LEGACY
+9107312T,199107,add,,d62605b060f5a917adf40d7253d8ba7c,124228,July91/wv/Stripped/9107312T.DMX,missing from LEGACY
+9107312U,199107,add,,4824b80005aa01f75c4604687de272a9,116036,July91/wv/Stripped/9107312U.DMX,missing from LEGACY
+9107312V,199107,add,,ccaeb38ea4d16f0f66d1a9c46331823e,91460,July91/wv/Stripped/9107312V.DMX,missing from LEGACY
+9107312W,199107,add,,c479c45e4491e117022808c98efe6225,99652,July91/wv/Stripped/9107312W.DMX,missing from LEGACY
+9107312X,199107,add,,becf814b025b543bbfcea57182c58b4e,116036,July91/wv/Stripped/9107312X.DMX,missing from LEGACY
+9107312Y,199107,add,,a3d1d3508b902d05ddc6df6a13e754a6,116036,July91/wv/Stripped/9107312Y.DMX,missing from LEGACY
+9107312Z,199107,add,,0b9d4baecd160cacd349ad021e4c17d2,124228,July91/wv/Stripped/9107312Z.DMX,missing from LEGACY
+91073130,199107,add,,d54afcfce836e61733c25df9f7d4bbb8,116036,July91/wv/Stripped/91073130.DMX,missing from LEGACY
+91073131,199107,add,,9c33cb9262ca124488a61167a012ec1a,124228,July91/wv/Stripped/91073131.DMX,missing from LEGACY
+91073132,199107,add,,4049d48a10cfd622b5bd088d76d1cd44,91460,July91/wv/Stripped/91073132.DMX,missing from LEGACY
+91073133,199107,add,,ea899fd505713bd4723f6c50b225055c,116036,July91/wv/Stripped/91073133.DMX,missing from LEGACY
+91073134,199107,add,,ee152782fa36841256411e333d6ab89e,124228,July91/wv/Stripped/91073134.DMX,missing from LEGACY
+91073135,199107,add,,53484b234fdff6acd249cb60bdf4c947,124228,July91/wv/Stripped/91073135.DMX,missing from LEGACY
+91073136,199107,add,,71713e06277761239abaeedbb182b93f,124228,July91/wv/Stripped/91073136.DMX,missing from LEGACY
+91073137,199107,add,,75a0b1c20df174a18294744684520e94,75076,July91/wv/Stripped/91073137.DMX,missing from LEGACY
+91073138,199107,add,,f38e3018c295845c33cf00ecb7cbe070,116036,July91/wv/Stripped/91073138.DMX,missing from LEGACY
+91073139,199107,add,,496d39dc12550e9f69451429202c9117,124228,July91/wv/Stripped/91073139.DMX,missing from LEGACY
+9107313A,199107,add,,bf4bc203901067c89708d4a5ae56c4ae,124228,July91/wv/Stripped/9107313A.DMX,missing from LEGACY
+9107313B,199107,add,,8f448df21f22f5415359c5ec1ad45fb2,116036,July91/wv/Stripped/9107313B.DMX,missing from LEGACY
+9107313C,199107,add,,8876410fedaa0aa852c6b14992f375f6,107844,July91/wv/Stripped/9107313C.DMX,missing from LEGACY
+9107313D,199107,add,,6b35f571f403de09761256d2cf92d25d,75076,July91/wv/Stripped/9107313D.DMX,missing from LEGACY
+9107313E,199107,add,,8545460540556c79876969c3fbef5494,83268,July91/wv/Stripped/9107313E.DMX,missing from LEGACY
+9107313F,199107,add,,30a0a2d458e14a3c91126f03f6e99d7a,124228,July91/wv/Stripped/9107313F.DMX,missing from LEGACY
+9107313G,199107,add,,bc9c745f84eb098392fd1a753dece34a,116036,July91/wv/Stripped/9107313G.DMX,missing from LEGACY
+9107313H,199107,add,,6332a3cd1bedd770e9ce55195a681c60,116036,July91/wv/Stripped/9107313H.DMX,missing from LEGACY
+9107313I,199107,add,,cc5e646929f19561fc8cca1907125989,124228,July91/wv/Stripped/9107313I.DMX,missing from LEGACY
+9107313J,199107,add,,d1921a0cc8dce5ea4b3aecb6de1760be,124228,July91/wv/Stripped/9107313J.DMX,missing from LEGACY
+9107313K,199107,add,,805daad1f2fce1acd4c61f3c8b7482c0,124228,July91/wv/Stripped/9107313K.DMX,missing from LEGACY
+9107313L,199107,add,,f7006249b38a87cb9db68337228d63da,116036,July91/wv/Stripped/9107313L.DMX,missing from LEGACY
+9107313M,199107,add,,61628ddb1123a54ed6fac971dff9dfde,116036,July91/wv/Stripped/9107313M.DMX,missing from LEGACY
+9107313N,199107,add,,061c0f2c33e9fe7f18689b5919af7e66,116036,July91/wv/Stripped/9107313N.DMX,missing from LEGACY
+9107313O,199107,add,,249ba5b4783ac4bb3ec2a768f92a12d4,124228,July91/wv/Stripped/9107313O.DMX,missing from LEGACY
+9107313P,199107,add,,949e84668641cd71fc80ffe661bc6cbd,116036,July91/wv/Stripped/9107313P.DMX,missing from LEGACY
+9107313Q,199107,add,,12f6fde2aae23ddfc68f03e24df85b61,124228,July91/wv/Stripped/9107313Q.DMX,missing from LEGACY
+9107313R,199107,add,,2e4226e45b78764758531ee5f2030148,91460,July91/wv/Stripped/9107313R.DMX,missing from LEGACY
+9107313S,199107,add,,efb7d55eb3e4d9da2c964a50a4a9affc,124228,July91/wv/Stripped/9107313S.DMX,missing from LEGACY
+9107313T,199107,add,,d80b845808137c0f997f0c7521114452,66884,July91/wv/Stripped/9107313T.DMX,missing from LEGACY
+9107313U,199107,add,,71e8d7eb4016c0762ed2b360f13069b8,124228,July91/wv/Stripped/9107313U.DMX,missing from LEGACY
+9107313V,199107,add,,2a289cbc5d630c4a1cce42251524fee4,124228,July91/wv/Stripped/9107313V.DMX,missing from LEGACY
+9107313W,199107,add,,86c86e7f7fcc5e8d85bfc992aea437eb,75076,July91/wv/Stripped/9107313W.DMX,missing from LEGACY
+9107313X,199107,add,,e5da259417e9daf2ca83bdb248ae6f62,66884,July91/wv/Stripped/9107313X.DMX,missing from LEGACY
+9107313Y,199107,add,,23c58320cc26c231362b0570de1b0c9a,124228,July91/wv/Stripped/9107313Y.DMX,missing from LEGACY
+9107313Z,199107,add,,2c3edafc9c9156ac1705c234a5043bf6,91460,July91/wv/Stripped/9107313Z.DMX,missing from LEGACY
+91073140,199107,add,,14b16742fdeb4391e4170bae73dc4eee,124228,July91/wv/Stripped/91073140.DMX,missing from LEGACY
+91073141,199107,add,,a1e4c96469158c64ca889b28b4cbdcb2,75076,July91/wv/Stripped/91073141.DMX,missing from LEGACY
+91073142,199107,add,,d02ca1720762fcee1ee5c1e3f8c1e3e2,99652,July91/wv/Stripped/91073142.DMX,missing from LEGACY
+91073143,199107,add,,d36fd7625f0fb8bc738ddf1e770d5390,124228,July91/wv/Stripped/91073143.DMX,missing from LEGACY
+91073144,199107,add,,e8d7a4903f954434dc3d4970876a1853,124228,July91/wv/Stripped/91073144.DMX,missing from LEGACY
+91073145,199107,add,,28092b46194518f694be06e9e8e8c705,116036,July91/wv/Stripped/91073145.DMX,missing from LEGACY
+91073146,199107,add,,b425a8d2aea0d71c16a6c52164190634,116036,July91/wv/Stripped/91073146.DMX,missing from LEGACY
+91073147,199107,add,,66f285cff96461028d0384a836a0c778,116036,July91/wv/Stripped/91073147.DMX,missing from LEGACY
+91073148,199107,add,,bc404a2bfaafd1cdf24b666955ed82fd,124228,July91/wv/Stripped/91073148.DMX,missing from LEGACY
+91073149,199107,add,,3d5dd51c4ec0bdeca9c3f33df4cf252b,124228,July91/wv/Stripped/91073149.DMX,missing from LEGACY
+9107314A,199107,add,,daedb69fdac3a0d6681f0a041ca21e0b,75076,July91/wv/Stripped/9107314A.DMX,missing from LEGACY
+9107314B,199107,add,,895265dc9158b920520cb69aac9f5fdf,116036,July91/wv/Stripped/9107314B.DMX,missing from LEGACY
+9107314C,199107,add,,28be5c7b75b42d4bc410e6cd23754e42,124228,July91/wv/Stripped/9107314C.DMX,missing from LEGACY
+9107314D,199107,add,,6988943d7d36c633c64d8453f2718de2,116036,July91/wv/Stripped/9107314D.DMX,missing from LEGACY
+9107314E,199107,add,,920893b5552433fecd30510c2a640047,124228,July91/wv/Stripped/9107314E.DMX,missing from LEGACY
+9107314F,199107,add,,30863e3fa439a5fbbd4457e584631ec3,107844,July91/wv/Stripped/9107314F.DMX,missing from LEGACY
+9107314G,199107,add,,89ea1c94ac46a5ae50184a555b19a85c,124228,July91/wv/Stripped/9107314G.DMX,missing from LEGACY
+9107314H,199107,add,,3595e4bbb3a2f0393b01476456d476d4,116036,July91/wv/Stripped/9107314H.DMX,missing from LEGACY
+9107314I,199107,add,,754cad880cb67810fd56737ec89006c9,124228,July91/wv/Stripped/9107314I.DMX,missing from LEGACY
+9107314J,199107,add,,799fece75bdb0cdc37c66b66afbba727,124228,July91/wv/Stripped/9107314J.DMX,missing from LEGACY
+9107314K,199107,add,,cf89cce152eb0a47183ad0ea9ea27662,75076,July91/wv/Stripped/9107314K.DMX,missing from LEGACY
+9107314L,199107,add,,c768f0ebcb8aa703df0bf919e2cb4043,116036,July91/wv/Stripped/9107314L.DMX,missing from LEGACY
+9107314M,199107,add,,0f608a8f2185ac57eabd87484cac5968,124228,July91/wv/Stripped/9107314M.DMX,missing from LEGACY
+9107314N,199107,add,,0cdaef5ad1f4f614d167919ee6d6969b,91460,July91/wv/Stripped/9107314N.DMX,missing from LEGACY
+9107314O,199107,add,,caf8fcc73cd6e10101f3fd48743a1f88,124228,July91/wv/Stripped/9107314O.DMX,missing from LEGACY
+9107314P,199107,add,,241b7a9ff1252453c580cce532f9622a,75076,July91/wv/Stripped/9107314P.DMX,missing from LEGACY
+9107314S,199107,add,,f772b99fd4986c8893076f87e4802d19,124228,July91/wv/Stripped/9107314S.DMX,missing from LEGACY
+9107314T,199107,add,,4b7566536cf0a451122898ba06351179,124228,July91/wv/Stripped/9107314T.DMX,missing from LEGACY
+9107314U,199107,add,,39a0642b7cc7edcdca486b5de47350ec,124228,July91/wv/Stripped/9107314U.DMX,missing from LEGACY
+9107314V,199107,add,,4b3da8e42fca2d4706c89ee23a92a77c,107844,July91/wv/Stripped/9107314V.DMX,missing from LEGACY
+9107314W,199107,add,,fc285fccbc50f56a29b780ebaa78a968,75076,July91/wv/Stripped/9107314W.DMX,missing from LEGACY
+91080122,199108,replace,8c22dd89a8b53c97bee98257d3e0e72a,ca7866ff74d7f25dbb82e96bd72e760a,116036,August91/wva/Stripped/91080122.DMX,new copy matches the WVA original; LEGACY copy does not
+91081209,199108,replace,40742684c720e42e10ffb3777de7e691,1f2ea153a041c905546ac81387fe95e9,116036,August91/wva/Stripped/91081209.DMX,new copy matches the WVA original; LEGACY copy does not
+9108163O,199108,replace,52d83a87f07a6f840f3e153690a2c04a,8bcb44957e44d32349b05109f8b058ea,124228,August91/wva/Stripped/9108163O.DMX,new copy matches the WVA original; LEGACY copy does not
+9108292T,199108,replace,5468a78910d9da96689facfca8f132e0,fc876fcd5148fee0d802bf9276ee690f,124228,August91/wva/Stripped/9108292T.DMX,new copy matches the WVA original; LEGACY copy does not
+91100104,199110,replace,11baaed06bc8f044100a5d75fecaf049,f1f81d1cc999ca62c1a5390becbf2cda,116036,October91/Wva/Stripped/91100104.DMX,new copy matches the WVA original; LEGACY copy does not
+9110010R,199110,replace,ef1ddd080f166177ac4dcc8bebd40c23,61fb09858427373fac362ca0dec07f54,124228,October91/Wva/Stripped/9110010R.DMX,new copy matches the WVA original; LEGACY copy does not
+9110011D,199110,replace,14e35ba0574057b2c5e8bd2942647f57,83038ea45596f6d06e6d6c4ac6b0f797,66884,October91/Wva/Stripped/9110011D.DMX,new copy matches the WVA original; LEGACY copy does not
+9110011E,199110,replace,c2bbe667495b82836274542ceec132b9,aa9bfea7b9f94539942c6cb0643a7258,124228,October91/Wva/Stripped/9110011E.DMX,new copy matches the WVA original; LEGACY copy does not
+9110013M,199110,replace,475910196a2be48c6ae42271b99f454b,b67e25bc20f58512b1913c57c519935d,116036,October91/Wva/Stripped/9110013M.DMX,new copy matches the WVA original; LEGACY copy does not
+9110013Y,199110,replace,230e48708901ed20542f193c38ca7642,c3e1c63684a4dc6d1d4e4a500a6ba246,83268,October91/Wva/Stripped/9110013Y.DMX,new copy matches the WVA original; LEGACY copy does not
+91100143,199110,replace,d64cd10a828ff595dcaed1edda4e0b67,ff6b7fe5b95e06c943c4d3e9f72548b2,116036,October91/Wva/Stripped/91100143.DMX,new copy matches the WVA original; LEGACY copy does not
+9110021A,199110,replace,38d945eae3caaf1a04861df5c57d525c,5d3eef12631a1d472d89e7a9e5b589e9,116036,October91/Wva/Stripped/9110021A.DMX,new copy matches the WVA original; LEGACY copy does not
+9110021N,199110,replace,b08363a71c8884668234bf44729a909d,7d8e9c8fc0a0618c16205e7640256420,116036,October91/Wva/Stripped/9110021N.DMX,new copy matches the WVA original; LEGACY copy does not
+9110026K,199110,replace,7fd94e076f47e8eca6d63cd9d83358f8,886143d75b60b4e409b5da543995b8f6,124228,October91/Wva/Stripped/9110026K.DMX,new copy matches the WVA original; LEGACY copy does not
+9110031G,199110,replace,772263bb38b2858cf1e98c71d2286aba,d430c9fec66485b9d3623213853c69ab,116036,October91/Wva/Stripped/9110031G.DMX,new copy matches the WVA original; LEGACY copy does not
+9110031L,199110,replace,482711bd4bf7c2820978cc49010f3e0b,9c369558021047c265d5227a0a3f2fe8,116036,October91/Wva/Stripped/9110031L.DMX,new copy matches the WVA original; LEGACY copy does not
+9110031S,199110,replace,c388d45fada4397387df3064cdf2e9af,d5339d416c8dac18e09517267f0440a4,124228,October91/Wva/Stripped/9110031S.DMX,new copy matches the WVA original; LEGACY copy does not
+9110032E,199110,replace,b79b45c20da63f8c0a73a17b9ef2e6e3,de24fe98df4aa5c92c34fe5a02059291,75076,October91/Wva/Stripped/9110032E.DMX,new copy matches the WVA original; LEGACY copy does not
+91100502,199110,replace,1eb2946a55d068f191691ee71ccea83c,758e963faceb60c39efff3fd62123e0b,116036,October91/Wva/Stripped/91100502.DMX,new copy matches the WVA original; LEGACY copy does not
+91100600,199110,replace,9b6736e5d4991eb9e569aa964b46f25e,a7311e7a2e1328372a1dfa0db1bcd5d4,124228,October91/Wva/Stripped/91100600.DMX,new copy matches the WVA original; LEGACY copy does not
+91100617,199110,replace,b1d886c9ecad099d574ee01f16168129,6bacd36981fb61cafe0e9c3fcda69aa2,124228,October91/Wva/Stripped/91100617.DMX,new copy matches the WVA original; LEGACY copy does not
+9110062T,199110,replace,6d98b8a90fb0789f7452f2a1d631448e,2ebc41756ba75751a7b57e3a05f2fdbb,116036,October91/Wva/Stripped/9110062T.DMX,new copy matches the WVA original; LEGACY copy has no readable traces
+91100709,199110,replace,f378393c28e99dbb7980e3b6ca60c8cb,f5b0e976b341622fb289819950a83677,124228,October91/Wva/Stripped/91100709.DMX,new copy matches the WVA original; LEGACY copy does not
+91100711,199110,replace,dfb408909b9d8b8efeb11fdfc5775d44,b1d32af8c34e82eb1a4390b4cf6ade53,124228,October91/Wva/Stripped/91100711.DMX,new copy matches the WVA original; LEGACY copy does not
+9110082S,199110,replace,5b6ea7f89ceb765e81a7b324814b16cc,f43c1f6c89047c5844b5c7bcda43181b,116036,October91/Wva/Stripped/9110082S.DMX,new copy matches the WVA original; LEGACY copy does not
+9110084D,199110,replace,3c988fb9a6a69726acadc0bfb4eb96e9,7b50719cadb71e85cd005691874b77b2,124228,October91/Wva/Stripped/9110084D.DMX,new copy matches the WVA original; LEGACY copy does not
+9110092Y,199110,replace,0fb09b72d6486a74231fe4784083726f,cbf5bfdfb3696659c2883ac2e095b573,124228,October91/Wva/Stripped/9110092Y.DMX,new copy matches the WVA original; LEGACY copy does not
+9110093W,199110,replace,ee68d7ec900a7e8bc0134492a6353631,e58a18f4982b550ef4d2643b992056a4,75076,October91/Wva/Stripped/9110093W.DMX,new copy matches the WVA original; LEGACY copy does not
+9110102A,199110,replace,8e1f860033df29fd79c9bebedb4d654d,98c565e0ce26e8ed05961baa9d906b98,124228,October91/Wva/Stripped/9110102A.DMX,new copy matches the WVA original; LEGACY copy does not
+9110102L,199110,replace,5dc831bd68c39eb90c70879e1abc7740,3c27bb8068c97daab48b6d0773799c34,75076,October91/Wva/Stripped/9110102L.DMX,new copy matches the WVA original; LEGACY copy does not
+91101106,199110,replace,c93c8c47a7ce5bd8c370631bdaea0278,c66c55861abfd9096956fc1ba0d0a4d7,116036,October91/Wva/Stripped/91101106.DMX,new copy matches the WVA original; LEGACY copy does not
+91101127,199110,replace,5a53a28743ddc838befb20ee29d6d747,fd2db3990b6f0f3e976f2982090b3965,124228,October91/Wva/Stripped/91101127.DMX,new copy matches the WVA original; LEGACY copy does not
+9110112M,199110,replace,2e7f4ec238d6ea6968dcf2ecf5427b24,3ee8bcd13919196498c3d0830118580a,124228,October91/Wva/Stripped/9110112M.DMX,new copy matches the WVA original; LEGACY copy does not
+91101164,199110,replace,acf26c24fa99eea696494005c77442dd,82dee7e1357a836c041a8443a25a8d24,66884,October91/Wva/Stripped/91101164.DMX,new copy matches the WVA original; LEGACY copy does not
+9110116M,199110,replace,757223ea7eb7933db693e17a7cad4d9d,fd8f314f08def28159c14ea5d3e1b2fc,116036,October91/Wva/Stripped/9110116M.DMX,new copy matches the WVA original; LEGACY copy does not
+91101240,199110,replace,b27bd9183c1bdb8b0a17b50f26c2fd25,ce955c26d1b2c6a2722cae151167a529,124228,October91/Wva/Stripped/91101240.DMX,new copy matches the WVA original; LEGACY copy does not
+91101246,199110,replace,3e407e7af27b88016aa73e79e4819fca,60ab5edc8937562a38f328518ff4d8b3,116036,October91/Wva/Stripped/91101246.DMX,new copy matches the WVA original; LEGACY copy does not
+9110131J,199110,replace,8f899f3baf8c182397e40a6808b7ea52,68f464baf9812a48377643daf5c4e130,124228,October91/Wva/Stripped/9110131J.DMX,new copy matches the WVA original; LEGACY copy does not
+9110161J,199110,replace,37489c7f60bbc1ef6721d1bdf78e26eb,d753ef964342d4c404c82e9a7a644199,124228,October91/Wva/Stripped/9110161J.DMX,new copy matches the WVA original; LEGACY copy does not
+9110161P,199110,replace,a04807148f716b138f4c7e49a0941f78,e70424a041f0b64b511aea9ba2f1495c,124228,October91/Wva/Stripped/9110161P.DMX,new copy matches the WVA original; LEGACY copy does not
+91101627,199110,replace,6ce389a12cd8e0bc8340ce7cdd903277,78a69de06bf786534e5b0fffa642eb99,124228,October91/Wva/Stripped/91101627.DMX,new copy matches the WVA original; LEGACY copy does not
+9110170R,199110,replace,f89abc4095790de3b9293c4e0347b31a,6ea505206ca7bdd02cba8e8aa8516d08,116036,October91/Wva/Stripped/9110170R.DMX,new copy matches the WVA original; LEGACY copy does not
+9110171R,199110,replace,1a82d421c8f63009f0d8895ff4c82103,ae0cb7365037fa70c3517b8d27cbdaf6,116036,October91/Wva/Stripped/9110171R.DMX,new copy matches the WVA original; LEGACY copy does not
+91101723,199110,replace,0546faea6eb6a281e45317ef3b4c810f,fad6ffb8148986065e55eae178ed37e2,116036,October91/Wva/Stripped/91101723.DMX,new copy matches the WVA original; LEGACY copy does not
+91101728,199110,replace,c80d3e6c66bcd06a51beeb15250f58d4,eec5c78a40ca13816d78b7d45bd14038,116036,October91/Wva/Stripped/91101728.DMX,new copy matches the WVA original; LEGACY copy does not
+9110191J,199110,replace,a25dbb57ee263aa89cdda1d625456659,4c5a3499c97c520aa393d5fb3d569d5c,124228,October91/Wva/Stripped/9110191J.DMX,new copy matches the WVA original; LEGACY copy does not
+9110200I,199110,replace,4f16675a8a36a0aa0b724be0c93dbaf2,8d6239f11dcc13301445fd2456e6f0b2,124228,October91/Wva/Stripped/9110200I.DMX,new copy matches the WVA original; LEGACY copy does not
+91102028,199110,replace,4e0f48770e127ad32b48aef5e741a385,9c63e4853c54fc89590ba10899c54c9b,124228,October91/Wva/Stripped/91102028.DMX,new copy matches the WVA original; LEGACY copy does not
+9110220I,199110,replace,3a23ce34b2fc356112e792312546aa64,cd1216dddf3e1a8501dda3ced9fc2d82,124228,October91/Wva/Stripped/9110220I.DMX,new copy matches the WVA original; LEGACY copy does not
+9110231C,199110,replace,d9d21934167e85c285b8439ffdaf6c56,e4ab48a2880419a9eb4a7791986c4b73,116036,October91/Wva/Stripped/9110231C.DMX,new copy matches the WVA original; LEGACY copy does not
+9110231N,199110,replace,7d223fb01ebc789ab37fbdc9a85a1f56,e105117292600fa43bf8c4956eae6725,75076,October91/Wva/Stripped/9110231N.DMX,new copy matches the WVA original; LEGACY copy does not
+9110240O,199110,replace,6ef612ff5209331187a436963f531185,43c69ae5c1e10bea125108eea0336dc2,116036,October91/Wva/Stripped/9110240O.DMX,new copy matches the WVA original; LEGACY copy has no readable traces
+9110240W,199110,replace,d662ea6485008aac4088e0fd49e065e3,c1f9592d75d0fac4ce77e731709a0efe,124228,October91/Wva/Stripped/9110240W.DMX,new copy matches the WVA original; LEGACY copy does not
+91102503,199110,replace,fc352e8baadf34ea9ec933c9a3aa137b,3449b8b1825d0e97c5d202e5c636c581,116036,October91/Wva/Stripped/91102503.DMX,new copy matches the WVA original; LEGACY copy does not
+9110271C,199110,replace,59e18320e68659a81ec32188542a79cc,985f89ffd64a0e2522693d4f69aec42c,124228,October91/Wva/Stripped/9110271C.DMX,new copy matches the WVA original; LEGACY copy does not
+91102804,199110,replace,1afd70c0e84e45e756c3e8d5a08310bc,242b2b625b8d7a3dd3809a82db670bd2,116036,October91/Wva/Stripped/91102804.DMX,new copy matches the WVA original; LEGACY copy does not
+9110290G,199110,replace,762908fd24e54e6c362be886f09295a5,fe0f45e1adf8e661c309263ec713a1f7,124228,October91/Wva/Stripped/9110290G.DMX,new copy matches the WVA original; LEGACY copy does not
+91102910,199110,replace,8f651fdadb789267d6c1ef82f0f399e8,fdd472e7548105372f1d912178fb5538,66884,October91/Wva/Stripped/91102910.DMX,new copy matches the WVA original; LEGACY copy has no readable traces
+91102911,199110,replace,867954edfb6e269a53f821d88ac9bc82,4cdd749a6fc7c31911ca064c1520080c,75076,October91/Wva/Stripped/91102911.DMX,new copy matches the WVA original; LEGACY copy has no readable traces
+9110291E,199110,replace,db3d522261fa301eb4eca4875e5153c9,93a14918ad62a423e5a7974a374394c7,83268,October91/Wva/Stripped/9110291E.DMX,new copy matches the WVA original; LEGACY copy does not
+91103002,199110,replace,4cb1e16ecfffd93cc1aaa811299032ae,d97826cb7e2ccc935f364d632831f421,124228,October91/Wva/Stripped/91103002.DMX,new copy matches the WVA original; LEGACY copy does not
+91110201,199111,replace,4007488d11c38069011bb1f4d2a6c53a,b2a5eeb08000c8694c9c54fcc935bc4f,116036,November91/wva/Stripped/91110201.DMX,new copy matches the WVA original; LEGACY copy does not
+91110208,199111,replace,d8a063636f97e74d7972dd887f5ca775,0b7be3f559260111ef99189c8afb54f9,66884,November91/wva/Stripped/91110208.DMX,new copy matches the WVA original; LEGACY copy does not
+9111022J,199111,replace,cf46e453211168635c82e57ed883684a,0e35a37e56e093de990e986c7ee014d6,124228,November91/wva/Stripped/9111022J.DMX,new copy matches the WVA original; LEGACY copy does not
+9111022R,199111,replace,a21298bb2a1aea552de8dc64ccc88fc8,c2f5b798aabf56109a93f47c2290b432,116036,November91/wva/Stripped/9111022R.DMX,new copy matches the WVA original; LEGACY copy does not
+9111022V,199111,replace,3340566c6b06546c5160104814aee0d0,28909d867782ae5ef285c096c656ec24,124228,November91/wva/Stripped/9111022V.DMX,new copy matches the WVA original; LEGACY copy does not
+9111040B,199111,replace,ddd3ab9605d7bde6c9e14dfed113e533,f1cd229f2cdec46167cc065aa3aca44e,66884,November91/wva/Stripped/9111040B.DMX,new copy matches the WVA original; LEGACY copy does not
+91110421,199111,replace,61676c8f1ea90b3490fb263a47dc4e8c,14be6eb90b52326c15cecb1299432d50,124228,November91/wva/Stripped/91110421.DMX,new copy matches the WVA original; LEGACY copy does not
+9111050R,199111,replace,154ec247cc32b202afad5d4fc0529e44,00d8e4b04523b55495bd5a91f5f48111,124228,November91/wva/Stripped/9111050R.DMX,new copy matches the WVA original; LEGACY copy does not
+9111050T,199111,replace,8a587f95ed2948cf1716b0d42c8b19e2,87cf81df6cf41abcb85e2f36544d2973,124228,November91/wva/Stripped/9111050T.DMX,new copy matches the WVA original; LEGACY copy does not
+9111052A,199111,replace,ebdfc70d914d42aedace2daf5bf87ae0,8eb5db84dacde879a13fe3382bae0843,116036,November91/wva/Stripped/9111052A.DMX,new copy matches the WVA original; LEGACY copy does not
+9111160L,199111,replace,4ff9431509caf0ea6d6049c5333cfb4d,569d65134642b8b19fb9b88dab42cd3d,108704,November91/wva/Stripped/9111160L.DMX,new copy matches the WVA original; LEGACY copy does not
+9111160X,199111,replace,9768e737421d85c7ddefeacb3ac53aab,78d4210e7e6d1ceaabdf4520d18cfc3f,108704,November91/wva/Stripped/9111160X.DMX,new copy matches the WVA original; LEGACY copy does not
+91111700,199111,replace,6824192307bb9d40113c560ebba849da,295d37c9494cf8aaf6e5d0e8c0ad134c,108704,November91/wva/Stripped/91111700.DMX,new copy matches the WVA original; LEGACY copy does not
+9111180F,199111,replace,fb8b35fed38467e5adde5f83e02ccb9a,de97c995d9b8b46ba0e767a91c5186eb,108704,November91/wva/Stripped/9111180F.DMX,new copy matches the WVA original; LEGACY copy does not
+9111190S,199111,replace,9bb954d53c8144f186ab783b78a640a3,6888747e8c581ab95445f2048a6307ad,108704,November91/wva/Stripped/9111190S.DMX,new copy matches the WVA original; LEGACY copy does not
+9111190U,199111,replace,9705108255de0c55e7524d2ae7e44c8d,747fadbb76713c401ecc3b1c79df087b,87200,November91/wva/Stripped/9111190U.DMX,new copy matches the WVA original; LEGACY copy does not
+9111190Y,199111,replace,d2e97215727686473e1562d4466d85d7,a72760ab4db180d0a0ba4f348475e98c,108704,November91/wva/Stripped/9111190Y.DMX,new copy matches the WVA original; LEGACY copy does not
+9111220B,199111,replace,9bc8d079e1ac0c652c70380cfdffafa9,c9d54b9ff6dadee9f06ec45e678915a1,108704,November91/wva/Stripped/9111220B.DMX,new copy matches the WVA original; LEGACY copy does not
+9111230D,199111,replace,0a27ffc3c5b62755c9f90e8ded334508,a75c4a080b60dbf8679e387c6c87661f,108704,November91/wva/Stripped/9111230D.DMX,new copy matches the WVA original; LEGACY copy does not
+91112805,199111,replace,10991703ddb48eb433169f6326c0a4e6,275fdfa065f0789b85f91d10cf232f0c,108704,November91/wva/Stripped/91112805.DMX,new copy matches the WVA original; LEGACY copy does not
+91112809,199111,replace,473eaf429b62b09d815626fbf4312178,4d5965bcd20aef459155d5663474ee5e,108704,November91/wva/Stripped/91112809.DMX,new copy matches the WVA original; LEGACY copy does not
+9112020I,199112,replace,9b0d90b0a67011f97dc5fc661b676189,41fe6afc01a006227bec7da3959a9275,108704,December91/wva/Stripped/9112020I.DMX,new copy matches the WVA original; LEGACY copy does not

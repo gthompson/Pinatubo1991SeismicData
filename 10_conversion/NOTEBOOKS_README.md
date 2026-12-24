@@ -20,19 +20,19 @@ Each data stream was time-stamped by its own acquisition PC, and those clocks ch
 | 10 | `10_dmx_to_seisanWAV` | DMX → MiniSEED in the SEISAN WAV database; UTC start times; waveform index, per-file log and failures table; optional partial-file recovery | raw DMX |
 | 11 | `11_waveform_timeseries_diagnostics` | Daily file counts and station availability | 10 |
 | 20 | `20_parse_individual_phase_files` | Individual-event PHA files → pick index (primary picks) | raw PHA |
-| 21 | `21_parse_monthly_phase_files` | Monthly PHA files → pick index (secondary picks, one block per event) | raw PHA |
-| 22 | `22_merge_picks` | Merge 20 and 21; suppress duplicate picks | 20, 21 |
+| 21 | `21_parse_monthly_phase_files` | Monthly PHA files → pick index (secondary picks, one block per event), with 17 damaged cards repaired and the later 1993 picks used for 264 events; PVO's 1991 picks → their own index (`21_pvo1991_pick_index.csv`) | raw PHA |
+| 22 | `22_merge_picks` | Merge 20 and 21; suppress duplicate picks; add the 1991 events found in neither; write the full 1991 set to `FAIR/metadata/22_picks_1991.csv` | 20, 21 |
 | 23 | `23_plot_pick_event_diagnostics` | Pick and source-group diagnostics; step-20/21 cross-source comparison | 20–22 |
 | 30 | `30_associate_individual_picks_with_waveforms` | Match each individual-file group to the one waveform that encloses it | 10, 22 |
 | 32 | `32_build_waveform_pick_events` | Waveform and pick-only containers (WAV+PICKS, WAV_ONLY, PICKS_ONLY) | 10, 22, 30 |
 | 33 | `33_plot_event_association_diagnostics` | Daily association bar charts | 32 |
 | 34 | `34_association_review.md` | Written review of steps 30–33 | — |
 | 35 | `35_review_multiple_pick_groups` | Waveform plots of files holding several pick groups | 32 |
-| 40 | `40_build_hypocenter_indexes` | Hypocentre indexes from `Pinatubo_all.sum` (`40_*`), PINAALL (`41_*`, original or annotated parser) and the later solutions GOLD, BRUN and PEPI (`40_gold_*`, `40_brun_*`, `40_pepi_*`) | raw hypocentre files |
+| 40 | `40_build_hypocenter_indexes` | Hypocentre indexes from `Pinatubo_all.sum` (`40_*`), PINAALL (`41_*`, original or annotated parser) the later solutions GOLD, BRUN and PEPI (`40_gold_*`, `40_brun_*`, `40_pepi_*`), and PVO's 1991 lists (`40_pvo1991_*`) | raw hypocentre files |
 | 42 | `42_compare_hypocenter_indexes` | Exact comparison of the two indexes | 40 |
-| 43 | `43_associate_hypocenters` | Group origins from the five indexes; choose a preferred origin (PEPI > BRUN > GOLD > `Pinatubo_all.sum` > PINAALL) and a preferred HYPO71 magnitude | 40 |
+| 43 | `43_associate_hypocenters` | Group origins from the six indexes (5 s and 15 km; groups found only in the 1991 lists also join a group with the same predicted P arrivals); choose a preferred origin (PEPI > BRUN > GOLD > `Pinatubo_all.sum` > PINAALL > PVO1991) and a preferred HYPO71 magnitude | 22, 40 |
 | 44 | `44_plot_hypocenters_per_day` | Daily counts of the two hypocentre sources | 40 |
-| 47 | `47_hypocenter_source_comparison` | Inventory of the five sources, clock-rule check against HYPO71, and differences between sources in the same event | 40, 43 |
+| 47 | `47_hypocenter_source_comparison` | Inventory of the six sources, clock-rule check against HYPO71, and differences between sources in the same event | 40, 43 |
 | 50 | `50_build_obspy_catalog` | Canonical ObsPy catalogue (pickle and QuakeML) with seven W/P/H composition classes | 22, 32, 43 |
 | 51 | `51_event_numbers_in_complete_windows` | Daily composition counts in reporting windows | 50 |
 | 60 | `60_prepare_bob_archives` | Unpack BOB ZIP archives (preview by default; the only notebook that changes LEGACY) | raw BOB |
@@ -75,6 +75,8 @@ Code that would serve any VDAP-era archive lives in FloVoPy. Anything that encod
 ### Kept here (`lib/` and the notebooks)
 
 - `lib/config.py`: paths from `conversion_config.json`.
+- `lib/pvo1991.py`: PVO's 1991 picks and locations and the repairs to the monthly phase files. Its tables are `pvo_1991_files.csv` (source files and checksums), `monthly_card_repairs.csv` and `pick_revisions.csv`.
+- `lib/travel_time.py`: P travel times in PVO's HYPO71 model, used by steps 43 and 76.
 - `lib/clock.py` and `clock_regimes.csv`: which stream used which PC clock, and when it changed. The rules are Pinatubo history; the engine is FloVoPy's.
 - `lib/pha_parser.py`: the Pinatubo policy for monthly PHA files (network XB, ±60 s median trimming, splitting blocks that lack a separator, logging every trimmed pick) on top of FloVoPy's readers.
 - `lib/stations.py`: documented installation dates of the pre-eruption stations, used by step 61 to flag RSAM/EVNT values recorded before a station existed; step 70 checks its epochs start on the same dates.
